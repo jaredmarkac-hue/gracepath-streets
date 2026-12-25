@@ -7,50 +7,45 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-env:
-  BANDS: "32.5 33.0 33.5 34.0 34.5 35.0 35.5 36.0 36.5 37.0 37.5 38.0 38.5 39.0 39.5 40.0 40.5 41.0 41.5"
 jobs:
-  cut:
+  fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - name: Download California and cut it into bands
+      - name: Download California once
         run: |
-          sudo apt-get update -qq >/dev/null 2>&1 || true
-          sudo apt-get install -y -qq osmium-tool >/dev/null
-          mkdir -p cut
-          curl -sSL --fail --retry 3 -o california.osm.pbf https://download.geofabrik.de/north-america/us/california-latest.osm.pbf
-          curl -sSL --fail --retry 3 -o cut/area.poly https://download.geofabrik.de/north-america/us/california.poly
-          ls -l california.osm.pbf cut/area.poly
-          python3 tools/cut.py cut -124.5 -114.0 $BANDS > bands.json
-          osmium extract -s smart -c bands.json california.osm.pbf --overwrite
-          ls -l cut
+          mkdir -p state
+          date -u +%T
+          curl -sSL --fail --retry 3 -o state/california.osm.pbf https://download.geofabrik.de/north-america/us/california-latest.osm.pbf
+          curl -sSL --fail --retry 3 -o state/area.poly https://download.geofabrik.de/north-america/us/california.poly
+          date -u +%T
+          ls -l state
       - uses: actions/upload-artifact@v4
         with:
-          name: cut
-          path: cut/
+          name: state
+          path: state/
           retention-days: 1
           compression-level: 0
   band:
-    needs: cut
+    needs: fetch
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        south: ["32.5", "33.0", "33.5", "34.0", "34.5", "35.0", "35.5", "36.0", "36.5", "37.0", "37.5", "38.0", "38.5", "39.0", "39.5", "40.0", "40.5", "41.0", "41.5"]
+        south: ["32.50", "32.75", "33.00", "33.25", "33.50", "33.75", "34.00", "34.25", "34.50", "34.75", "35.00", "35.25", "35.50", "35.75", "36.00", "36.25", "36.50", "36.75", "37.00", "37.25", "37.50", "37.75", "38.00", "38.25", "38.50", "38.75", "39.00", "39.25", "39.50", "39.75", "40.00", "40.25", "40.50", "40.75", "41.00", "41.25", "41.50", "41.75"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: cut
-          path: cut
-      - name: Build this band
+          name: state
+          path: state
+      - name: Build this row
         run: |
           set -o pipefail
-          ls cut | grep -v "band-${{ matrix.south }}.osm.pbf" | grep pbf | sed 's#^#cut/#' | xargs rm -f
-          bash tools/band.sh "${{ matrix.south }}" "cut/band-${{ matrix.south }}.osm.pbf" cut/area.poly 2>&1 | tee band.log | grep -v "^could not read" | tail -60
+          sudo apt-get update -qq >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq osmium-tool >/dev/null
+          bash tools/band.sh "${{ matrix.south }}" state/california.osm.pbf state/area.poly 2>&1 | tee band.log | grep -v "^could not read" | tail -60
       - uses: actions/upload-artifact@v4
         with:
           name: band-${{ matrix.south }}
