@@ -1,0 +1,636 @@
+import Foundation
+
+// MARK: - Wire format (OpenStreetMap Overpass, "out tags geom")
+
+private struct OverpassPoint: Decodable, Sendable {
+    let lat: Double
+    let lon: Double
+}
+
+private struct OverpassMember: Decodable, Sendable {
+    let type: String?
+    let role: String?
+    let geometry: [OverpassPoint?]?
+}
+
+private struct OverpassWorldElement: Decodable, Sendable {
+    let type: String
+    let lat: Double?
+    let lon: Double?
+    let geometry: [OverpassPoint?]?
+    let tags: [String: String]?
+    let members: [OverpassMember]?
+}
+
+/// One item of an answer. An item that can't be read is skipped, so it can't spoil the rest.
+private struct OverpassWorldItem: Decodable, Sendable {
+    let element: OverpassWorldElement?
+
+    init(from decoder: Decoder) throws {
+        element = try? OverpassWorldElement(from: decoder)
+    }
+}
+
+private struct OverpassWorldResponse: Decodable, Sendable {
+    let elements: [OverpassWorldItem]
+    let remark: String?
+}
+
+/// Reads an OpenStreetMap answer and sorts what it holds into world tiles.
+enum WorldParser {
+    /// The road types the world draws.
+    static let highways = "motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link"
+
+    /// The question sent to OpenStreetMap for a set of tiles.
+    /// `basics` asks only for streets and buildings: a short question for when the servers are struggling.
+    static func query(tiles: [String], basics: Bool = false) -> String? {
+        var ways = ""
+        var relations = ""
+        for key in tiles {
+            guard let b = WorldTiles.bounds(key) else { continue }
+            let box = String(format: "(%.4f,%.4f,%.4f,%.4f)", b.s, b.w, b.n, b.e)
+            ways += "way[\"building\"]\(box);"
+            ways += "way[\"highway\"~\"^(\(highways))$\"]\(box);"
+            if basics { continue }
+            ways += "way[\"leisure\"~\"^(park|pitch|golf_course|playground|garden)$\"]\(box);"
+            ways += "way[\"landuse\"~\"^(grass|meadow|recreation_ground|village_green|forest|cemetery)$\"]\(box);"
+            ways += "way[\"natural\"~\"^(water|wood|scrub|grassland)$\"]\(box);"
+            ways += "way[\"amenity\"=\"parking\"]\(box);"
+            // Things standing by the road: traffic lights, stop signs and license plate cameras.
+            ways += "node[\"highway\"~\"^(traffic_signals|stop)$\"]\(box);"
+            ways += "node[\"man_made\"=\"surveillance\"][\"surveillance:type\"=\"ALPR\"]\(box);"
+            // Named places: businesses, gas stations, schools and the like.
+            for key in ["amenity", "shop", "tourism", "leisure"] {
+                ways += "node[\"\(key)\"][\"name\"]\(box);"
+            }
+            for key in ["amenity", "shop", "tourism"] {
+                ways += "way[\"\(key)\"][\"name\"]\(box);"
+            }
+            ways += "node[\"amenity\"=\"fuel\"]\(box);"
+            ways += "way[\"amenity\"=\"fuel\"]\(box);"
+            relations += "relation[\"building\"]\(box);"
+            relations += "relation[\"leisure\"~\"^(park|golf_course)$\"]\(box);"
+        }
+        guard !ways.isEmpty else { return nil }
+        if basics { return "[out:json][timeout:20];(\(ways))->.w;.w out tags geom;" }
+        return "[out:json][timeout:25];(\(ways))->.w;.w out tags geom;(\(relations))->.r;.r out geom;"
+    }
+
+    /// Returns one tile per requested key (empty where the map has nothing),
+    /// or nil when the answer can't be trusted and should be asked for again.
+    static func parse(_ data: Data, tiles: [String]) -> [String: WorldTile]? {
+        guard let body = try? JSONDecoder().decode(OverpassWorldResponse.self, from: data) else { return nil }
+        if let remark = body.remark?.lowercased(), remark.contains("error") || remark.contains("timed out") { return nil }
+
+        var out: [String: WorldTile] = [:]
+        for key in tiles { out[key] = WorldTile() }
+
+        for item in body.elements {
+            guard let el = item.element else { continue }
+            let tags = el.tags ?? [:]
+            if el.type == "way" {
+                let pts = points(el.geometry)
+                guard pts.count >= 2 else { continue }
+                if let kind = tags["building"], kind != "no" {
+                    addBuilding(pts, tags: tags, into: &out)
+                    addPlace(at: middle(pts), tags: tags, into: &out)
+                } else if let highway = tags["highway"] {
+                    addRoad(pts, highway: highway, tags: tags, into: &out)
+                } else {
+                    if let kind = areaKind(tags) {
+                        addArea(pts, kind: kind, name: kind == 2 ? nil : placeName(tags["name"]), into: &out)
+                    }
+                    addPlace(at: middle(pts), tags: tags, into: &out)
+                }
+            } else if el.type == "node", let lat = el.lat, let lon = el.lon {
+                if !addSpot(lat: lat, lng: lon, tags: tags, into: &out) {
+                    addPlace(at: (lat, lon), tags: tags, into: &out)
+                }
+            } else if el.type == "relation", let kind = tags["building"], kind != "no" {
+                // A building drawn as several outlines: keep each complete outer ring.
+                var named = false
+                for m in el.members ?? [] where m.type == "way" && (m.role ?? "outer") != "inner" {
+                    let pts = points(m.geometry)
+                    if pts.count >= 4 {
+                        addBuilding(pts, tags: tags, into: &out)
+                        if !named {
+                            named = true
+                            addPlace(at: middle(pts), tags: tags, into: &out)
+                        }
+                    }
+                }
+            } else if el.type == "relation", tags["leisure"] != nil {
+                // A park drawn as several outlines: each complete outer ring is a patch of it.
+                for m in el.members ?? [] where m.type == "way" && (m.role ?? "outer") != "inner" {
+                    let pts = points(m.geometry)
+                    if pts.count >= 4 { addArea(pts, kind: 0, name: placeName(tags["name"]), into: &out) }
+                }
+            }
+        }
+        return out
+    }
+
+    // MARK: Pieces
+
+    private static func points(_ geometry: [OverpassPoint?]?) -> [(Double, Double)] {
+        var out: [(Double, Double)] = []
+        guard let geometry else { return out }
+        out.reserveCapacity(geometry.count)
+        for p in geometry {
+            guard let p else { continue }
+            if let last = out.last, abs(last.0 - p.lat) < 1e-7, abs(last.1 - p.lon) < 1e-7 { continue }
+            out.append((p.lat, p.lon))
+        }
+        return out
+    }
+
+    private static func flatten(_ pts: [(Double, Double)]) -> [Int32] {
+        var out: [Int32] = []
+        out.reserveCapacity(pts.count * 2)
+        for p in pts {
+            out.append(Int32((p.0 * 1e6).rounded()))
+            out.append(Int32((p.1 * 1e6).rounded()))
+        }
+        return out
+    }
+
+    /// A closed outline without its repeated last point, or nil when it isn't closed.
+    private static func ring(_ pts: [(Double, Double)]) -> [(Double, Double)]? {
+        guard pts.count >= 4, let first = pts.first, let last = pts.last,
+              abs(first.0 - last.0) < 1e-7, abs(first.1 - last.1) < 1e-7 else { return nil }
+        let open = Array(pts.dropLast())
+        return open.count >= 3 && open.count <= 1500 ? open : nil
+    }
+
+    private static func centroidKey(_ pts: [(Double, Double)]) -> String {
+        var lat = 0.0, lng = 0.0
+        for p in pts { lat += p.0; lng += p.1 }
+        let n = Double(max(1, pts.count))
+        return WorldTiles.key(lat: lat / n, lng: lng / n)
+    }
+
+    /// Footprint area in square meters.
+    private static func area(_ pts: [(Double, Double)]) -> Double {
+        guard let first = pts.first else { return 0 }
+        let kx = 111_320 * cos(first.0 * .pi / 180), ky = 111_320.0
+        var sum = 0.0
+        for i in 0..<pts.count {
+            let a = pts[i], b = pts[(i + 1) % pts.count]
+            let ax = (a.1 - first.1) * kx, ay = (a.0 - first.0) * ky
+            let bx = (b.1 - first.1) * kx, by = (b.0 - first.0) * ky
+            sum += ax * by - bx * ay
+        }
+        return abs(sum) / 2
+    }
+
+    private static func addBuilding(_ pts: [(Double, Double)], tags: [String: String], into out: inout [String: WorldTile]) {
+        guard let ring = ring(pts) else { return }
+        if tags["location"] == "underground" { return }
+        if let layer = tags["layer"], let n = Int(layer), n < 0 { return }
+        let key = centroidKey(ring)
+        guard out[key] != nil else { return }
+        let size = area(ring)
+        guard size >= 6 else { return }
+        var (height, kind) = buildingShape(tags: tags, area: size)
+        let detail = buildingDetail(tags: tags)
+        // A roof on posts with no height given: a gas station canopy when it is big, a carport when it is small.
+        if detail.type == 11, detail.source == nil { height = size > 60 ? 5.2 : 2.8 }
+        // A gas station's own building tagged as the station: treat it as its shop.
+        if detail.type == nil, kind == 5, tags["shop"] != nil || tags["amenity"] == "restaurant" || tags["amenity"] == "fast_food" { kind = 1 }
+        var building = WorldBuilding(h: height, k: kind, p: flatten(ring))
+        building.t = detail.type
+        building.r = detail.roof
+        building.hs = detail.source
+        out[key]?.buildings.append(building)
+    }
+
+    /// What the map says about a building beyond its outline. Each part is nil when the map is silent.
+    static func buildingDetail(tags: [String: String]) -> (type: UInt8?, roof: UInt8?, source: UInt8?) {
+        let type: UInt8?
+        switch tags["building"] ?? "yes" {
+        case "house", "detached", "residential", "semidetached_house", "terrace", "bungalow", "static_caravan", "cabin": type = 1
+        case "apartments", "dormitory": type = 2
+        case "retail", "commercial", "supermarket", "kiosk", "restaurant": type = 3
+        case "office": type = 4
+        case "industrial", "warehouse", "manufacture", "hangar": type = 5
+        case "school", "university", "college", "kindergarten": type = 6
+        case "church", "chapel", "cathedral", "mosque", "temple": type = 7
+        case "hospital": type = 8
+        case "garage", "garages", "shed", "hut", "greenhouse", "service": type = 9
+        case "hotel": type = 10
+        case "roof", "carport": type = 11
+        default: type = nil
+        }
+        let roof: UInt8?
+        switch tags["roof:shape"] {
+        case "flat": roof = 1
+        case "gabled", "gambrel", "saltbox": roof = 2
+        case "hipped", "half-hipped", "mansard": roof = 3
+        case "pyramidal", "dome", "onion", "cone": roof = 4
+        case "skillion", "lean_to": roof = 5
+        default: roof = nil
+        }
+        var source: UInt8?
+        if meters(tags["height"]) ?? meters(tags["building:height"]) != nil {
+            source = 2
+        } else if let raw = tags["building:levels"], let levels = Double(raw.trimmingCharacters(in: .whitespaces)), levels > 0 {
+            source = 1
+        }
+        return (type, roof, source)
+    }
+
+    // MARK: Named places
+
+    /// The middle of a way's points.
+    private static func middle(_ pts: [(Double, Double)]) -> (Double, Double) {
+        var lat = 0.0, lng = 0.0
+        var count = 0.0
+        // A closed outline repeats its first point at the end; count it once.
+        var list = pts
+        if list.count > 2, let f = list.first, let l = list.last, abs(f.0 - l.0) < 1e-7, abs(f.1 - l.1) < 1e-7 { list.removeLast() }
+        for p in list {
+            lat += p.0
+            lng += p.1
+            count += 1
+        }
+        return count > 0 ? (lat / count, lng / count) : (0, 0)
+    }
+
+    /// A name fit to show: trimmed, and nil when empty or far too long.
+    static func placeName(_ raw: String?) -> String? {
+        guard let name = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty, name.count <= 60 else { return nil }
+        return name
+    }
+
+    /// Which kind of place the map's tags describe, or nil for things that get no name on the map
+    /// (parking, benches, mailboxes and so on).
+    static func placeKind(_ tags: [String: String]) -> UInt8? {
+        if let amenity = tags["amenity"] {
+            switch amenity {
+            case "fuel": return 0
+            case "restaurant", "fast_food", "food_court", "ice_cream", "bar", "pub", "biergarten": return 1
+            case "cafe": return 2
+            case "pharmacy", "hospital", "clinic", "doctors", "dentist", "veterinary": return 6
+            case "school", "college", "university", "kindergarten", "library": return 7
+            case "place_of_worship": return 8
+            case "bank": return 9
+            case "post_office", "police", "fire_station", "townhall", "courthouse", "community_centre": return 10
+            case "cinema", "theatre", "nightclub", "arts_centre": return 11
+            case "charging_station": return 12
+            case "car_wash", "car_rental", "childcare", "marketplace": return 13
+            default: break
+            }
+        }
+        if let shop = tags["shop"], shop != "no", shop != "vacant" {
+            switch shop {
+            case "supermarket", "convenience", "greengrocer", "wholesale", "grocery": return 3
+            default: return 4
+            }
+        }
+        if let tourism = tags["tourism"] {
+            switch tourism {
+            case "hotel", "motel", "hostel", "guest_house": return 5
+            case "museum", "attraction", "theme_park", "zoo", "gallery", "aquarium": return 11
+            default: break
+            }
+        }
+        if let leisure = tags["leisure"] {
+            switch leisure {
+            case "fitness_centre", "sports_centre", "bowling_alley", "amusement_arcade", "miniature_golf", "water_park", "stadium", "ice_rink": return 11
+            default: break
+            }
+        }
+        // A named building with no business tags of its own: go by what kind of building it is.
+        if tags["name"] != nil, let building = tags["building"] {
+            switch building {
+            case "supermarket": return 3
+            case "retail", "commercial", "kiosk": return 4
+            case "hotel": return 5
+            case "hospital": return 6
+            case "school", "university", "college", "kindergarten": return 7
+            case "church", "chapel", "cathedral", "mosque", "temple": return 8
+            case "civic", "public", "government", "fire_station": return 10
+            case "apartments", "office", "industrial", "warehouse": return 13
+            default: break
+            }
+        }
+        return nil
+    }
+
+    private static func addPlace(at point: (Double, Double), tags: [String: String], into out: inout [String: WorldTile]) {
+        guard let kind = placeKind(tags) else { return }
+        // A gas station is worth showing even when the map only knows its brand, or nothing but that it sells gas.
+        var name = placeName(tags["name"])
+        if name == nil, kind == 0 { name = placeName(tags["brand"]) ?? placeName(tags["operator"]) ?? "Gas station" }
+        guard let name else { return }
+        let key = WorldTiles.key(lat: point.0, lng: point.1)
+        guard out[key] != nil else { return }
+        var place = WorldPlace(n: name, k: kind, p: [Int32((point.0 * 1e6).rounded()), Int32((point.1 * 1e6).rounded())])
+        if let number = tags["addr:housenumber"], let street = tags["addr:street"] {
+            let line = "\(number) \(shortName(street))"
+            if line.count <= 60 { place.a = line }
+        }
+        if out[key]?.places == nil { out[key]?.places = [] }
+        if (out[key]?.places?.count ?? 0) < 400 { out[key]?.places?.append(place) }
+    }
+
+    /// Height and kind for a building. The map's own height wins, then its floor
+    /// count, then a typical height for that kind of building.
+    static func buildingShape(tags: [String: String], area: Double) -> (Float, UInt8) {
+        let type = tags["building"] ?? "yes"
+        let kind: UInt8
+        var typical: Double
+        switch type {
+        case "house", "detached", "residential", "semidetached_house", "terrace", "bungalow", "static_caravan", "cabin":
+            kind = 0; typical = 5
+        case "apartments", "dormitory", "hotel":
+            kind = 0; typical = 11
+        case "retail", "commercial", "supermarket", "kiosk", "restaurant":
+            kind = 1; typical = 6.5
+        case "office":
+            kind = 1; typical = 10
+        case "industrial", "warehouse", "manufacture", "hangar":
+            kind = 2; typical = 9
+        case "school", "university", "college", "hospital", "church", "chapel", "cathedral", "mosque", "temple",
+             "civic", "public", "government", "fire_station", "kindergarten":
+            kind = 3; typical = 8
+        case "garage", "garages", "shed", "carport", "roof", "hut", "greenhouse", "service":
+            kind = 4; typical = 3
+        default:
+            kind = 5
+            typical = area < 350 ? 5 : (area < 2000 ? 6.5 : 9)
+        }
+        if let h = meters(tags["height"]) ?? meters(tags["building:height"]) {
+            typical = h
+        } else if let raw = tags["building:levels"], let levels = Double(raw.trimmingCharacters(in: .whitespaces)), levels > 0 {
+            typical = levels * 3.2 + 1
+        }
+        return (Float(max(2.5, min(400, typical))), kind)
+    }
+
+    /// "12", "12 m", "12.5m", "40 ft" or "40'" as meters.
+    static func meters(_ raw: String?) -> Double? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespaces).lowercased(), !raw.isEmpty else { return nil }
+        var number = ""
+        for ch in raw {
+            if ch.isNumber || ch == "." { number.append(ch) } else { break }
+        }
+        guard let value = Double(number), value > 0 else { return nil }
+        let feet = raw.contains("ft") || raw.contains("'") || raw.contains("feet")
+        return feet ? value * 0.3048 : value
+    }
+
+    private static func addRoad(_ pts: [(Double, Double)], highway: String, tags: [String: String], into out: inout [String: WorldTile]) {
+        if highway == "service", let s = tags["service"], s == "driveway" || s == "parking_aisle" || s == "drive-through" { return }
+        if tags["tunnel"] == "yes" || tags["area"] == "yes" { return }
+        if let layer = tags["layer"], let n = Int(layer), n < 0 { return }
+        guard let shape = roadShape(highway: highway, tags: tags) else { return }
+        let name = roadName(tags: tags, rank: shape.rank)
+        // Lanes are only kept when the map gives a count and it is clear how they split between the two directions.
+        let split = shape.tagged ? laneSplit(total: Int(shape.lanes), oneway: shape.oneway, tags: tags) : nil
+        // Turn arrows painted in each lane, kept only when they match the lane count.
+        let rawForward = turnLanes(tags[shape.oneway ? "turn:lanes" : "turn:lanes:forward"] ?? (shape.oneway ? tags["turn:lanes:forward"] : nil))
+        let rawBackward = shape.oneway ? nil : turnLanes(tags["turn:lanes:backward"])
+        var turnsForward: [UInt8]?
+        var turnsBackward: [UInt8]?
+        if let split {
+            if let t = rawForward, t.count == Int(split.forward) { turnsForward = t }
+            if let t = rawBackward, t.count == Int(split.backward) { turnsBackward = t }
+        }
+        let parking = parkingSides(tags)
+        // A bridge or overpass, and how many levels up the map puts it.
+        var bridge: UInt8?
+        if let b = tags["bridge"], b != "no" {
+            let layer = tags["layer"].flatMap { Int($0.trimmingCharacters(in: .whitespaces)) } ?? 1
+            bridge = UInt8(max(1, min(5, layer)))
+        }
+        var sidewalk: Bool?
+        if let s = tags["sidewalk"], s == "no" || s == "none" { sidewalk = false }
+
+        // Each stretch between two points goes to the tile its middle sits in, so a
+        // road that crosses tiles is drawn once, with no gaps.
+        var runKey: String?
+        var run: [(Double, Double)] = []
+        func flush() {
+            if let k = runKey, run.count >= 2, out[k] != nil {
+                var road = WorldRoad(c: shape.rank, w: shape.width, l: shape.lanes, o: shape.oneway, p: flatten(run))
+                road.n = name
+                if let split {
+                    road.lt = true
+                    road.lf = split.forward
+                    road.lb = split.backward
+                    road.tf = turnsForward
+                    road.tb = turnsBackward
+                }
+                road.pk = parking
+                road.b = bridge
+                road.sw = sidewalk
+                out[k]?.roads.append(road)
+            }
+            run = []
+        }
+        for i in 0..<(pts.count - 1) {
+            let a = pts[i], b = pts[i + 1]
+            let k = WorldTiles.key(lat: (a.0 + b.0) / 2, lng: (a.1 + b.1) / 2)
+            if k != runKey {
+                flush()
+                runKey = k
+                run = [a]
+            }
+            run.append(b)
+        }
+        flush()
+    }
+
+    static func roadShape(highway: String, tags: [String: String]) -> (rank: UInt8, width: Float, lanes: UInt8, oneway: Bool, tagged: Bool)? {
+        let oneway = tags["oneway"] == "yes" || tags["oneway"] == "1" || highway == "motorway" || tags["junction"] == "roundabout"
+        let rank: UInt8
+        var lanes: Int
+        switch highway {
+        case "motorway": rank = 0; lanes = 4
+        case "trunk": rank = 1; lanes = oneway ? 3 : 4
+        case "primary": rank = 2; lanes = oneway ? 3 : 5
+        case "secondary": rank = 3; lanes = oneway ? 2 : 4
+        case "tertiary": rank = 4; lanes = oneway ? 1 : 2
+        case "unclassified", "residential", "living_street": rank = 5; lanes = oneway ? 1 : 2
+        case "service": rank = 6; lanes = 1
+        case "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link": rank = 7; lanes = 1
+        default: return nil
+        }
+        var tagged = false
+        if let raw = tags["lanes"], let n = Int(raw.trimmingCharacters(in: .whitespaces)), (1...12).contains(n) {
+            lanes = n
+            tagged = true
+        }
+        var width: Double
+        switch rank {
+        case 5: width = tagged ? Double(lanes) * 3.4 + 2.2 : (oneway ? 6 : 9)
+        case 6: width = tagged ? Double(lanes) * 3.2 + 1 : 5
+        case 7: width = Double(lanes) * 3.6 + 2.6
+        case 4: width = Double(lanes) * 3.5 + (oneway ? 2 : 4)
+        default: width = Double(lanes) * 3.6 + 2
+        }
+        if let w = meters(tags["width"]), w >= 3, w <= 60 { width = w }
+        return (rank, Float(width), UInt8(max(1, min(12, lanes))), oneway, tagged)
+    }
+
+    /// How a road's lanes divide between the two directions, or nil when the map
+    /// leaves that open (an odd count on a two-way road with nothing more said).
+    static func laneSplit(total: Int, oneway: Bool, tags: [String: String]) -> (forward: UInt8, backward: UInt8)? {
+        if oneway { return (UInt8(total), 0) }
+        func count(_ key: String) -> Int? {
+            guard let raw = tags[key], let n = Int(raw.trimmingCharacters(in: .whitespaces)), (0...12).contains(n) else { return nil }
+            return n
+        }
+        let forward = count("lanes:forward"), backward = count("lanes:backward"), shared = count("lanes:both_ways")
+        if let forward, let backward {
+            return forward + backward <= total && forward + backward > 0 ? (UInt8(forward), UInt8(backward)) : nil
+        }
+        let rest = total - (shared ?? 0)
+        if let forward {
+            return forward <= rest && rest > 0 ? (UInt8(forward), UInt8(rest - forward)) : nil
+        }
+        if let backward {
+            return backward <= rest && rest > 0 ? (UInt8(rest - backward), UInt8(backward)) : nil
+        }
+        guard rest > 0, rest % 2 == 0 else { return nil }
+        return (UInt8(rest / 2), UInt8(rest / 2))
+    }
+
+    /// "left|through|through;right" as one number per lane: 1 left, 2 straight, 4 right, added together.
+    static func turnLanes(_ raw: String?) -> [UInt8]? {
+        guard let raw, !raw.isEmpty else { return nil }
+        var out: [UInt8] = []
+        var marked = false
+        for lane in raw.split(separator: "|", omittingEmptySubsequences: false) {
+            var mask: UInt8 = 0
+            for part in lane.split(separator: ";") {
+                switch part.trimmingCharacters(in: .whitespaces) {
+                case "left", "slight_left", "sharp_left", "reverse": mask |= 1
+                case "right", "slight_right", "sharp_right": mask |= 4
+                default: mask |= 2
+                }
+            }
+            if mask == 0 { mask = 2 } else if mask != 2 { marked = true }
+            out.append(mask)
+        }
+        // A list with no turn arrows in it says nothing useful.
+        return marked && out.count <= 12 ? out : nil
+    }
+
+    /// Which sides have parking along the curb: 1 left, 2 right (of the line as drawn).
+    static func parkingSides(_ tags: [String: String]) -> UInt8? {
+        func parks(_ side: String) -> Bool {
+            if let v = tags["parking:\(side)"], v == "lane" || v == "street_side" { return true }
+            if let v = tags["parking:lane:\(side)"], v == "parallel" || v == "diagonal" || v == "perpendicular" || v == "marked" { return true }
+            return false
+        }
+        var mask: UInt8 = 0
+        if parks("both") { mask = 3 }
+        if parks("left") { mask |= 1 }
+        if parks("right") { mask |= 2 }
+        return mask == 0 ? nil : mask
+    }
+
+    /// The name painted on the road: the street name, or the route number for a freeway.
+    static func roadName(tags: [String: String], rank: UInt8) -> String? {
+        if rank >= 6 { return nil }
+        if rank == 0, let ref = tags["ref"]?.split(separator: ";").first {
+            let short = ref.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: " ", with: "-")
+            if !short.isEmpty && short.count <= 10 { return short }
+        }
+        guard let raw = tags["name"]?.trimmingCharacters(in: .whitespaces), !raw.isEmpty else { return nil }
+        let short = shortName(raw)
+        return short.count <= 34 ? short : nil
+    }
+
+    private static let suffixes: [String: String] = [
+        "street": "St", "avenue": "Ave", "boulevard": "Blvd", "drive": "Dr", "lane": "Ln", "road": "Rd",
+        "court": "Ct", "place": "Pl", "circle": "Cir", "parkway": "Pkwy", "highway": "Hwy", "terrace": "Ter",
+        "trail": "Trl", "freeway": "Fwy", "expressway": "Expy", "square": "Sq", "route": "Rte",
+    ]
+    private static let compass: [String: String] = [
+        "north": "N", "south": "S", "east": "E", "west": "W",
+        "northeast": "NE", "northwest": "NW", "southeast": "SE", "southwest": "SW",
+    ]
+
+    /// "East Foothill Boulevard" as "E Foothill Blvd", the way street signs and the turn card write it.
+    static func shortName(_ name: String) -> String {
+        var words = name.split(separator: " ").map(String.init)
+        guard words.count >= 2 else { return name }
+        // A compass word at either end is a direction; in the middle it is part of the name.
+        if words.count >= 3, let c = compass[words[0].lowercased()] { words[0] = c }
+        if words.count >= 3, let c = compass[words[words.count - 1].lowercased()] { words[words.count - 1] = c }
+        var last = words.count - 1
+        if compass.values.contains(words[last]) && last >= 2 { last -= 1 }
+        if last >= 1, let s = suffixes[words[last].lowercased()] { words[last] = s }
+        return words.joined(separator: " ")
+    }
+
+    /// True when the point was a light, a stop sign or a camera (whether or not it landed in a wanted tile).
+    @discardableResult
+    private static func addSpot(lat: Double, lng: Double, tags: [String: String], into out: inout [String: WorldTile]) -> Bool {
+        let isSpot = tags["highway"] == "traffic_signals" || tags["highway"] == "stop"
+            || (tags["man_made"] == "surveillance" && tags["surveillance:type"] == "ALPR")
+        guard isSpot else { return false }
+        let key = WorldTiles.key(lat: lat, lng: lng)
+        guard out[key] != nil else { return true }
+        var spot = WorldSpot(k: 0, p: [Int32((lat * 1e6).rounded()), Int32((lng * 1e6).rounded())])
+        if tags["highway"] == "traffic_signals" {
+            spot.k = 0
+            spot.d = way(tags["traffic_signals:direction"] ?? tags["direction"])
+        } else if tags["highway"] == "stop" {
+            spot.k = 1
+            spot.d = way(tags["direction"])
+            if tags["stop"] == "all" { spot.a = true }
+        } else if tags["man_made"] == "surveillance", tags["surveillance:type"] == "ALPR" {
+            spot.k = 2
+            if let raw = tags["camera:direction"] ?? tags["direction"], let deg = Double(raw.trimmingCharacters(in: .whitespaces)),
+               deg >= 0, deg <= 360 {
+                spot.h = Int16(deg.rounded())
+            }
+            if let maker = (tags["manufacturer"] ?? tags["brand"] ?? tags["operator"])?.trimmingCharacters(in: .whitespaces),
+               !maker.isEmpty, maker.count <= 40 {
+                spot.m = maker
+            }
+        } else {
+            return true
+        }
+        if out[key]?.spots == nil { out[key]?.spots = [] }
+        out[key]?.spots?.append(spot)
+        return true
+    }
+
+    private static func way(_ raw: String?) -> Int8? {
+        switch raw {
+        case "forward": 1
+        case "backward": -1
+        default: nil
+        }
+    }
+
+    private static func areaKind(_ tags: [String: String]) -> UInt8? {
+        if tags["natural"] == "water" { return 1 }
+        if tags["amenity"] == "parking" {
+            if let p = tags["parking"], p == "multi-storey" || p == "underground" { return nil }
+            return 2
+        }
+        // Only the green kinds the world asks for: a named shop's lot or a school's grounds is not a park.
+        if let v = tags["leisure"], ["park", "pitch", "golf_course", "playground", "garden"].contains(v) { return 0 }
+        if let v = tags["landuse"], ["grass", "recreation_ground", "village_green", "forest", "cemetery"].contains(v) { return 0 }
+        if tags["natural"] == "wood" { return 0 }
+        // Brush and dry grassland are open ground, not lawn: they are drawn plain, not green.
+        if tags["landuse"] == "meadow" { return 3 }
+        if let v = tags["natural"], ["scrub", "grassland"].contains(v) { return 3 }
+        return nil
+    }
+
+    private static func addArea(_ pts: [(Double, Double)], kind: UInt8, name: String?, into out: inout [String: WorldTile]) {
+        guard let ring = ring(pts) else { return }
+        let key = centroidKey(ring)
+        guard out[key] != nil else { return }
+        var area = WorldArea(k: kind, p: flatten(ring))
+        area.n = name
+        out[key]?.areas.append(area)
+    }
+}
