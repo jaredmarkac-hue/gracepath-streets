@@ -1,0 +1,1128 @@
+Build of 077664c2455ebb6f490b97b7a33b50f5c4cc399d, run 51942415325
+readers: success, download: success, rows: success, check: success
+==== logs/log-0-reader/reader.log
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+both readers built
+==== logs/log-32.50/band.log
+== tools 11:44:58
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 32.50 to 32.75 11:45:14
+-rw-r--r-- 1 runner runner 27308657 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:46
+blocks 1841, nodes 31568, ways 294534, relations 348, tile rows 6500 to 6549, tile columns -24900 to -22801
+141M	work/blocks
+== the app's own reader 11:46:12
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 99114, failed 0, blocks 1841, road pieces 72669, buildings 145637, named places 6664
+trees 15197, foot and trail bridges 433, tunnel pieces 20
+-rw-r--r-- 1 runner runner 50002119 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:41
+an older copy of the app read 5886 of 5886 tiles: road pieces 72669, buildings 145637
+== area packs 11:46:46
+area packs: 12, all together 11.2 MB, biggest 6.9 MB (130_-469)
+13
+12M	out
+== done 11:46:52
+==== logs/log-32.75/band.log
+== tools 11:45:35
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 32.75 to 33.0 11:45:48
+-rw-r--r-- 1 runner runner 40023427 Dec 26 11:46 work/row.osm.pbf
+== blocks 11:46:11
+blocks 1841, nodes 31599, ways 360221, relations 432, tile rows 6550 to 6599, tile columns -24900 to -22801
+209M	work/blocks
+== the app's own reader 11:46:37
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 95980, failed 0, blocks 1841, road pieces 102736, buildings 214772, named places 10219
+trees 15245, foot and trail bridges 628, tunnel pieces 15
+-rw-r--r-- 1 runner runner 79259087 Dec 26 11:47 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:47:01
+an older copy of the app read 9020 of 9020 tiles: road pieces 102736, buildings 214772
+== area packs 11:47:07
+area packs: 15, all together 18.3 MB, biggest 13.3 MB (131_-469)
+16
+19M	out
+== done 11:47:13
+==== logs/log-33.00/band.log
+== tools 11:44:50
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 33.00 to 33.25 11:44:59
+-rw-r--r-- 1 runner runner 29673354 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:27
+blocks 1841, nodes 15486, ways 296223, relations 151, tile rows 6600 to 6649, tile columns -24900 to -22801
+187M	work/blocks
+== the app's own reader 11:45:53
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 95879, failed 0, blocks 1841, road pieces 79533, buildings 202951, named places 4503
+trees 4583, foot and trail bridges 329, tunnel pieces 5
+-rw-r--r-- 1 runner runner 73532326 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:20
+an older copy of the app read 9121 of 9121 tiles: road pieces 79533, buildings 202951
+== area packs 11:46:26
+area packs: 16, all together 17.3 MB, biggest 7.8 MB (132_-469)
+17
+18M	out
+== done 11:46:33
+==== logs/log-33.25/band.log
+== tools 11:44:47
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 33.25 to 33.5 11:44:59
+-rw-r--r-- 1 runner runner 17340385 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:28
+blocks 1841, nodes 16721, ways 122065, relations 374, tile rows 6650 to 6699, tile columns -24900 to -22801
+88M	work/blocks
+== the app's own reader 11:45:40
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 95264, failed 0, blocks 1841, road pieces 43613, buildings 74256, named places 1933
+trees 13901, foot and trail bridges 180, tunnel pieces 7
+-rw-r--r-- 1 runner runner 32264874 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:03
+an older copy of the app read 9736 of 9736 tiles: road pieces 43613, buildings 74256
+== area packs 11:46:06
+area packs: 18, all together 8.1 MB, biggest 3.2 MB (133_-471)
+19
+8.2M	out
+== done 11:46:09
+==== logs/log-33.50/band.log
+== tools 11:44:29
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 33.50 to 33.75 11:44:40
+-rw-r--r-- 1 runner runner 77205691 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:11
+blocks 1841, nodes 88560, ways 738819, relations 2266, tile rows 6700 to 6749, tile columns -24900 to -22801
+443M	work/blocks
+== the app's own reader 11:46:06
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 91712, failed 0, blocks 1841, road pieces 197131, buildings 514514, named places 13840
+trees 63143, foot and trail bridges 1012, tunnel pieces 21
+-rw-r--r-- 1 runner runner 170977072 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:50
+an older copy of the app read 13288 of 13288 tiles: road pieces 197131, buildings 514514
+== area packs 11:47:00
+area packs: 17, all together 38.9 MB, biggest 15.9 MB (134_-472)
+18
+39M	out
+== done 11:47:16
+==== logs/log-33.75/band.log
+== tools 11:44:36
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 33.75 to 34.0 11:45:08
+-rw-r--r-- 1 runner runner 183232210 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:33
+blocks 1841, nodes 127795, ways 2142975, relations 7649, tile rows 6750 to 6799, tile columns -24900 to -22801
+1.2G	work/blocks
+== the app's own reader 11:47:22
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 88679, failed 0, blocks 1841, road pieces 386411, buildings 1721366, named places 30061
+trees 61090, foot and trail bridges 1724, tunnel pieces 48
+-rw-r--r-- 1 runner runner 476255006 Dec 26 11:48 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:48:56
+an older copy of the app read 16321 of 16321 tiles: road pieces 386411, buildings 1721366
+== area packs 11:49:15
+area packs: 20, all together 98.0 MB, biggest 33.7 MB (135_-473)
+21
+99M	out
+== done 11:49:49
+==== logs/log-34.00/band.log
+== tools 11:46:07
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 34.00 to 34.25 11:46:18
+-rw-r--r-- 1 runner runner 213232523 Dec 26 11:46 work/row.osm.pbf
+== blocks 11:46:46
+blocks 1841, nodes 143669, ways 2209654, relations 15060, tile rows 6800 to 6849, tile columns -24900 to -22801
+1.3G	work/blocks
+== the app's own reader 11:49:03
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 84972, failed 0, blocks 1841, road pieces 417334, buildings 1748730, named places 41380
+trees 59376, foot and trail bridges 2452, tunnel pieces 104
+-rw-r--r-- 1 runner runner 515299757 Dec 26 11:50 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:50:24
+an older copy of the app read 20028 of 20028 tiles: road pieces 417334, buildings 1748730
+== area packs 11:50:48
+area packs: 26, all together 109.5 MB, biggest 35.4 MB (136_-474)
+27
+110M	out
+== done 11:51:33
+==== logs/log-34.25/band.log
+== tools 11:44:41
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 34.25 to 34.5 11:44:58
+-rw-r--r-- 1 runner runner 63720803 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:22
+blocks 1841, nodes 61028, ways 600663, relations 1586, tile rows 6850 to 6899, tile columns -24900 to -22801
+332M	work/blocks
+== the app's own reader 11:46:02
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 89042, failed 0, blocks 1841, road pieces 124931, buildings 460310, named places 9196
+trees 42210, foot and trail bridges 731, tunnel pieces 18
+-rw-r--r-- 1 runner runner 129268151 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:37
+an older copy of the app read 15958 of 15958 tiles: road pieces 124931, buildings 460310
+== area packs 11:46:44
+area packs: 27, all together 30.2 MB, biggest 8.3 MB (137_-474)
+28
+31M	out
+== done 11:46:54
+==== logs/log-34.50/band.log
+== tools 11:44:51
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 34.50 to 34.75 11:45:02
+-rw-r--r-- 1 runner runner 28125004 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:24
+blocks 1841, nodes 6838, ways 259982, relations 579, tile rows 6900 to 6949, tile columns -24900 to -22801
+156M	work/blocks
+== the app's own reader 11:45:41
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 90519, failed 0, blocks 1841, road pieces 61070, buildings 207158, named places 2459
+trees 4777, foot and trail bridges 70, tunnel pieces 5
+-rw-r--r-- 1 runner runner 60132341 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:08
+an older copy of the app read 14481 of 14481 tiles: road pieces 61070, buildings 207158
+== area packs 11:46:12
+area packs: 26, all together 13.6 MB, biggest 6.9 MB (138_-473)
+27
+14M	out
+== done 11:46:17
+==== logs/log-34.75/band.log
+== tools 11:44:39
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 34.75 to 35.0 11:44:49
+-rw-r--r-- 1 runner runner 16479840 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:20
+blocks 1841, nodes 5748, ways 79642, relations 77, tile rows 6950 to 6999, tile columns -24900 to -22801
+50M	work/blocks
+== the app's own reader 11:45:35
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 92911, failed 0, blocks 1841, road pieces 38428, buildings 50652, named places 1629
+trees 5757, foot and trail bridges 35, tunnel pieces 7
+-rw-r--r-- 1 runner runner 18300450 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:55
+an older copy of the app read 12089 of 12089 tiles: road pieces 38428, buildings 50652
+== area packs 11:45:58
+area packs: 25, all together 5.0 MB, biggest 1.3 MB (139_-482)
+26
+5.1M	out
+== done 11:46:01
+==== logs/log-35.00/band.log
+== tools 11:44:12
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 35.00 to 35.25 11:44:28
+-rw-r--r-- 1 runner runner 20118020 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:01
+blocks 1841, nodes 3040, ways 103702, relations 26, tile rows 7000 to 7049, tile columns -24900 to -22801
+69M	work/blocks
+== the app's own reader 11:45:17
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 91097, failed 0, blocks 1841, road pieces 42066, buildings 69936, named places 1683
+trees 5655, foot and trail bridges 78, tunnel pieces 3
+-rw-r--r-- 1 runner runner 23198787 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:46
+an older copy of the app read 13903 of 13903 tiles: road pieces 42066, buildings 69936
+== area packs 11:45:51
+area packs: 26, all together 6.4 MB, biggest 2.6 MB (140_-483)
+27
+6.6M	out
+== done 11:45:53
+==== logs/log-35.25/band.log
+== tools 11:45:04
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 35.25 to 35.5 11:45:17
+-rw-r--r-- 1 runner runner 40871869 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:51
+blocks 1841, nodes 73866, ways 322396, relations 287, tile rows 7050 to 7099, tile columns -24900 to -22801
+198M	work/blocks
+== the app's own reader 11:46:14
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 89788, failed 0, blocks 1841, road pieces 70523, buildings 257423, named places 3689
+trees 69598, foot and trail bridges 236, tunnel pieces 9
+-rw-r--r-- 1 runner runner 66523760 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:44
+an older copy of the app read 15212 of 15212 tiles: road pieces 70523, buildings 257423
+== area packs 11:46:49
+area packs: 26, all together 15.7 MB, biggest 7.6 MB (141_-477)
+27
+16M	out
+== done 11:46:55
+==== logs/log-35.50/band.log
+== tools 11:45:12
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 35.50 to 35.75 11:45:39
+-rw-r--r-- 1 runner runner 18512720 Dec 26 11:46 work/row.osm.pbf
+== blocks 11:46:21
+blocks 1841, nodes 5290, ways 112241, relations 45, tile rows 7100 to 7149, tile columns -24900 to -22801
+80M	work/blocks
+== the app's own reader 11:46:30
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 88333, failed 0, blocks 1841, road pieces 38490, buildings 78848, named places 1971
+trees 2548, foot and trail bridges 27, tunnel pieces 3
+-rw-r--r-- 1 runner runner 24468674 Dec 26 11:47 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:47:17
+an older copy of the app read 16667 of 16667 tiles: road pieces 38490, buildings 78848
+== area packs 11:47:20
+area packs: 25, all together 6.9 MB, biggest 2.1 MB (142_-483)
+26
+7.0M	out
+== done 11:47:22
+==== logs/log-35.75/band.log
+== tools 11:44:19
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 35.75 to 36.0 11:44:32
+-rw-r--r-- 1 runner runner 12960526 Dec 26 11:44 work/row.osm.pbf
+== blocks 11:44:58
+blocks 1841, nodes 1190, ways 24373, relations 36, tile rows 7150 to 7199, tile columns -24900 to -22801
+40M	work/blocks
+== the app's own reader 11:45:02
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 92721, failed 0, blocks 1841, road pieces 21363, buildings 10858, named places 410
+trees 915, foot and trail bridges 8, tunnel pieces 0
+-rw-r--r-- 1 runner runner 9168462 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:25
+an older copy of the app read 12279 of 12279 tiles: road pieces 21363, buildings 10858
+== area packs 11:45:27
+area packs: 25, all together 3.1 MB, biggest 0.4 MB (143_-477)
+26
+3.2M	out
+== done 11:45:29
+==== logs/log-36.00/band.log
+== tools 11:44:12
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 36.00 to 36.25 11:44:25
+-rw-r--r-- 1 runner runner 15721059 Dec 26 11:44 work/row.osm.pbf
+== blocks 11:44:59
+blocks 1841, nodes 13454, ways 75929, relations 43, tile rows 7200 to 7249, tile columns -24900 to -22801
+62M	work/blocks
+== the app's own reader 11:45:06
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 91046, failed 0, blocks 1841, road pieces 36182, buildings 46568, named places 1163
+trees 10325, foot and trail bridges 54, tunnel pieces 2
+-rw-r--r-- 1 runner runner 18241353 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:27
+an older copy of the app read 13954 of 13954 tiles: road pieces 36182, buildings 46568
+== area packs 11:45:30
+area packs: 25, all together 5.2 MB, biggest 1.3 MB (144_-477)
+26
+5.3M	out
+== done 11:45:32
+==== logs/log-36.25/band.log
+== tools 11:44:14
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 36.25 to 36.5 11:44:34
+-rw-r--r-- 1 runner runner 19183225 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:08
+blocks 1841, nodes 14999, ways 117420, relations 84, tile rows 7250 to 7299, tile columns -24900 to -22801
+82M	work/blocks
+== the app's own reader 11:45:23
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 89876, failed 0, blocks 1841, road pieces 49785, buildings 72812, named places 1761
+trees 11031, foot and trail bridges 106, tunnel pieces 3
+-rw-r--r-- 1 runner runner 25799650 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:00
+an older copy of the app read 15124 of 15124 tiles: road pieces 49785, buildings 72812
+== area packs 11:46:04
+area packs: 23, all together 7.0 MB, biggest 2.2 MB (145_-478)
+24
+7.1M	out
+== done 11:46:07
+==== logs/log-36.50/band.log
+== tools 11:44:40
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 36.50 to 36.75 11:44:48
+-rw-r--r-- 1 runner runner 31285901 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:08
+blocks 1841, nodes 13497, ways 225393, relations 543, tile rows 7300 to 7349, tile columns -24900 to -22801
+132M	work/blocks
+== the app's own reader 11:45:21
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 87332, failed 0, blocks 1841, road pieces 73246, buildings 151655, named places 4447
+trees 5363, foot and trail bridges 207, tunnel pieces 6
+-rw-r--r-- 1 runner runner 48077103 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:41
+an older copy of the app read 17668 of 17668 tiles: road pieces 73246, buildings 151655
+== area packs 11:45:44
+area packs: 22, all together 12.3 MB, biggest 3.7 MB (146_-488)
+23
+13M	out
+== done 11:45:48
+==== logs/log-36.75/band.log
+== tools 11:44:39
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 36.75 to 37.0 11:44:57
+-rw-r--r-- 1 runner runner 39896270 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:30
+blocks 1841, nodes 22470, ways 265543, relations 294, tile rows 7350 to 7399, tile columns -24900 to -22801
+142M	work/blocks
+== the app's own reader 11:45:55
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 88264, failed 0, blocks 1841, road pieces 93211, buildings 162408, named places 6912
+trees 13027, foot and trail bridges 353, tunnel pieces 2
+-rw-r--r-- 1 runner runner 52451057 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:24
+an older copy of the app read 16736 of 16736 tiles: road pieces 93211, buildings 162408
+== area packs 11:46:30
+area packs: 22, all together 13.2 MB, biggest 2.6 MB (147_-480)
+23
+14M	out
+== done 11:46:35
+==== logs/log-37.00/band.log
+== tools 11:44:37
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 37.00 to 37.25 11:44:48
+-rw-r--r-- 1 runner runner 45425205 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:15
+blocks 1841, nodes 11006, ways 215273, relations 1100, tile rows 7400 to 7449, tile columns -24900 to -22801
+137M	work/blocks
+== the app's own reader 11:45:38
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 85432, failed 0, blocks 1841, road pieces 62161, buildings 140706, named places 4008
+trees 6382, foot and trail bridges 457, tunnel pieces 1
+-rw-r--r-- 1 runner runner 50183337 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:05
+an older copy of the app read 19568 of 19568 tiles: road pieces 62161, buildings 140706
+== area packs 11:46:10
+area packs: 21, all together 13.4 MB, biggest 5.0 MB (148_-488)
+22
+14M	out
+== done 11:46:14
+==== logs/log-37.25/band.log
+== tools 11:44:27
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 37.25 to 37.5 11:44:39
+-rw-r--r-- 1 runner runner 92940753 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:03
+blocks 1841, nodes 92826, ways 811207, relations 4446, tile rows 7450 to 7499, tile columns -24900 to -22801
+436M	work/blocks
+== the app's own reader 11:45:57
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 85646, failed 0, blocks 1841, road pieces 164591, buildings 587781, named places 21861
+trees 54151, foot and trail bridges 1500, tunnel pieces 14
+-rw-r--r-- 1 runner runner 172884324 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:33
+an older copy of the app read 19354 of 19354 tiles: road pieces 164591, buildings 587781
+== area packs 11:46:43
+area packs: 20, all together 40.6 MB, biggest 20.1 MB (149_-488)
+21
+41M	out
+== done 11:46:57
+==== logs/log-37.50/band.log
+== tools 11:44:42
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 37.50 to 37.75 11:44:51
+-rw-r--r-- 1 runner runner 76868001 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:22
+blocks 1841, nodes 64548, ways 804971, relations 3015, tile rows 7500 to 7549, tile columns -24900 to -22801
+388M	work/blocks
+== the app's own reader 11:46:37
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 85741, failed 0, blocks 1841, road pieces 175904, buildings 599672, named places 14539
+trees 33288, foot and trail bridges 1133, tunnel pieces 35
+-rw-r--r-- 1 runner runner 158072394 Dec 26 11:47 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:47:27
+an older copy of the app read 19259 of 19259 tiles: road pieces 175904, buildings 599672
+== area packs 11:47:41
+area packs: 22, all together 36.9 MB, biggest 12.4 MB (150_-490)
+23
+37M	out
+== done 11:47:55
+==== logs/log-37.75/band.log
+== tools 11:45:34
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 37.75 to 38.0 11:45:46
+-rw-r--r-- 1 runner runner 86649103 Dec 26 11:46 work/row.osm.pbf
+== blocks 11:46:10
+blocks 1841, nodes 73506, ways 838857, relations 2006, tile rows 7550 to 7599, tile columns -24900 to -22801
+429M	work/blocks
+== the app's own reader 11:47:03
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 84061, failed 0, blocks 1841, road pieces 181849, buildings 615177, named places 26323
+trees 31576, foot and trail bridges 1716, tunnel pieces 81
+-rw-r--r-- 1 runner runner 175637945 Dec 26 11:47 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:47:37
+an older copy of the app read 20939 of 20939 tiles: road pieces 181849, buildings 615177
+== area packs 11:47:47
+area packs: 20, all together 41.4 MB, biggest 13.8 MB (151_-490)
+21
+42M	out
+== done 11:48:00
+==== logs/log-38.00/band.log
+== tools 11:44:12
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 38.00 to 38.25 11:44:23
+-rw-r--r-- 1 runner runner 40361624 Dec 26 11:44 work/row.osm.pbf
+== blocks 11:44:56
+blocks 1841, nodes 29031, ways 373401, relations 628, tile rows 7600 to 7649, tile columns -24900 to -22801
+190M	work/blocks
+== the app's own reader 11:45:28
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 84710, failed 0, blocks 1841, road pieces 97047, buildings 273913, named places 4088
+trees 20537, foot and trail bridges 570, tunnel pieces 5
+-rw-r--r-- 1 runner runner 74448659 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:59
+an older copy of the app read 20290 of 20290 tiles: road pieces 97047, buildings 273913
+== area packs 11:46:06
+area packs: 18, all together 19.0 MB, biggest 3.8 MB (152_-491)
+19
+20M	out
+== done 11:46:12
+==== logs/log-38.25/band.log
+== tools 11:44:47
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 38.25 to 38.5 11:44:56
+-rw-r--r-- 1 runner runner 47604034 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:19
+blocks 1841, nodes 31263, ways 545613, relations 653, tile rows 7650 to 7699, tile columns -24900 to -22801
+249M	work/blocks
+== the app's own reader 11:45:52
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 85342, failed 0, blocks 1841, road pieces 125360, buildings 408478, named places 6781
+trees 23922, foot and trail bridges 762, tunnel pieces 2
+-rw-r--r-- 1 runner runner 101059222 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:15
+an older copy of the app read 19658 of 19658 tiles: road pieces 125360, buildings 408478
+== area packs 11:46:21
+area packs: 18, all together 24.8 MB, biggest 6.2 MB (153_-491)
+19
+25M	out
+== done 11:46:28
+==== logs/log-38.50/band.log
+== tools 11:44:22
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 38.50 to 38.75 11:44:36
+-rw-r--r-- 1 runner runner 45113946 Dec 26 11:44 work/row.osm.pbf
+== blocks 11:45:00
+blocks 1841, nodes 40860, ways 545570, relations 457, tile rows 7700 to 7749, tile columns -24900 to -22801
+245M	work/blocks
+== the app's own reader 11:45:25
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 84648, failed 0, blocks 1841, road pieces 159618, buildings 368360, named places 9151
+trees 19584, foot and trail bridges 834, tunnel pieces 22
+-rw-r--r-- 1 runner runner 99743329 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:58
+an older copy of the app read 20352 of 20352 tiles: road pieces 159618, buildings 368360
+== area packs 11:46:04
+area packs: 18, all together 24.3 MB, biggest 9.6 MB (154_-486)
+19
+25M	out
+== done 11:46:09
+==== logs/log-38.75/band.log
+== tools 11:44:10
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 38.75 to 39.0 11:44:19
+-rw-r--r-- 1 runner runner 23517703 Dec 26 11:44 work/row.osm.pbf
+== blocks 11:44:42
+blocks 1841, nodes 26750, ways 209685, relations 133, tile rows 7750 to 7799, tile columns -24900 to -22801
+120M	work/blocks
+== the app's own reader 11:44:54
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 87007, failed 0, blocks 1841, road pieces 72451, buildings 130090, named places 3266
+trees 22483, foot and trail bridges 332, tunnel pieces 5
+-rw-r--r-- 1 runner runner 45914020 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:12
+an older copy of the app read 17993 of 17993 tiles: road pieces 72451, buildings 130090
+== area packs 11:45:15
+area packs: 17, all together 12.2 MB, biggest 4.1 MB (155_-486)
+18
+13M	out
+== done 11:45:18
+==== logs/log-39.00/band.log
+== tools 11:44:15
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 39.00 to 39.25 11:44:27
+-rw-r--r-- 1 runner runner 15610028 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:13
+blocks 1841, nodes 10575, ways 134974, relations 64, tile rows 7800 to 7849, tile columns -24900 to -22801
+84M	work/blocks
+== the app's own reader 11:45:24
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 87431, failed 0, blocks 1841, road pieces 54203, buildings 71712, named places 2290
+trees 7878, foot and trail bridges 208, tunnel pieces 3
+-rw-r--r-- 1 runner runner 29924737 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:44
+an older copy of the app read 17569 of 17569 tiles: road pieces 54203, buildings 71712
+== area packs 11:45:48
+area packs: 17, all together 8.4 MB, biggest 1.5 MB (156_-487)
+18
+8.5M	out
+== done 11:45:50
+==== logs/log-39.25/band.log
+== tools 11:44:38
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 39.25 to 39.5 11:44:44
+-rw-r--r-- 1 runner runner 17691195 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:03
+blocks 1841, nodes 4465, ways 58585, relations 35, tile rows 7850 to 7899, tile columns -24900 to -22801
+63M	work/blocks
+== the app's own reader 11:45:09
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 88681, failed 0, blocks 1841, road pieces 37157, buildings 21661, named places 1158
+trees 2826, foot and trail bridges 174, tunnel pieces 4
+-rw-r--r-- 1 runner runner 20565194 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:22
+an older copy of the app read 16319 of 16319 tiles: road pieces 37157, buildings 21661
+== area packs 11:45:25
+area packs: 17, all together 6.3 MB, biggest 1.1 MB (157_-481)
+18
+6.4M	out
+== done 11:45:26
+==== logs/log-39.50/band.log
+== tools 11:45:45
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 39.50 to 39.75 11:45:57
+-rw-r--r-- 1 runner runner 15960013 Dec 26 11:46 work/row.osm.pbf
+== blocks 11:46:19
+blocks 1841, nodes 1912, ways 41906, relations 25, tile rows 7900 to 7949, tile columns -24900 to -22801
+46M	work/blocks
+== the app's own reader 11:46:24
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 92777, failed 0, blocks 1841, road pieces 28350, buildings 20303, named places 1130
+trees 457, foot and trail bridges 105, tunnel pieces 2
+-rw-r--r-- 1 runner runner 13441669 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:39
+an older copy of the app read 12223 of 12223 tiles: road pieces 28350, buildings 20303
+== area packs 11:46:42
+area packs: 17, all together 4.1 MB, biggest 0.8 MB (158_-488)
+18
+4.2M	out
+== done 11:46:43
+==== logs/log-39.75/band.log
+== tools 11:44:37
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 39.75 to 40.0 11:44:55
+-rw-r--r-- 1 runner runner 18764623 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:15
+blocks 1841, nodes 1686, ways 35733, relations 10, tile rows 7950 to 7999, tile columns -24900 to -22801
+44M	work/blocks
+== the app's own reader 11:45:20
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 92814, failed 0, blocks 1841, road pieces 25707, buildings 15804, named places 728
+trees 404, foot and trail bridges 59, tunnel pieces 6
+-rw-r--r-- 1 runner runner 12539768 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:43
+an older copy of the app read 12186 of 12186 tiles: road pieces 25707, buildings 15804
+== area packs 11:45:45
+area packs: 17, all together 3.9 MB, biggest 0.6 MB (159_-488)
+18
+4.0M	out
+== done 11:45:47
+==== logs/log-40.00/band.log
+== tools 11:45:31
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 40.00 to 40.25 11:45:49
+-rw-r--r-- 1 runner runner 18729654 Dec 26 11:46 work/row.osm.pbf
+== blocks 11:46:11
+blocks 1841, nodes 559, ways 19562, relations 2, tile rows 8000 to 8049, tile columns -24900 to -22801
+36M	work/blocks
+== the app's own reader 11:46:15
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 93533, failed 0, blocks 1841, road pieces 22189, buildings 5525, named places 376
+trees 328, foot and trail bridges 20, tunnel pieces 2
+-rw-r--r-- 1 runner runner 10122971 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:33
+an older copy of the app read 11467 of 11467 tiles: road pieces 22189, buildings 5525
+== area packs 11:46:36
+area packs: 19, all together 3.3 MB, biggest 0.5 MB (160_-489)
+20
+3.4M	out
+== done 11:46:37
+==== logs/log-40.25/band.log
+== tools 11:45:42
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 40.25 to 40.5 11:46:01
+-rw-r--r-- 1 runner runner 17046318 Dec 26 11:46 work/row.osm.pbf
+== blocks 11:46:23
+blocks 1841, nodes 957, ways 27018, relations 9, tile rows 8050 to 8099, tile columns -24900 to -22801
+43M	work/blocks
+== the app's own reader 11:46:28
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 91599, failed 0, blocks 1841, road pieces 25773, buildings 11292, named places 593
+trees 232, foot and trail bridges 79, tunnel pieces 0
+-rw-r--r-- 1 runner runner 12177097 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:48
+an older copy of the app read 13401 of 13401 tiles: road pieces 25773, buildings 11292
+== area packs 11:46:50
+area packs: 19, all together 4.0 MB, biggest 0.7 MB (161_-490)
+20
+4.1M	out
+== done 11:46:52
+==== logs/log-40.50/band.log
+== tools 11:44:42
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 40.50 to 40.75 11:45:00
+-rw-r--r-- 1 runner runner 20396578 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:26
+blocks 1841, nodes 4159, ways 83684, relations 21, tile rows 8100 to 8149, tile columns -24900 to -22801
+73M	work/blocks
+== the app's own reader 11:45:34
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 92079, failed 0, blocks 1841, road pieces 32076, buildings 52771, named places 1759
+trees 1861, foot and trail bridges 118, tunnel pieces 0
+-rw-r--r-- 1 runner runner 22329876 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:03
+an older copy of the app read 12921 of 12921 tiles: road pieces 32076, buildings 52771
+== area packs 11:46:06
+area packs: 19, all together 6.3 MB, biggest 3.0 MB (162_-490)
+20
+6.4M	out
+== done 11:46:08
+==== logs/log-40.75/band.log
+== tools 11:44:58
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 40.75 to 41.0 11:45:14
+-rw-r--r-- 1 runner runner 16747803 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:38
+blocks 1841, nodes 3587, ways 47643, relations 30, tile rows 8150 to 8199, tile columns -24900 to -22801
+51M	work/blocks
+== the app's own reader 11:45:44
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 94042, failed 0, blocks 1841, road pieces 21728, buildings 29900, named places 1173
+trees 1043, foot and trail bridges 139, tunnel pieces 2
+-rw-r--r-- 1 runner runner 14234712 Dec 26 11:46 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:46:07
+an older copy of the app read 10958 of 10958 tiles: road pieces 21728, buildings 29900
+== area packs 11:46:10
+area packs: 18, all together 4.1 MB, biggest 1.4 MB (163_-497)
+19
+4.2M	out
+== done 11:46:12
+==== logs/log-41.00/band.log
+== tools 11:44:20
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 41.00 to 41.25 11:44:35
+-rw-r--r-- 1 runner runner 15785071 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:05
+blocks 1841, nodes 517, ways 14699, relations 2, tile rows 8200 to 8249, tile columns -24900 to -22801
+36M	work/blocks
+== the app's own reader 11:45:11
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 95630, failed 0, blocks 1841, road pieces 14007, buildings 6769, named places 230
+trees 163, foot and trail bridges 38, tunnel pieces 0
+-rw-r--r-- 1 runner runner 8665983 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:38
+an older copy of the app read 9370 of 9370 tiles: road pieces 14007, buildings 6769
+== area packs 11:45:41
+area packs: 18, all together 2.8 MB, biggest 0.4 MB (164_-490)
+19
+2.9M	out
+== done 11:45:42
+==== logs/log-41.25/band.log
+== tools 11:46:15
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 41.25 to 41.5 11:46:30
+-rw-r--r-- 1 runner runner 14234560 Dec 26 11:46 work/row.osm.pbf
+== blocks 11:46:53
+blocks 1841, nodes 874, ways 16860, relations 6, tile rows 8250 to 8299, tile columns -24900 to -22801
+39M	work/blocks
+== the app's own reader 11:46:56
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 95118, failed 0, blocks 1841, road pieces 15702, buildings 8053, named places 450
+trees 292, foot and trail bridges 94, tunnel pieces 1
+-rw-r--r-- 1 runner runner 8608030 Dec 26 11:47 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:47:14
+an older copy of the app read 9882 of 9882 tiles: road pieces 15702, buildings 8053
+== area packs 11:47:16
+area packs: 18, all together 2.8 MB, biggest 0.5 MB (165_-490)
+19
+2.9M	out
+== done 11:47:17
+==== logs/log-41.50/band.log
+== tools 11:44:48
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 41.50 to 41.75 11:45:02
+-rw-r--r-- 1 runner runner 13183279 Dec 26 11:45 work/row.osm.pbf
+== blocks 11:45:23
+blocks 1841, nodes 646, ways 13466, relations 2, tile rows 8300 to 8349, tile columns -24900 to -22801
+36M	work/blocks
+== the app's own reader 11:45:27
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 95856, failed 0, blocks 1841, road pieces 14854, buildings 4924, named places 278
+trees 292, foot and trail bridges 29, tunnel pieces 4
+-rw-r--r-- 1 runner runner 7691137 Dec 26 11:45 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:45:48
+an older copy of the app read 9144 of 9144 tiles: road pieces 14854, buildings 4924
+== area packs 11:45:50
+area packs: 18, all together 2.5 MB, biggest 0.4 MB (166_-492)
+19
+2.6M	out
+== done 11:45:51
+==== logs/log-41.75/band.log
+== tools 11:46:16
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+== cut out the row 41.75 to 42.0 11:46:34
+-rw-r--r-- 1 runner runner 13529160 Dec 26 11:46 work/row.osm.pbf
+== blocks 11:46:56
+blocks 1841, nodes 545, ways 19348, relations 2, tile rows 8350 to 8399, tile columns -24900 to -22801
+40M	work/blocks
+== the app's own reader 11:46:59
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+tiles 105000, empty 93513, failed 0, blocks 1841, road pieces 15759, buildings 7703, named places 284
+trees 185, foot and trail bridges 64, tunnel pieces 10
+-rw-r--r-- 1 runner runner 8911430 Dec 26 11:47 work/tiles.tsv
+== can a copy of the app from before trees still read these 11:47:18
+an older copy of the app read 11487 of 11487 tiles: road pieces 15759, buildings 7703
+== area packs 11:47:21
+area packs: 19, all together 2.9 MB, biggest 0.4 MB (167_-497)
+20
+3.0M	out
+== done 11:47:22
+==== logs/log-publish/publish.log
+area packs: 766, all together 683.9 MB, biggest 136_-474 at 35.4 MB
+today's packs: 766, 680.3 MB, made 2026-12-26
+new packs: 766, 683.9 MB, made 2026-12-26
+areas only in today's packs: 0 
+areas only in the new packs: 0 
+new size over today's size, pack by pack: smallest 0.49 (137_-462), middle 1.00, biggest 2.76 (137_-458)
+packs more than a fifth smaller than today: 9 137_-462:0.49 163_-480:0.62 166_-484:0.65 167_-484:0.65 160_-488:0.73 164_-480:0.78 163_-484:0.79 164_-484:0.79 163_-483:0.80
+the new build covers what today's packs cover
+lakes and rivers cut to tiles: 3360, pieces 69587, dry ones left out 22280, unreadable 0
+biggest: Salton Sea (3351), Lake Tahoe (2278), Shasta Lake (1301), Mono Lake (907), Clear Lake (863), Lake Oroville (662), Lake Havasu (635), Lake Berryessa (635), Trinity Lake (574), Eagle Lake (574), Don Pedro Reservoir (558), Clear Lake Reservoir (535), Lake Almanor (525), New Melones Lake (412), Owens Lake (383), Folsom Lake (348), San Luis Reservoir (344), Lake McClure (333), Lake Nacimiento (295), Lake Isabella (227), Camanche Reservoir (227), Imperial Reservoir (223), New Bullards Bar Reservoir (210), Tule Lake (200), Lake San Antonio (189)
