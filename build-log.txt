@@ -1,0 +1,15 @@
+Build of a678a2c95d7c75955f905bd321af62a05bdec766, run 51911451784
+readers: success, download: failure, rows: skipped, holding release: skipped
+==== logs/log-0-reader/reader.log
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+25 | 
+26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+   |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+both readers built
