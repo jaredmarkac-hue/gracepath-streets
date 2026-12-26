@@ -63,6 +63,12 @@ struct WorldRoad: Codable, Sendable {
     var b: UInt8? = nil
     /// False when the map says there is no sidewalk. nil when it doesn't say.
     var sw: Bool? = nil
+    /// The speed limit in miles an hour, only when the map gives one in miles an hour.
+    var ms: UInt8? = nil
+    /// A freeway ramp's exit number and where its sign says it leads ("Haven Ave"),
+    /// each only when the map has it, and only on the ramp's first piece.
+    var e: String? = nil
+    var d: String? = nil
 }
 
 /// Something standing at one spot. `p` is lat, lng × 1e6.

@@ -429,6 +429,10 @@ enum WorldParser {
         }
         var sidewalk: Bool?
         if let s = tags["sidewalk"], s == "no" || s == "none" { sidewalk = false }
+        let limit = speedLimit(tags["maxspeed"])
+        // What the exit sign for a freeway ramp says. It goes on the ramp's first piece only.
+        var signWords: (number: String?, to: String?) = (nil, nil)
+        if highway == "motorway_link" || highway == "trunk_link" { signWords = exitWords(tags) }
 
         // Each stretch between two points goes to the tile its middle sits in, so a
         // road that crosses tiles is drawn once, with no gaps.
@@ -448,6 +452,9 @@ enum WorldParser {
                 road.pk = parking
                 road.b = bridge
                 road.sw = sidewalk
+                road.ms = limit
+                road.e = signWords.number
+                road.d = signWords.to
                 if tunnel {
                     // Read first, then write: the tile can't be read and changed in one step.
                     var kept = out[k]?.tunnels ?? []
@@ -457,6 +464,8 @@ enum WorldParser {
                     out[k]?.roads.append(road)
                 }
             }
+            // The ramp's first piece has been dealt with, kept or not: later pieces carry no sign.
+            if run.count >= 2 { signWords = (nil, nil) }
             run = []
         }
         for i in 0..<(pts.count - 1) {
@@ -502,6 +511,34 @@ enum WorldParser {
         }
         if let w = meters(tags["width"]), w >= 3, w <= 60 { width = w }
         return (rank, Float(width), UInt8(max(1, min(12, lanes))), oneway, tagged)
+    }
+
+    /// "45 mph" as 45. Only a limit written in miles an hour counts: a bare number is
+    /// kilometers an hour by the map's rules, and some mappers here mean miles by it,
+    /// so it can't be trusted either way and is left out.
+    static func speedLimit(_ raw: String?) -> UInt8? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespaces).lowercased(), raw.hasSuffix("mph") else { return nil }
+        let number = raw.dropLast(3).trimmingCharacters(in: .whitespaces)
+        guard let value = Int(number), value >= 5, value <= 85 else { return nil }
+        return UInt8(value)
+    }
+
+    /// The exit number and destination the map gives a freeway ramp, each nil when it has none.
+    /// The destination is kept short: at most two of the names on the sign, written the way signs do.
+    static func exitWords(_ tags: [String: String]) -> (number: String?, to: String?) {
+        var number: String?
+        if let raw = tags["junction:ref"]?.trimmingCharacters(in: .whitespaces), !raw.isEmpty, raw.count <= 6 { number = raw }
+        var to: String?
+        if let raw = tags["destination:street"] ?? tags["destination"] ?? tags["destination:ref"] {
+            let names = raw.split(separator: ";").map { shortName($0.trimmingCharacters(in: .whitespaces)) }.filter { !$0.isEmpty }
+            let line = names.prefix(2).joined(separator: " / ")
+            if !line.isEmpty, line.count <= 40 {
+                to = line
+            } else if let first = names.first, first.count <= 40 {
+                to = first
+            }
+        }
+        return (number, to)
     }
 
     /// How a road's lanes divide between the two directions, or nil when the map
