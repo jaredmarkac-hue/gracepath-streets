@@ -2,11 +2,11 @@
 # Older copies of the app read "california-1" (before trees, trail bridges and tunnels) or
 # "california-2" (before speed limits and exit names). This build never touches either.
 # The new list is held against "california-2" before anything is uploaded.
-# Runs only when a branch named build/... is pushed, or when started by hand.
+# Runs only when a branch named build/california... is pushed, or when started by hand.
 name: Build street packs
 on:
   push:
-    branches: ["build/**"]
+    branches: ["build/california**"]
   workflow_dispatch:
 permissions:
   contents: write

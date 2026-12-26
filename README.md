@@ -6,6 +6,9 @@ buildings and place names without waiting on a map server.
 - One pack per quarter degree of the map, named for its south-west corner, plus `packs.json`,
   the list of packs and their sizes. They are published under Releases: `california-1` for
   copies of the app up to December 2026, `california-2` for later ones.
+- Arizona, Nevada and Utah have releases of their own (`arizona-1`, `nevada-1`, `utah-1`) once they
+  are published. An area on a state line is whole there, both sides of it, and its big lakes and
+  rivers are cut to the app's tiles so they draw.
 - `tools/` holds the scripts that build the packs from an OpenStreetMap extract.
 - A pack carries streets, buildings, parks, water, places, traffic lights and stop signs. In
   `california-2` it also carries the trees and tree rows the map marks, foot and trail bridges,

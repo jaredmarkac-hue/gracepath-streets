@@ -1,0 +1,45 @@
+# Puts the packs that build-states.yml made and checked into three new releases:
+# arizona-1, nevada-1 and utah-1. It adds releases only: it stops if one of them already holds
+# a list, and never touches a California release.
+# Runs only when a branch named publish/states... is pushed. The run whose packs it takes is
+# written in publish-states-run.txt.
+name: Publish Arizona, Nevada and Utah packs
+on:
+  push:
+    branches: ["publish/states**"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the checked packs, check them again, publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN=$(tr -dc 0-9 < publish-states-run.txt)
+          mkdir -p all got
+          gh run download "$RUN" --pattern 'packs-*' --dir got
+          for part in got/*; do cp -r "$part"/. all/; done
+          python3 tools/states_check.py all lists
+          for state in arizona nevada utah; do
+            TAG="$state-1"
+            if curl -sSL --fail -o /dev/null "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/packs.json"; then
+              echo "$TAG is already published"; exit 1
+            fi
+          done
+          for state in arizona nevada utah; do
+            TAG="$state-1"
+            printf 'Street packs for the GracePath app, one per quarter degree. Areas on the state line are whole, both sides.\n\nMap data from OpenStreetMap contributors, under the Open Database License (ODbL).\n' > notes.md
+            gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "${state^} streets 1" --notes-file notes.md --latest=false --target "$GITHUB_SHA"
+            send() { for try in 1 2 3 4; do gh release upload "$TAG" --clobber "$@" && return 0; sleep 20; done; return 1; }
+            ls "all/$state"/*.pack > files.txt
+            while mapfile -t -n 25 group && ((${#group[@]})); do send "${group[@]}"; done < files.txt
+            # The list goes last: the app looks for nothing until it is there.
+            send "lists/$state/packs.json"
+            gh release view "$TAG" --json assets --jq '.assets | length'
+          done

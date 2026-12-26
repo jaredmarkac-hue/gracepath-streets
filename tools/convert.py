@@ -54,9 +54,19 @@ def want_relation(t):
     return "building" in t or t.get("leisure") in ("park", "golf_course")
 
 
+def big_water(shape):
+    """A lake or river too big for one tile. The app keeps an outline whole in a single tile and
+    drops the longest ones, so tools/water.py cuts these to the tiles instead."""
+    lats = [p["lat"] for p in shape]
+    lons = [p["lon"] for p in shape]
+    return len(shape) > 1000 or max(lats) - min(lats) > 2 * DEG or max(lons) - min(lons) > 2 * DEG
+
+
 def main():
     path, out_dir = sys.argv[1], sys.argv[2]
     south, west, north, east = (float(v) for v in sys.argv[3:7])
+    # Optional: the lakes and rivers cut to tiles by tools/water.py. California's build doesn't pass it.
+    water = sys.argv[7] if len(sys.argv) > 7 else None
     os.makedirs(out_dir, exist_ok=True)
     a_min, a_max = math.floor(south / DEG + 1e-9), math.ceil(north / DEG - 1e-9) - 1
     b_min, b_max = math.floor(west / DEG + 1e-9), math.ceil(east / DEG - 1e-9) - 1
@@ -143,6 +153,10 @@ def main():
                 continue
             if is_member:
                 member_shapes[o.id] = shape
+            if wanted and water and tags.get("natural") == "water" and "building" not in tags:
+                # A dry lake or a wash is not drawn as water, and the big ones come from the water file.
+                if tags.get("intermittent") == "yes" or tags.get("seasonal") == "yes" or big_water(shape):
+                    wanted = False
             if wanted:
                 lats = [p["lat"] for p in shape]
                 lons = [p["lon"] for p in shape]
@@ -160,6 +174,20 @@ def main():
             lons.extend(p["lon"] for p in shape)
         if parts:
             put({"type": "relation", "tags": tags, "members": parts}, min(lats), min(lons), max(lats), max(lons))
+
+    if water:
+        with open(water, encoding="utf-8") as f:
+            for line in f:
+                key, name, ring = line.rstrip("\n").split("\t")
+                a, b = (int(v) for v in key.split("_"))
+                if not (a_min <= a <= a_max and b_min <= b <= b_max):
+                    continue
+                tags = {"natural": "water"}
+                if name:
+                    tags["name"] = name
+                lat, lon = (a + 0.5) * DEG, (b + 0.5) * DEG
+                put({"type": "way", "tags": tags,
+                     "geometry": [{"lat": p[0], "lon": p[1]} for p in json.loads(ring)]}, lat, lon, lat, lon)
 
     flush()
     # Each block becomes one answer in the map servers' own layout.

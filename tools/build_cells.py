@@ -56,25 +56,9 @@ def inside(rings, lng, lat):
     return hit
 
 
-def main():
-    tsv, out_dir = sys.argv[1], sys.argv[2]
-    rings = read_poly(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
+def write_packs(cells, out_dir):
+    """Writes one pack per area and packs.json. `cells` is {(ca, cb): [(tile key, squeezed tile)]}."""
     os.makedirs(out_dir, exist_ok=True)
-    cells = {}
-    with open(tsv, "rb") as f:
-        for line in f:
-            line = line.rstrip(b"\n")
-            if not line:
-                continue
-            key, _, body = line.partition(b"\t")
-            key = key.decode("ascii")
-            a, b = (int(v) for v in key.split("_"))
-            if rings is not None and not inside(rings, (b + 0.5) * DEG, (a + 0.5) * DEG):
-                # Past the edge of the area the extract covers, the streets were cut off, so those
-                # tiles are left out and the app still asks elsewhere for them.
-                continue
-            cells.setdefault((a // PER_CELL, b // PER_CELL), []).append((key, squeeze(body) if body else b""))
-
     made = datetime.date.today().isoformat()
     listing = {}
     total = 0
@@ -110,6 +94,29 @@ def main():
         json.dump({"packs": listing, "made": made}, f, separators=(",", ":"))
     mb = 1024.0 * 1024.0
     print("area packs: %d, all together %.1f MB, biggest %.1f MB (%s)" % (len(listing), total / mb, biggest[0] / mb, biggest[1]))
+
+
+
+def main():
+    tsv, out_dir = sys.argv[1], sys.argv[2]
+    rings = read_poly(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
+    os.makedirs(out_dir, exist_ok=True)
+    cells = {}
+    with open(tsv, "rb") as f:
+        for line in f:
+            line = line.rstrip(b"\n")
+            if not line:
+                continue
+            key, _, body = line.partition(b"\t")
+            key = key.decode("ascii")
+            a, b = (int(v) for v in key.split("_"))
+            if rings is not None and not inside(rings, (b + 0.5) * DEG, (a + 0.5) * DEG):
+                # Past the edge of the area the extract covers, the streets were cut off, so those
+                # tiles are left out and the app still asks elsewhere for them.
+                continue
+            cells.setdefault((a // PER_CELL, b // PER_CELL), []).append((key, squeeze(body) if body else b""))
+
+    write_packs(cells, out_dir)
 
 
 if __name__ == "__main__":
