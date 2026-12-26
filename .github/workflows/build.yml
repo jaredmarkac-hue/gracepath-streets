@@ -40,8 +40,9 @@ jobs:
         run: |
           mkdir -p state
           date -u +%T
-          curl -sSL --fail --retry 3 -o state/california.osm.pbf https://download.geofabrik.de/north-america/us/california-latest.osm.pbf
-          curl -sSL --fail --retry 3 -o state/area.poly https://download.geofabrik.de/north-america/us/california.poly
+          # The map's server sometimes won't pick up at the first try, so every kind of failure is tried again.
+          curl -sSL --fail --retry 8 --retry-delay 30 --retry-all-errors -o state/california.osm.pbf https://download.geofabrik.de/north-america/us/california-latest.osm.pbf
+          curl -sSL --fail --retry 8 --retry-delay 30 --retry-all-errors -o state/area.poly https://download.geofabrik.de/north-america/us/california.poly
           date -u +%T
           ls -l state
       - uses: actions/upload-artifact@v4
@@ -143,7 +144,11 @@ jobs:
               echo "==== $f"
               grep -v "^could not read" "$f" | tail -n 45
             done
-          } > build-log.txt
+          } > /tmp/build-log.txt
+          # The branch may have moved since this build began (an earlier log, a second try).
+          git fetch -q origin "$GITHUB_REF_NAME"
+          git checkout -q FETCH_HEAD
+          cp /tmp/build-log.txt build-log.txt
           git config user.name "street packs build"
           git config user.email "noreply@github.com"
           git add build-log.txt
