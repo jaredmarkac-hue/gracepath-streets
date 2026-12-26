@@ -2,3 +2,4 @@ work/
 out/
 all/
 *.log
+__pycache__/
