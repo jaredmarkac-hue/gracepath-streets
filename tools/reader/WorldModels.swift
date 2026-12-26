@@ -106,7 +106,7 @@ struct WorldTile: Codable, Sendable {
     var trees: [Int32]? = nil
     /// Foot and bike bridges.
     var overs: [WorldOver]? = nil
-    /// Roads the map marks as tunnels or covered, never guessed. They are kept apart from
+    /// Roads the map marks as tunnels, never guessed. They are kept apart from
     /// `roads` so a build of the app from before tunnels reads the same streets it always did.
     var tunnels: [WorldRoad]? = nil
 }

@@ -400,11 +400,10 @@ enum WorldParser {
     private static func addRoad(_ pts: [(Double, Double)], highway: String, tags: [String: String], into out: inout [String: WorldTile]) {
         if highway == "service", let s = tags["service"], s == "driveway" || s == "parking_aisle" || s == "drive-through" { return }
         if tags["area"] == "yes" { return }
-        // A tunnel or a covered road is kept and marked, so the world can put a roof over
-        // it. Only the map's own word counts: a road that merely runs low gets no roof.
-        var tunnel = false
-        if let t = tags["tunnel"], t == "yes" || t == "building_passage" || t == "avalanche_protector" { tunnel = true }
-        if tags["covered"] == "yes" { tunnel = true }
+        // A road the map itself calls a tunnel is kept and marked, so the world can put a roof
+        // over it. A road that is only covered for a moment (under a trail bridge, a gas station
+        // roof, a building's upper floors) stays an ordinary road, and so does one that merely runs low.
+        let tunnel = tags["tunnel"] == "yes"
         let below = tags["layer"].flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }.map { $0 < 0 } ?? false
         // Service ways underground are parking garages and loading docks: left out, as before.
         if highway == "service", tunnel || below { return }
