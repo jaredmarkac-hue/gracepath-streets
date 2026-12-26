@@ -450,7 +450,10 @@ enum WorldParser {
                 road.b = bridge
                 road.sw = sidewalk
                 if tunnel {
-                    out[k]?.tunnels = (out[k]?.tunnels ?? []) + [road]
+                    // Read first, then write: the tile can't be read and changed in one step.
+                    var kept = out[k]?.tunnels ?? []
+                    kept.append(road)
+                    out[k]?.tunnels = kept
                 } else {
                     out[k]?.roads.append(road)
                 }
