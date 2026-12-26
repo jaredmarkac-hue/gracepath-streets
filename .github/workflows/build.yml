@@ -1,15 +1,14 @@
-# Builds California's street packs from OpenStreetMap and puts them in the release "california-3".
-# Older copies of the app read "california-1" (before trees, trail bridges and tunnels) or
-# "california-2" (before speed limits and exit names). This build never touches either.
-# The new list is held against "california-2" before anything is uploaded.
-# Runs only when a branch named build/california... is pushed, or when started by hand.
-name: Build street packs
+# Builds California's street packs from OpenStreetMap and checks them against "california-3".
+# It publishes NOTHING: the packs wait as this run's own files, and publish-california.yml puts
+# them in the release "california-4" later. New in this set: big lakes and rivers draw, dry ones don't.
+# Older copies of the app read "california-1", "california-2" or "california-3", which stay as they are.
+# Runs only when a branch named build/california... is pushed.
+name: Build California packs (no release)
 on:
   push:
     branches: ["build/california**"]
-  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   reader:
     # A quick try of the two readers, so a mistake in them stops the build in a minute.
@@ -37,7 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Download California once
+      - uses: actions/checkout@v4
+      - name: Download California once, and cut its big lakes and rivers to the tiles
         run: |
           mkdir -p state
           date -u +%T
@@ -45,6 +45,11 @@ jobs:
           curl -sSL --fail --retry 8 --retry-delay 30 --retry-all-errors -o state/california.osm.pbf https://download.geofabrik.de/north-america/us/california-latest.osm.pbf
           curl -sSL --fail --retry 8 --retry-delay 30 --retry-all-errors -o state/area.poly https://download.geofabrik.de/north-america/us/california.poly
           date -u +%T
+          sudo apt-get update -qq >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq osmium-tool >/dev/null
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet osmium shapely
+          osmium tags-filter state/california.osm.pbf wr/natural=water -o water.osm.pbf --no-progress
+          /tmp/venv/bin/python tools/water.py water.osm.pbf state/water.tsv 32.5 -124.5 42 -114 | tee state/water.log
           ls -l state
       - uses: actions/upload-artifact@v4
         with:
@@ -71,12 +76,12 @@ jobs:
           set -o pipefail
           sudo apt-get update -qq >/dev/null 2>&1 || true
           sudo apt-get install -y -qq osmium-tool >/dev/null
-          bash tools/band.sh "${{ matrix.south }}" state/california.osm.pbf state/area.poly 2>&1 | tee band.log | grep -v "^could not read" | tail -60
+          bash tools/band.sh "${{ matrix.south }}" state/california.osm.pbf state/area.poly state/water.tsv 2>&1 | tee band.log | grep -v "^could not read" | tail -60
       - uses: actions/upload-artifact@v4
         with:
           name: band-${{ matrix.south }}
           path: out/
-          retention-days: 3
+          retention-days: 45
           compression-level: 0
       - uses: actions/upload-artifact@v4
         if: always()
@@ -84,10 +89,10 @@ jobs:
           name: log-${{ matrix.south }}
           path: band.log
           retention-days: 3
-  publish:
+  check:
     needs: band
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -95,25 +100,26 @@ jobs:
           path: all
           pattern: band-*
           merge-multiple: true
-      - name: Check the new packs against the last release, then publish them
+      - uses: actions/download-artifact@v4
+        with:
+          name: state
+          path: state
+      - name: Hold the new packs against the last release
         env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: california-3
-          LIVE: california-2
+          LIVE: california-3
         run: |
           set -o pipefail
+          cat state/water.log > count.txt
           python3 tools/publish.py all | tee summary.txt
           curl -sSL --fail --retry 3 -o live.json "https://github.com/$GITHUB_REPOSITORY/releases/download/$LIVE/packs.json"
           python3 tools/compare.py all/packs.json live.json | tee compare.txt
-          printf 'Street packs for the GracePath app, one per quarter degree.\n\nMap data from OpenStreetMap contributors, under the Open Database License (ODbL).\n\n' > notes.md
-          cat summary.txt >> notes.md
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "California streets 3: with speed limits and exit names" --notes-file notes.md --latest=false --target "$GITHUB_SHA"
-          send() { for try in 1 2 3 4; do gh release upload "$TAG" --clobber "$@" && return 0; sleep 20; done; return 1; }
-          ls all/*.pack > files.txt
-          while mapfile -t -n 25 group && ((${#group[@]})); do send "${group[@]}"; done < files.txt
-          send all/packs.json
-          gh release edit "$TAG" --notes-file notes.md
-          gh release view "$TAG" --json assets --jq '.assets | length' | tee count.txt
+          mkdir -p look
+          cp all/packs.json all/136_-468.pack all/136_-469.pack all/137_-469.pack all/137_-468.pack look/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: look
+          path: look/
+          retention-days: 3
       - name: Keep what the checks said
         if: always()
         run: cat summary.txt compare.txt count.txt > publish.log 2>/dev/null || true
@@ -126,11 +132,18 @@ jobs:
   log:
     # Writes what every step said into build-log.txt on this branch, pass or fail.
     if: always()
-    needs: [reader, fetch, band, publish]
+    needs: [reader, fetch, band, check]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: look
+          path: /tmp/look
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -140,7 +153,7 @@ jobs:
         run: |
           {
             echo "Build of $GITHUB_SHA, run $GITHUB_RUN_ID"
-            echo "readers: ${{ needs.reader.result }}, download: ${{ needs.fetch.result }}, rows: ${{ needs.band.result }}, release: ${{ needs.publish.result }}"
+            echo "readers: ${{ needs.reader.result }}, download: ${{ needs.fetch.result }}, rows: ${{ needs.band.result }}, check: ${{ needs.check.result }}"
             for f in $(ls logs/*/* 2>/dev/null | sort); do
               echo "==== $f"
               grep -v "^could not read" "$f" | tail -n 45
@@ -152,6 +165,7 @@ jobs:
           cp /tmp/build-log.txt build-log.txt
           git config user.name "street packs build"
           git config user.email "noreply@github.com"
-          git add build-log.txt
+          rm -rf look && cp -r /tmp/look look 2>/dev/null || true
+          git add -A build-log.txt $(ls -d look 2>/dev/null)
           git commit -q -m "Build log" || exit 0
           git push origin "HEAD:$GITHUB_REF_NAME"

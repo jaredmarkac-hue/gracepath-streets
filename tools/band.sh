@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds the area packs for one quarter-degree row: bash tools/band.sh <south> <state.osm.pbf> <area.poly>
+# Builds the area packs for one quarter-degree row: bash tools/band.sh <south> <state.osm.pbf> <area.poly> [water.tsv]
 set -euo pipefail
-SOUTH="$1"; STATE="$2"; POLY="$3"
+SOUTH="$1"; STATE="$2"; POLY="$3"; WATER="${4:-}"
 NORTH=$(python3 -c "print($SOUTH + 0.25)")
 WEST=-124.5; EAST=-114.0
 
@@ -19,7 +19,7 @@ rm -f "$STATE"
 ls -l work/row.osm.pbf
 
 echo "== blocks $(date -u +%T)"
-work/venv/bin/python tools/convert.py work/row.osm.pbf work/blocks "$SOUTH" "$WEST" "$NORTH" "$EAST"
+work/venv/bin/python tools/convert.py work/row.osm.pbf work/blocks "$SOUTH" "$WEST" "$NORTH" "$EAST" ${WATER:+"$WATER"}
 du -sh work/blocks
 
 echo "== the app's own reader $(date -u +%T)"

@@ -65,7 +65,7 @@ def big_water(shape):
 def main():
     path, out_dir = sys.argv[1], sys.argv[2]
     south, west, north, east = (float(v) for v in sys.argv[3:7])
-    # Optional: the lakes and rivers cut to tiles by tools/water.py. California's build doesn't pass it.
+    # Optional: the lakes and rivers cut to tiles by tools/water.py.
     water = sys.argv[7] if len(sys.argv) > 7 else None
     os.makedirs(out_dir, exist_ok=True)
     a_min, a_max = math.floor(south / DEG + 1e-9), math.ceil(north / DEG - 1e-9) - 1
