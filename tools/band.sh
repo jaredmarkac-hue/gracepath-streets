@@ -28,6 +28,10 @@ swiftc -O tools/reader/WorldModels.swift tools/reader/WorldParser.swift tools/ma
 rm -rf work/blocks
 ls -l work/tiles.tsv
 
+echo "== can a copy of the app from before trees still read these $(date -u +%T)"
+swiftc -O tools/oldread/WorldModels.swift tools/oldread/main.swift -o work/oldread
+./work/oldread < work/tiles.tsv
+
 echo "== area packs $(date -u +%T)"
 work/venv/bin/python tools/build_cells.py work/tiles.tsv out "$POLY"
 mv out/packs.json "out/list-$SOUTH.json"

@@ -1,4 +1,6 @@
-# Builds California's street packs from OpenStreetMap and publishes them as a release.
+# Builds California's street packs from OpenStreetMap and puts them in a holding release,
+# "california-next". Nothing the app reads is touched: the app reads "california-1", and the
+# new build only takes that name after it has been checked.
 # Runs only when a branch named build/... is pushed, or when started by hand.
 name: Build street packs
 on:
@@ -8,7 +10,29 @@ on:
 permissions:
   contents: write
 jobs:
+  reader:
+    # A quick try of the two readers, so a mistake in them stops the build in a minute.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both readers
+        run: |
+          set -o pipefail
+          {
+            swiftc --version
+            swiftc -O tools/reader/WorldModels.swift tools/reader/WorldParser.swift tools/main.swift -o /tmp/packtool
+            swiftc -O tools/oldread/WorldModels.swift tools/oldread/main.swift -o /tmp/oldread
+            echo "both readers built"
+          } 2>&1 | tee reader.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-0-reader
+          path: reader.log
+          retention-days: 3
   fetch:
+    needs: reader
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -52,6 +76,12 @@ jobs:
           path: out/
           retention-days: 3
           compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-${{ matrix.south }}
+          path: band.log
+          retention-days: 3
   publish:
     needs: band
     runs-on: ubuntu-latest
@@ -63,19 +93,59 @@ jobs:
           path: all
           pattern: band-*
           merge-multiple: true
-      - name: Publish the packs
+      - name: Check the new packs against today's, then put them in the holding release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: california-1
+          TAG: california-next
+          LIVE: california-1
         run: |
           set -o pipefail
           python3 tools/publish.py all | tee summary.txt
+          curl -sSL --fail --retry 3 -o live.json "https://github.com/$GITHUB_REPOSITORY/releases/download/$LIVE/packs.json"
+          python3 tools/compare.py all/packs.json live.json | tee compare.txt
           printf 'Street packs for the GracePath app, one per quarter degree.\n\nMap data from OpenStreetMap contributors, under the Open Database License (ODbL).\n\n' > notes.md
           cat summary.txt >> notes.md
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "California streets" --notes-file notes.md
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "California streets" --notes-file notes.md --prerelease --latest=false --target "$GITHUB_SHA"
           send() { for try in 1 2 3 4; do gh release upload "$TAG" --clobber "$@" && return 0; sleep 20; done; return 1; }
           ls all/*.pack > files.txt
           while mapfile -t -n 25 group && ((${#group[@]})); do send "${group[@]}"; done < files.txt
           send all/packs.json
           gh release edit "$TAG" --notes-file notes.md
-          gh release view "$TAG" --json assets --jq '.assets | length'
+          gh release view "$TAG" --json assets --jq '.assets | length' | tee count.txt
+      - name: Keep what the checks said
+        if: always()
+        run: cat summary.txt compare.txt count.txt > publish.log 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-publish
+          path: publish.log
+          retention-days: 3
+  log:
+    # Writes what every step said into build-log.txt on this branch, pass or fail.
+    if: always()
+    needs: [reader, fetch, band, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: logs
+          pattern: log-*
+      - name: Write the log to the branch
+        run: |
+          {
+            echo "Build of $GITHUB_SHA, run $GITHUB_RUN_ID"
+            echo "readers: ${{ needs.reader.result }}, download: ${{ needs.fetch.result }}, rows: ${{ needs.band.result }}, holding release: ${{ needs.publish.result }}"
+            for f in $(ls logs/*/* 2>/dev/null | sort); do
+              echo "==== $f"
+              grep -v "^could not read" "$f" | tail -n 45
+            done
+          } > build-log.txt
+          git config user.name "street packs build"
+          git config user.email "noreply@github.com"
+          git add build-log.txt
+          git commit -q -m "Build log" || exit 0
+          git push origin "HEAD:$GITHUB_REF_NAME"
