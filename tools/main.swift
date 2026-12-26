@@ -39,6 +39,9 @@ var failed = 0
 var roads = 0
 var buildings = 0
 var places = 0
+var trees = 0
+var footBridges = 0
+var tunnels = 0
 
 for name in names {
     // "a_b_n.json": the block's south-west tile, and how many tiles it spans each way.
@@ -63,7 +66,8 @@ for name in names {
         total += 1
         let spots = tile.spots ?? []
         let named = tile.places ?? []
-        if tile.buildings.isEmpty && tile.roads.isEmpty && tile.areas.isEmpty && spots.isEmpty && named.isEmpty {
+        let extras = (tile.trees ?? []).count + (tile.overs ?? []).count + (tile.tunnels ?? []).count
+        if tile.buildings.isEmpty && tile.roads.isEmpty && tile.areas.isEmpty && spots.isEmpty && named.isEmpty && extras == 0 {
             empty += 1
             lines.append(Data("\(key)\t\n".utf8))
             continue
@@ -73,6 +77,9 @@ for name in names {
             continue
         }
         roads += tile.roads.count
+        trees += (tile.trees ?? []).count / 2
+        footBridges += (tile.overs ?? []).count
+        tunnels += (tile.tunnels ?? []).count
         buildings += tile.buildings.count
         places += named.count
         lines.append(Data("\(key)\t".utf8))
@@ -83,4 +90,5 @@ for name in names {
 }
 out.closeFile()
 print("tiles \(total), empty \(empty), failed \(failed), blocks \(names.count), road pieces \(roads), buildings \(buildings), named places \(places)")
+print("trees \(trees), foot and trail bridges \(footBridges), tunnel pieces \(tunnels)")
 if total == 0 { exit(1) }

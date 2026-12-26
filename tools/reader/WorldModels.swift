@@ -88,12 +88,27 @@ struct WorldArea: Codable, Sendable {
     var n: String? = nil
 }
 
+/// Something that crosses over the roads without carrying cars: a foot or bike bridge.
+/// `p` is its line, lat/lng × 1e6, flattened.
+struct WorldOver: Codable, Sendable {
+    /// Width in meters.
+    var w: Float
+    var p: [Int32]
+}
+
 struct WorldTile: Codable, Sendable {
     var buildings: [WorldBuilding] = []
     var roads: [WorldRoad] = []
     var areas: [WorldArea] = []
     var spots: [WorldSpot]? = nil
     var places: [WorldPlace]? = nil
+    /// Trees the map marks one by one or in rows: lat, lng × 1e6, flattened. Nil where it marks none.
+    var trees: [Int32]? = nil
+    /// Foot and bike bridges.
+    var overs: [WorldOver]? = nil
+    /// Roads the map marks as tunnels or covered, never guessed. They are kept apart from
+    /// `roads` so a build of the app from before tunnels reads the same streets it always did.
+    var tunnels: [WorldRoad]? = nil
 }
 
 /// The grid the world is downloaded in.

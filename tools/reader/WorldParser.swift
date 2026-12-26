@@ -41,6 +41,11 @@ enum WorldParser {
     /// The road types the world draws.
     static let highways = "motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link"
 
+    /// Paths for people. Only their bridges are kept, for driving under.
+    static let footways = "footway|cycleway|path|pedestrian"
+    /// The most trees kept for one tile.
+    static let maxTrees = 600
+
     /// The question sent to OpenStreetMap for a set of tiles.
     /// `basics` asks only for streets and buildings: a short question for when the servers are struggling.
     static func query(tiles: [String], basics: Bool = false) -> String? {
@@ -56,6 +61,10 @@ enum WorldParser {
             ways += "way[\"landuse\"~\"^(grass|meadow|recreation_ground|village_green|forest|cemetery)$\"]\(box);"
             ways += "way[\"natural\"~\"^(water|wood|scrub|grassland)$\"]\(box);"
             ways += "way[\"amenity\"=\"parking\"]\(box);"
+            // Trees the map marks, one by one or as rows, and foot bridges that cross over the streets.
+            ways += "node[\"natural\"=\"tree\"]\(box);"
+            ways += "way[\"natural\"=\"tree_row\"]\(box);"
+            ways += "way[\"highway\"~\"^(\(footways))$\"][\"bridge\"]\(box);"
             // Things standing by the road: traffic lights, stop signs and license plate cameras.
             ways += "node[\"highway\"~\"^(traffic_signals|stop)$\"]\(box);"
             ways += "node[\"man_made\"=\"surveillance\"][\"surveillance:type\"=\"ALPR\"]\(box);"
@@ -95,7 +104,13 @@ enum WorldParser {
                     addBuilding(pts, tags: tags, into: &out)
                     addPlace(at: middle(pts), tags: tags, into: &out)
                 } else if let highway = tags["highway"] {
-                    addRoad(pts, highway: highway, tags: tags, into: &out)
+                    if footways.split(separator: "|").contains(Substring(highway)) {
+                        addOver(pts, tags: tags, into: &out)
+                    } else {
+                        addRoad(pts, highway: highway, tags: tags, into: &out)
+                    }
+                } else if tags["natural"] == "tree_row" {
+                    addTreeRow(pts, into: &out)
                 } else {
                     if let kind = areaKind(tags) {
                         addArea(pts, kind: kind, name: kind == 2 ? nil : placeName(tags["name"]), into: &out)
@@ -103,7 +118,9 @@ enum WorldParser {
                     addPlace(at: middle(pts), tags: tags, into: &out)
                 }
             } else if el.type == "node", let lat = el.lat, let lon = el.lon {
-                if !addSpot(lat: lat, lng: lon, tags: tags, into: &out) {
+                if tags["natural"] == "tree" {
+                    addTree(lat: lat, lng: lon, into: &out)
+                } else if !addSpot(lat: lat, lng: lon, tags: tags, into: &out) {
                     addPlace(at: (lat, lon), tags: tags, into: &out)
                 }
             } else if el.type == "relation", let kind = tags["building"], kind != "no" {
@@ -382,8 +399,15 @@ enum WorldParser {
 
     private static func addRoad(_ pts: [(Double, Double)], highway: String, tags: [String: String], into out: inout [String: WorldTile]) {
         if highway == "service", let s = tags["service"], s == "driveway" || s == "parking_aisle" || s == "drive-through" { return }
-        if tags["tunnel"] == "yes" || tags["area"] == "yes" { return }
-        if let layer = tags["layer"], let n = Int(layer), n < 0 { return }
+        if tags["area"] == "yes" { return }
+        // A tunnel or a covered road is kept and marked, so the world can put a roof over
+        // it. Only the map's own word counts: a road that merely runs low gets no roof.
+        var tunnel = false
+        if let t = tags["tunnel"], t == "yes" || t == "building_passage" || t == "avalanche_protector" { tunnel = true }
+        if tags["covered"] == "yes" { tunnel = true }
+        let below = tags["layer"].flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }.map { $0 < 0 } ?? false
+        // Service ways underground are parking garages and loading docks: left out, as before.
+        if highway == "service", tunnel || below { return }
         guard let shape = roadShape(highway: highway, tags: tags) else { return }
         let name = roadName(tags: tags, rank: shape.rank)
         // Lanes are only kept when the map gives a count and it is clear how they split between the two directions.
@@ -425,7 +449,11 @@ enum WorldParser {
                 road.pk = parking
                 road.b = bridge
                 road.sw = sidewalk
-                out[k]?.roads.append(road)
+                if tunnel {
+                    out[k]?.tunnels = (out[k]?.tunnels ?? []) + [road]
+                } else {
+                    out[k]?.roads.append(road)
+                }
             }
             run = []
         }
@@ -623,6 +651,42 @@ enum WorldParser {
         if tags["landuse"] == "meadow" { return 3 }
         if let v = tags["natural"], ["scrub", "grassland"].contains(v) { return 3 }
         return nil
+    }
+
+    /// One tree the map marks. A tile keeps at most `maxTrees`.
+    private static func addTree(lat: Double, lng: Double, into out: inout [String: WorldTile]) {
+        let key = WorldTiles.key(lat: lat, lng: lng)
+        guard let tile = out[key], (tile.trees?.count ?? 0) < maxTrees * 2 else { return }
+        out[key]?.trees = (tile.trees ?? []) + [Int32((lat * 1e6).rounded()), Int32((lng * 1e6).rounded())]
+    }
+
+    /// A row of trees drawn as a line: one tree about every 9 meters along it.
+    private static func addTreeRow(_ pts: [(Double, Double)], into out: inout [String: WorldTile]) {
+        var carried = 0.0
+        addTree(lat: pts[0].0, lng: pts[0].1, into: &out)
+        for i in 0..<(pts.count - 1) {
+            let a = pts[i], b = pts[i + 1]
+            let dy = (b.0 - a.0) * 111_320, dx = (b.1 - a.1) * 111_320 * cos(a.0 * .pi / 180)
+            let length = (dx * dx + dy * dy).squareRoot()
+            guard length > 0.01 else { continue }
+            var at = 9 - carried
+            while at <= length {
+                let t = at / length
+                addTree(lat: a.0 + (b.0 - a.0) * t, lng: a.1 + (b.1 - a.1) * t, into: &out)
+                at += 9
+            }
+            carried = (carried + length).truncatingRemainder(dividingBy: 9)
+        }
+    }
+
+    /// A foot or bike bridge, kept whole in the tile its middle sits in.
+    private static func addOver(_ pts: [(Double, Double)], tags: [String: String], into out: inout [String: WorldTile]) {
+        guard let b = tags["bridge"], b != "no", pts.count >= 2 else { return }
+        let mid = pts[pts.count / 2]
+        let key = WorldTiles.key(lat: mid.0, lng: mid.1)
+        guard let tile = out[key] else { return }
+        let width = min(8, max(2, meters(tags["width"]) ?? 3.5))
+        out[key]?.overs = (tile.overs ?? []) + [WorldOver(w: Float(width), p: flatten(pts))]
     }
 
     private static func addArea(_ pts: [(Double, Double)], kind: UInt8, name: String?, into out: inout [String: WorldTile]) {

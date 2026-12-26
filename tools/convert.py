@@ -16,12 +16,19 @@ HIGHWAYS = set("motorway|trunk|primary|secondary|tertiary|unclassified|residenti
 LEISURE_WAYS = {"park", "pitch", "golf_course", "playground", "garden"}
 LANDUSE = {"grass", "meadow", "recreation_ground", "village_green", "forest", "cemetery"}
 NATURAL = {"water", "wood", "scrub", "grassland"}
+# Paths for people. Only their bridges are kept: the foot and trail bridges a car drives under.
+FOOTWAYS = {"footway", "cycleway", "path", "pedestrian"}
 
 
 def want_way(t):
     if "building" in t:
         return True
     if t.get("highway") in HIGHWAYS:
+        return True
+    if t.get("highway") in FOOTWAYS and t.get("bridge", "no") != "no":
+        return True
+    # A row of trees drawn as a line.
+    if t.get("natural") == "tree_row":
         return True
     if t.get("leisure") in LEISURE_WAYS or t.get("landuse") in LANDUSE or t.get("natural") in NATURAL:
         return True
@@ -32,6 +39,9 @@ def want_way(t):
 
 def want_node(t):
     if t.get("highway") in ("traffic_signals", "stop"):
+        return True
+    # A tree the map marks by itself.
+    if t.get("natural") == "tree":
         return True
     if t.get("man_made") == "surveillance" and t.get("surveillance:type") == "ALPR":
         return True
