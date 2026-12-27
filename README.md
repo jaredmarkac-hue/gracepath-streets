@@ -9,6 +9,10 @@ buildings and place names without waiting on a map server.
 - Arizona, Nevada and Utah have releases of their own (`arizona-1`, `nevada-1`, `utah-1`) once they
   are published. An area on a state line is whole there, both sides of it, and its big lakes and
   rivers are cut to the app's tiles so they draw.
+- Oregon, Washington, Idaho, Montana, Wyoming, Colorado and New Mexico have releases of their own
+  (`oregon-1` and so on) once they are published, made the same way. Their areas on a line with
+  Arizona, Nevada, Utah or California hold both sides, so the app looks at them first. The ocean
+  and Puget Sound are in them too, from the coastline.
 - `tools/` holds the scripts that build the packs from an OpenStreetMap extract.
 - A pack carries streets, buildings, parks, water, places, traffic lights and stop signs. In
   `california-2` it also carries the trees and tree rows the map marks, foot and trail bridges,
@@ -18,4 +22,5 @@ buildings and place names without waiting on a map server.
 
 Map data from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, made
 available under the Open Database License (ODbL). The packs are a database made from it and
-are offered under the same license. Extracts are downloaded from Geofabrik.
+are offered under the same license. Extracts are downloaded from Geofabrik, and the sea from
+osmdata.openstreetmap.de, which works it out from OpenStreetMap's coastline.
