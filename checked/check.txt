@@ -1,0 +1,108 @@
+Build of dfd18f9d802ea548aceedba020df95cb3a952eff, run 52166680017
+download: success, states: success
+oregon: 496 packs, 133.3 MB in all, middle one 0.10 MB, biggest 10.1 MB (181_-491), rows 167 to 184, columns -499 to -467
+washington: 384 packs, 213.9 MB in all, middle one 0.18 MB, biggest 13.7 MB (182_-491), rows 182 to 196, columns -500 to -469
+idaho: 415 packs, 81.1 MB in all, middle one 0.11 MB, biggest 6.8 MB (174_-466), rows 167 to 196, columns -469 to -445
+montana: 760 packs, 78.3 MB in all, middle one 0.07 MB, biggest 1.8 MB (183_-435), rows 178 to 196, columns -464 to -417
+wyoming: 460 packs, 64.2 MB in all, middle one 0.09 MB, biggest 1.9 MB (164_-420), rows 163 to 179, columns -445 to -417
+colorado: 476 packs, 180.0 MB in all, middle one 0.15 MB, biggest 19.0 MB (158_-420), rows 147 to 164, columns -437 to -409
+new-mexico: 534 packs, 93.5 MB in all, middle one 0.10 MB, biggest 10.2 MB (140_-427), rows 125 to 147, columns -437 to -413
+oregon has: buildings 1456812, places 37246, lights 3822, stop signs 12970, cameras 524, trees 106928, water pieces 70272, speed limits on 88169 of 654864 road pieces, home streets 73970 km, tiles of home streets 20046, almost no houses drawn in 55% of them
+washington has: buildings 2944312, places 89861, lights 10610, stop signs 26668, cameras 2340, trees 192138, water pieces 108511, speed limits on 245101 of 1102971 road pieces, home streets 110096 km, tiles of home streets 37943, almost no houses drawn in 47% of them
+idaho has: buildings 564579, places 16125, lights 1471, stop signs 3118, cameras 497, trees 25014, water pieces 38616, speed limits on 39726 of 535021 road pieces, home streets 90775 km, tiles of home streets 26190, almost no houses drawn in 79% of them
+montana has: buildings 430734, places 15390, lights 961, stop signs 964, cameras 87, trees 52481, water pieces 76712, speed limits on 28314 of 514373 road pieces, home streets 115905 km, tiles of home streets 34886, almost no houses drawn in 89% of them
+wyoming has: buildings 328405, places 5965, lights 519, stop signs 1981, cameras 73, trees 42901, water pieces 39442, speed limits on 30209 of 322679 road pieces, home streets 49752 km, tiles of home streets 10920, almost no houses drawn in 72% of them
+colorado has: buildings 1790153, places 55037, lights 13158, stop signs 31713, cameras 2790, trees 611854, water pieces 78983, speed limits on 138806 of 925590 road pieces, home streets 120322 km, tiles of home streets 44201, almost no houses drawn in 67% of them
+new-mexico has: buildings 558155, places 21585, lights 3436, stop signs 2837, cameras 1136, trees 54761, water pieces 16234, speed limits on 51649 of 736253 road pieces, home streets 125926 km, tiles of home streets 40827, almost no houses drawn in 87% of them
+areas with nothing on the map at all, so no pack: 237 of 3762
+beside the new areas, 166_-498 has 2500 covered tiles and no pack anywhere
+beside the new areas, 166_-499 has 2500 covered tiles and no pack anywhere
+beside the new areas, 166_-500 has 2500 covered tiles and no pack anywhere
+beside the new areas, 166_-501 has 2500 covered tiles and no pack anywhere
+beside the new areas, 166_-502 has 2500 covered tiles and no pack anywhere
+beside the new areas, 166_-503 has 2500 covered tiles and no pack anywhere
+beside the new areas, 166_-504 has 1400 covered tiles and no pack anywhere
+published areas beside the new ones: 109 looked at, 16400 tiles in no pack
+big roads followed across a state line: 88 run on, 1 do not
+  arizona to new-mexico 12; california to oregon 4; colorado to new-mexico 5; colorado to utah 2; colorado to wyoming 4; idaho to montana 7; idaho to nevada 1; idaho to oregon 4; idaho to utah 3; idaho to washington 22; idaho to wyoming 3; montana to wyoming 3; nevada to oregon 2; oregon to washington 14; utah to wyoming 2
+  I-10: arizona to new-mexico at 32.225, -109.050
+  I-40: arizona to new-mexico at 35.365, -109.045
+  I-5: california to oregon at 41.990, -122.610
+  I-25: colorado to new-mexico at 36.990, -104.485
+  I-70: colorado to utah at 39.190, -109.055
+  I-25: colorado to wyoming at 40.990, -104.910
+  I-15: idaho to montana at 44.555, -112.315
+  I-90: idaho to montana at 47.445, -115.695
+  I-84: idaho to oregon at 43.990, -116.935
+  I-15: idaho to utah at 41.990, -112.200
+  I-84: idaho to utah at 41.990, -112.830
+  I-90: idaho to washington at 47.695, -117.040
+  I-90: montana to wyoming at 44.995, -107.300
+  I-205: oregon to washington at 45.590, -122.550
+  I-5: oregon to washington at 45.615, -122.675
+  I-84: oregon to washington at 45.695, -121.385
+  I-80: utah to wyoming at 41.245, -111.045
+  BROKEN oregon to washington, I-84 near 45.695, -121.385
+Portland, oregon: area 182_-491 in washington, 13.7 MB; within 2 miles: buildings 20535, places 3379, lights 859, stop signs 1141, cameras 10, trees 3167, water pieces 71, speed limits on 6187 of 8150 road pieces, home streets 294 km, tiles of home streets 118, almost no houses drawn in 1% of them; streets: SW Naito Pkwy, SW 5th Ave, W Burnside St, SW 6th Ave, SW 1st Ave, Southwest Broadway
+Bend, oregon: area 176_-486 in oregon, 2.2 MB; within 2 miles: buildings 15030, places 1251, lights 38, stop signs 221, cameras 0, trees 857, water pieces 55, speed limits on 2575 of 4100 road pieces, home streets 290 km, tiles of home streets 147, almost no houses drawn in 14% of them; streets: Bend Pkwy, NW Newport Ave, NW Wall St, SW Industrial Way, SW Bond St, NW Franklin Ave
+Joseph, oregon: area 181_-469 in oregon, 0.1 MB; within 2 miles: buildings 109, places 46, lights 0, stop signs 2, cameras 0, trees 9, water pieces 17, speed limits on 10 of 330 road pieces, home streets 44 km, tiles of home streets 19, almost no houses drawn in 79% of them; streets: Wallowa Lake Hwy, W McCully Ave, E 4th St, N Main St, S Main St, Barton Heights Rd
+Government Camp, oregon: area 181_-488 in oregon, 0.2 MB; within 2 miles: buildings 372, places 27, lights 0, stop signs 10, cameras 0, trees 0, water pieces 13, speed limits on 43 of 211 road pieces, home streets 18 km, tiles of home streets 8, almost no houses drawn in 50% of them; streets: Mount Hood Hwy, E Government Camp Loop, E Multorpor Rd, E Wyeast Trl, E Steel Ln, E Alpen Way
+Cannon Beach, oregon: area 183_-496 in oregon, 0.5 MB; within 2 miles: buildings 972, places 155, lights 0, stop signs 93, cameras 0, trees 20, water pieces 178, speed limits on 178 of 538 road pieces, home streets 37 km, tiles of home streets 17, almost no houses drawn in 41% of them; streets: Oregon Coast Hwy, S Hemlock St, E Sunset Blvd, Pacific St, Fir St, N Larch St
+Seattle, washington: area 190_-490 in washington, 11.9 MB; within 2 miles: buildings 21691, places 4835, lights 601, stop signs 307, cameras 6, trees 7731, water pieces 82, speed limits on 5861 of 7615 road pieces, home streets 233 km, tiles of home streets 99, almost no houses drawn in 0% of them; streets: Boren Ave, I-5, 5th Ave, Madison St, Broadway, 4th Ave
+Spokane, washington: area 190_-470 in washington, 5.8 MB; within 2 miles: buildings 25170, places 1324, lights 213, stop signs 101, cameras 4, trees 1782, water pieces 70, speed limits on 1779 of 5536 road pieces, home streets 318 km, tiles of home streets 136, almost no houses drawn in 0% of them; streets: W Riverside Ave, W Boone Ave, W 7th Ave, S Maple St, S Lincoln St, W Main Ave
+Winthrop, washington: area 193_-481 in washington, 0.4 MB; within 2 miles: buildings 1812, places 90, lights 0, stop signs 3, cameras 0, trees 30, water pieces 49, speed limits on 41 of 562 road pieces, home streets 65 km, tiles of home streets 29, almost no houses drawn in 31% of them; streets: Highway 20, Riverside Ave, White Ave, Bluff St, Greenwood Rd, Castle Ave
+Chelan, washington: area 191_-481 in washington, 0.8 MB; within 2 miles: buildings 2679, places 138, lights 2, stop signs 27, cameras 4, trees 97, water pieces 31, speed limits on 36 of 827 road pieces, home streets 69 km, tiles of home streets 32, almost no houses drawn in 9% of them; streets: E Johnson Ave, W Noseeum, N Bradley St, W Woodin Ave, W Manson Hwy, E Woodin Ave
+Leavenworth, washington: area 190_-483 in washington, 0.7 MB; within 2 miles: buildings 3616, places 295, lights 4, stop signs 57, cameras 2, trees 315, water pieces 70, speed limits on 135 of 740 road pieces, home streets 62 km, tiles of home streets 32, almost no houses drawn in 19% of them; streets: US 2, Ski Hill Dr, Commercial St, Mine St, E Leavenworth Rd, 9th St
+Boise, idaho: area 174_-465 in idaho, 2.5 MB; within 2 miles: buildings 23683, places 907, lights 178, stop signs 253, cameras 0, trees 1299, water pieces 82, speed limits on 1150 of 4562 road pieces, home streets 302 km, tiles of home streets 130, almost no houses drawn in 0% of them; streets: W Fort St, S Capitol Blvd, S Broadway Ave, W Main St, W State St, N 15th St
+Salmon, idaho: area 180_-456 in idaho, 0.3 MB; within 2 miles: buildings 3157, places 78, lights 2, stop signs 0, cameras 0, trees 564, water pieces 53, speed limits on 0 of 721 road pieces, home streets 96 km, tiles of home streets 45, almost no houses drawn in 11% of them; streets: Salmon River Scenic Byway, Courthouse Dr, S Daisy St, Main St, Monroe St, N Saint Charles St
+Coeur d'Alene, idaho: area 190_-468 in idaho, 1.8 MB; within 2 miles: buildings 4843, places 796, lights 110, stop signs 95, cameras 9, trees 366, water pieces 109, speed limits on 276 of 2911 road pieces, home streets 166 km, tiles of home streets 69, almost no houses drawn in 30% of them; streets: Northwest Blvd, N Government Way, N 3rd St, Sherman Ave, N 4th St, W Hubbard Ave
+McCall, idaho: area 179_-465 in idaho, 0.5 MB; within 2 miles: buildings 2217, places 106, lights 2, stop signs 1, cameras 0, trees 118, water pieces 100, speed limits on 37 of 954 road pieces, home streets 113 km, tiles of home streets 58, almost no houses drawn in 52% of them; streets: E Lake St, Davis Ave, N 3rd St, Park St, Greystone Dr, N Samson Trl
+Billings, montana: area 183_-435 in montana, 1.8 MB; within 2 miles: buildings 15211, places 516, lights 107, stop signs 52, cameras 24, trees 159, water pieces 37, speed limits on 254 of 2465 road pieces, home streets 165 km, tiles of home streets 84, almost no houses drawn in 0% of them; streets: N 27th St, S 27th St, 2nd Ave N, 1st Ave S, 3rd Ave N, 1st Ave N
+Choteau, montana: area 191_-449 in montana, 0.1 MB; within 2 miles: buildings 235, places 75, lights 0, stop signs 7, cameras 0, trees 4, water pieces 2, speed limits on 37 of 460 road pieces, home streets 56 km, tiles of home streets 20, almost no houses drawn in 85% of them; streets: Main Ave S, W Division St, 1st St SW, 2nd St NE, 1st St NE, 4th Ave SW
+Polson, montana: area 190_-457 in montana, 0.4 MB; within 2 miles: buildings 929, places 52, lights 3, stop signs 1, cameras 3, trees 10, water pieces 95, speed limits on 20 of 660 road pieces, home streets 79 km, tiles of home streets 39, almost no houses drawn in 62% of them; streets: Main St, 12th Ave E, 14th Ave E, 13th Ave E, 1st St E, 2nd St E
+Whitefish, montana: area 193_-458 in montana, 0.8 MB; within 2 miles: buildings 4327, places 198, lights 8, stop signs 4, cameras 0, trees 328, water pieces 83, speed limits on 121 of 1301 road pieces, home streets 110 km, tiles of home streets 63, almost no houses drawn in 25% of them; streets: Baker Ave, Spokane Ave, Edgewood Pl, E 2nd St, Park Ave, Railway St
+Cheyenne, wyoming: area 164_-420 in wyoming, 1.9 MB; within 2 miles: buildings 14128, places 493, lights 130, stop signs 149, cameras 16, trees 1215, water pieces 23, speed limits on 186 of 4252 road pieces, home streets 193 km, tiles of home streets 88, almost no houses drawn in 2% of them; streets: Carey Ave, Pioneer Ave, Thomes Ave, Warren Ave, Evans Ave, Central Ave
+Lusk, wyoming: area 171_-418 in wyoming, 0.1 MB; within 2 miles: buildings 1808, places 39, lights 2, stop signs 0, cameras 2, trees 494, water pieces 4, speed limits on 28 of 384 road pieces, home streets 43 km, tiles of home streets 16, almost no houses drawn in 12% of them; streets: S Main St, US Highway 20, E 3rd St, S Diamond Ave, S Oak St, 3rd Ave
+Jackson, wyoming: area 173_-444 in wyoming, 0.7 MB; within 2 miles: buildings 3328, places 311, lights 16, stop signs 25, cameras 26, trees 1, water pieces 32, speed limits on 133 of 956 road pieces, home streets 61 km, tiles of home streets 34, almost no houses drawn in 15% of them; streets: Saddle Butte Dr, W Broadway Ave, Flat Creek Dr, N Cache St, Snow King Loop, Pine Dr
+Old Faithful, wyoming: area 177_-444 in wyoming, 0.3 MB; within 2 miles: buildings 185, places 30, lights 0, stop signs 1, cameras 0, trees 124, water pieces 73, speed limits on 67 of 174 road pieces, home streets 1 km, tiles of home streets 0, almost no houses drawn in 0% of them; streets: Old Faithful Rd, Grand Loop Rd, Geyser Ave, Pyramid Rd
+Denver, colorado: area 158_-420 in colorado, 19.0 MB; within 2 miles: buildings 41108, places 4170, lights 799, stop signs 1418, cameras 23, trees 52398, water pieces 100, speed limits on 2578 of 9823 road pieces, home streets 281 km, tiles of home streets 135, almost no houses drawn in 0% of them; streets: N Speer Blvd, W Colfax Ave, North Broadway, N Lincoln St, 16th St, Bannock St
+Lamar, colorado: area 152_-411 in colorado, 0.4 MB; within 2 miles: buildings 887, places 219, lights 16, stop signs 56, cameras 0, trees 277, water pieces 87, speed limits on 256 of 1149 road pieces, home streets 109 km, tiles of home streets 43, almost no houses drawn in 58% of them; streets: S Main St, N Main St, S 13th St, W Olive St, S 5th St, Willow Valley
+Grand Lake, colorado: area 161_-424 in colorado, 0.2 MB; within 2 miles: buildings 1686, places 49, lights 0, stop signs 21, cameras 1, trees 0, water pieces 68, speed limits on 38 of 437 road pieces, home streets 45 km, tiles of home streets 27, almost no houses drawn in 0% of them; streets: Grand Ave, Lake Ave, W Portal Rd, Park Ave, Mountain Ave, Trail Ridge Rd
+Dillon, colorado: area 158_-425 in colorado, 0.9 MB; within 2 miles: buildings 476, places 125, lights 23, stop signs 12, cameras 11, trees 25, water pieces 89, speed limits on 216 of 839 road pieces, home streets 57 km, tiles of home streets 28, almost no houses drawn in 64% of them; streets: I-70, Lake Dillon Dr, La Bonte St, N Dillon Dam Rd, Tenderfoot St, Straight Creek Dr
+Durango, colorado: area 149_-432 in colorado, 0.7 MB; within 2 miles: buildings 5626, places 267, lights 40, stop signs 3, cameras 16, trees 543, water pieces 48, speed limits on 840 of 1222 road pieces, home streets 92 km, tiles of home streets 41, almost no houses drawn in 2% of them; streets: Camino del Rio, W College Dr, E 3rd Ave, Main Ave, W U.S. Highway 160, E 2nd Ave
+Albuquerque, new-mexico: area 140_-427 in new-mexico, 10.2 MB; within 2 miles: buildings 18974, places 1121, lights 332, stop signs 145, cameras 56, trees 1505, water pieces 47, speed limits on 1542 of 7229 road pieces, home streets 250 km, tiles of home streets 125, almost no houses drawn in 0% of them; streets: Central Ave NW, 8th St SW, Broadway Blvd NE, Lomas Blvd NW, Broadway Blvd SE, 2nd St NW
+Tucumcari, new-mexico: area 140_-415 in new-mexico, 0.2 MB; within 2 miles: buildings 1761, places 129, lights 5, stop signs 8, cameras 1, trees 912, water pieces 18, speed limits on 61 of 1126 road pieces, home streets 102 km, tiles of home streets 40, almost no houses drawn in 52% of them; streets: S 1st St, E Main St, S 4th St, S Rock Island St, E Smith Ave, E Tucumcari Blvd
+Elephant Butte, new-mexico: area 132_-429 in new-mexico, 0.3 MB; within 2 miles: buildings 228, places 42, lights 4, stop signs 1, cameras 0, trees 0, water pieces 59, speed limits on 613 of 835 road pieces, home streets 92 km, tiles of home streets 44, almost no houses drawn in 89% of them; streets: Lakeshore Rd, Warm Springs Blvd, San Andres Dr, San Mateo Ave, Turtleback Pkwy, Country Club Blvd
+Red River, new-mexico: area 146_-422 in new-mexico, 0.2 MB; within 2 miles: buildings 560, places 55, lights 0, stop signs 1, cameras 3, trees 3, water pieces 9, speed limits on 0 of 245 road pieces, home streets 23 km, tiles of home streets 11, almost no houses drawn in 27% of them; streets: Main St, High St, Pioneer Creek Rd, Oro Fino St, Caribel Trl, Tenderfoot Trl
+area packs: 1, all together 1.3 MB, biggest 1.3 MB (0_0)
+area packs: 1, all together 0.8 MB, biggest 0.8 MB (0_0)
+area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
+area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 1.4 MB, biggest 1.4 MB (0_0)
+area packs: 1, all together 1.2 MB, biggest 1.2 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
+area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
+area packs: 1, all together 1.0 MB, biggest 1.0 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 0.4 MB, biggest 0.4 MB (0_0)
+area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
+area packs: 1, all together 0.6 MB, biggest 0.6 MB (0_0)
+area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
+area packs: 1, all together 0.7 MB, biggest 0.7 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 3.0 MB, biggest 3.0 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 0.3 MB, biggest 0.3 MB (0_0)
+area packs: 1, all together 1.0 MB, biggest 1.0 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+CHECK PASSED

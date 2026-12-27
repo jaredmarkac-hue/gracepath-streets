@@ -1,0 +1,991 @@
+==== logs/log-0-fetch/fetch.log
+outlines: oregon [-126.388, 41.963, -116.454, 46.303], washington [-126.742, 45.539, -116.912, 49.007], idaho [-117.246, 41.983, -111.043, 49.008], montana [-116.052, 44.356, -104.035, 49.008], wyoming [-111.058, 40.983, -103.941, 45.012], colorado [-109.063, 36.989, -102.035, 41.004], new-mexico [-109.05, 31.33, -102.998, 37.002]
+areas: oregon 652, washington 454, idaho 417, montana 768, wyoming 460, colorado 476, new-mexico 535; 235 on the outer edge are only part covered
+20:26:33
+20:30:31
+-rw-r--r-- 1 runner runner  913093042 Dec 27 20:27 sea.zip
+-rw-r--r-- 1 runner runner 3455798241 Dec 27 20:30 west.osm.pbf
+/dev/root       145G   63G   82G  44% /
+sea: 153 outlines read, 71364 pieces near land, 50277 of them whole tiles
+lakes and rivers cut to tiles: 14333, pieces 336666, dry ones left out 89192, unreadable 1
+biggest: Great Salt Lake (11633), Fort Peck Lake (6198), Lake Powell (5527), Salton Sea (3351), Flathead Lake (2819), Lake Roosevelt (2440), Lake Mead (2342), Lake Tahoe (2278), Pyramid Lake (2177), Lake Pend Oreille (2129), Yellowstone Lake (1883), Utah Lake (1759), Flaming Gorge Reservoir (1633), Lake Umatilla (1398), Shasta Lake (1301), Upper Klamath Lake (1293), Bear Lake (1274), Lake Koocanusa (1229), Lake Mohave (1129), Lake Elwell (1101), Lake Wallula (1018), American Falls Reservoir (999), Lake Chelan (912), Mono Lake (907), Clear Lake (863)
+water pieces: colorado 27916, idaho 30273, montana 53103, new-mexico 7538, oregon 52044, washington 96920, wyoming 23651
+20:32:36
+colorado -109.30,36.70,-101.95,41.30 20:33:38
+idaho -117.30,41.70,-110.95,49.30 20:34:34
+montana -116.05,44.45,-103.95,49.30 20:35:28
+new-mexico -109.30,31.20,-102.95,37.05 20:36:22
+oregon -126.55,41.70,-116.45,46.55 20:37:21
+washington -126.80,45.45,-116.95,49.30 20:38:23
+wyoming -111.30,40.70,-103.95,45.05 20:39:16
+-rw-r--r-- 1 runner runner  8527 Dec 27 20:26 region/arizona.poly
+-rw-r--r-- 1 runner runner  2767 Dec 27 20:26 region/california.poly
+-rw-r--r-- 1 runner runner   495 Dec 27 20:26 region/colorado.poly
+-rw-r--r-- 1 runner runner 10319 Dec 27 20:26 region/idaho.poly
+-rw-r--r-- 1 runner runner  9199 Dec 27 20:26 region/montana.poly
+-rw-r--r-- 1 runner runner  4367 Dec 27 20:26 region/nevada.poly
+-rw-r--r-- 1 runner runner  1135 Dec 27 20:26 region/new-mexico.poly
+-rw-r--r-- 1 runner runner  5423 Dec 27 20:26 region/oregon.poly
+-rw-r--r-- 1 runner runner 93088 Dec 27 20:26 region/plan.json
+-rw-r--r-- 1 runner runner   943 Dec 27 20:26 region/utah.poly
+-rw-r--r-- 1 runner runner  3343 Dec 27 20:26 region/washington.poly
+-rw-r--r-- 1 runner runner  1679 Dec 27 20:26 region/wyoming.poly
+
+region:
+total 196
+-rw-r--r-- 1 runner runner  8527 Dec 27 20:26 arizona.poly
+-rw-r--r-- 1 runner runner  2767 Dec 27 20:26 california.poly
+drwxr-xr-x 2 runner runner  4096 Dec 27 20:32 colorado
+-rw-r--r-- 1 runner runner   495 Dec 27 20:26 colorado.poly
+drwxr-xr-x 2 runner runner  4096 Dec 27 20:33 idaho
+-rw-r--r-- 1 runner runner 10319 Dec 27 20:26 idaho.poly
+drwxr-xr-x 2 runner runner  4096 Dec 27 20:34 montana
+-rw-r--r-- 1 runner runner  9199 Dec 27 20:26 montana.poly
+-rw-r--r-- 1 runner runner  4367 Dec 27 20:26 nevada.poly
+drwxr-xr-x 2 runner runner  4096 Dec 27 20:35 new-mexico
+-rw-r--r-- 1 runner runner  1135 Dec 27 20:26 new-mexico.poly
+drwxr-xr-x 2 runner runner  4096 Dec 27 20:36 oregon
+-rw-r--r-- 1 runner runner  5423 Dec 27 20:26 oregon.poly
+-rw-r--r-- 1 runner runner 93088 Dec 27 20:26 plan.json
+-rw-r--r-- 1 runner runner   943 Dec 27 20:26 utah.poly
+drwxr-xr-x 2 runner runner  4096 Dec 27 20:37 washington
+-rw-r--r-- 1 runner runner  3343 Dec 27 20:26 washington.poly
+drwxr-xr-x 2 runner runner  4096 Dec 27 20:38 wyoming
+-rw-r--r-- 1 runner runner  1679 Dec 27 20:26 wyoming.poly
+
+region/colorado:
+total 420516
+-rw-r--r-- 1 runner runner 415788737 Dec 27 20:33 streets.osm.pbf
+-rw-r--r-- 1 runner runner  14815755 Dec 27 20:32 water.tsv
+
+region/idaho:
+total 228072
+-rw-r--r-- 1 runner runner 221888873 Dec 27 20:34 streets.osm.pbf
+-rw-r--r-- 1 runner runner  11649518 Dec 27 20:32 water.tsv
+
+region/montana:
+total 146572
+-rw-r--r-- 1 runner runner 130302144 Dec 27 20:35 streets.osm.pbf
+-rw-r--r-- 1 runner runner  19783441 Dec 27 20:32 water.tsv
+
+region/new-mexico:
+total 144724
+-rw-r--r-- 1 runner runner 144544263 Dec 27 20:36 streets.osm.pbf
+-rw-r--r-- 1 runner runner   3647478 Dec 27 20:32 water.tsv
+
+region/oregon:
+total 356388
+-rw-r--r-- 1 runner runner 348631848 Dec 27 20:37 streets.osm.pbf
+-rw-r--r-- 1 runner runner  16305849 Dec 27 20:32 water.tsv
+
+region/washington:
+total 453960
+-rw-r--r-- 1 runner runner 437868748 Dec 27 20:38 streets.osm.pbf
+-rw-r--r-- 1 runner runner  26983070 Dec 27 20:32 water.tsv
+
+region/wyoming:
+total 116164
+-rw-r--r-- 1 runner runner 108722307 Dec 27 20:39 streets.osm.pbf
+-rw-r--r-- 1 runner runner  10225925 Dec 27 20:32 water.tsv
+==== logs/log-colorado-0/rows.log
+== colorado share 0 of 2, tools 20:40:40
+== row 147: 36.75 to 37.0, -103.0 to -102.0 20:41:04
+blocks 175, nodes 0, ways 46, relations 0, tile rows 7350 to 7399, tile columns -20600 to -20401
+tiles 10000, empty 9943, failed 0, blocks 175, road pieces 65, buildings 1, named places 0
+trees 0, foot and trail bridges 0, tunnel pieces 0
+colorado
+area packs: 4, all together 0.0 MB, biggest 0.0 MB (147_-411)
+== row 149: 37.25 to 37.5, -109.25 to -102.0 20:41:11
+blocks 1274, nodes 2211, ways 72213, relations 18, tile rows 7450 to 7499, tile columns -21850 to -20401
+tiles 72500, empty 53555, failed 0, blocks 1274, road pieces 30915, buildings 49712, named places 1042
+trees 2323, foot and trail bridges 77, tunnel pieces 5
+colorado
+area packs: 29, all together 5.8 MB, biggest 0.7 MB (149_-432)
+== row 151: 37.75 to 38.0, -109.25 to -102.0 20:41:30
+blocks 1274, nodes 1508, ways 28857, relations 9, tile rows 7550 to 7599, tile columns -21850 to -20401
+tiles 72500, empty 57038, failed 0, blocks 1274, road pieces 19685, buildings 11312, named places 508
+trees 958, foot and trail bridges 71, tunnel pieces 4
+colorado
+area packs: 29, all together 4.1 MB, biggest 0.4 MB (151_-432)
+== row 153: 38.25 to 38.5, -109.25 to -102.0 20:41:45
+blocks 1274, nodes 11819, ways 79381, relations 45, tile rows 7650 to 7699, tile columns -21850 to -20401
+tiles 72500, empty 54150, failed 0, blocks 1274, road pieces 39021, buildings 40110, named places 1570
+trees 12782, foot and trail bridges 136, tunnel pieces 5
+colorado
+area packs: 29, all together 6.3 MB, biggest 1.4 MB (153_-419)
+== row 155: 38.75 to 39.0, -109.25 to -102.0 20:42:05
+blocks 1274, nodes 50366, ways 320877, relations 81, tile rows 7750 to 7799, tile columns -21850 to -20401
+tiles 72500, empty 50840, failed 0, blocks 1274, road pieces 85864, buildings 219614, named places 5978
+trees 59675, foot and trail bridges 556, tunnel pieces 13
+colorado
+area packs: 29, all together 15.8 MB, biggest 6.3 MB (155_-420)
+== row 157: 39.25 to 39.5, -109.25 to -102.0 20:42:46
+blocks 1274, nodes 24563, ways 148453, relations 32, tile rows 7850 to 7899, tile columns -21850 to -20401
+tiles 72500, empty 48961, failed 0, blocks 1274, road pieces 57837, buildings 82311, named places 2017
+trees 35458, foot and trail bridges 304, tunnel pieces 4
+colorado
+area packs: 29, all together 10.7 MB, biggest 3.4 MB (157_-420)
+== row 159: 39.75 to 40.0, -109.25 to -102.0 20:43:15
+blocks 1274, nodes 203502, ways 547169, relations 234, tile rows 7950 to 7999, tile columns -21850 to -20401
+tiles 72500, empty 45850, failed 0, blocks 1274, road pieces 130543, buildings 312555, named places 10049
+trees 156091, foot and trail bridges 1437, tunnel pieces 35
+colorado
+area packs: 29, all together 26.7 MB, biggest 11.1 MB (159_-421)
+== row 161: 40.25 to 40.5, -109.25 to -102.0 20:44:29
+blocks 1274, nodes 19488, ways 192827, relations 65, tile rows 8050 to 8099, tile columns -21850 to -20401
+tiles 72500, empty 48063, failed 0, blocks 1274, road pieces 74172, buildings 111735, named places 3038
+trees 24941, foot and trail bridges 451, tunnel pieces 1
+colorado
+area packs: 29, all together 12.2 MB, biggest 3.2 MB (161_-421)
+== row 163: 40.75 to 41.0, -109.25 to -102.0 20:44:58
+blocks 1274, nodes 8340, ways 28083, relations 4, tile rows 8150 to 8199, tile columns -21850 to -20401
+tiles 72500, empty 55063, failed 0, blocks 1274, road pieces 24622, buildings 11127, named places 129
+trees 52111, foot and trail bridges 19, tunnel pieces 0
+colorado
+area packs: 29, all together 4.4 MB, biggest 0.4 MB (163_-413)
+87M	out/colorado
+== done 20:45:11
+==== logs/log-colorado-1/rows.log
+== colorado share 1 of 2, tools 20:40:07
+== row 148: 37.0 to 37.25, -109.25 to -102.0 20:40:50
+blocks 1274, nodes 595, ways 39543, relations 7, tile rows 7400 to 7449, tile columns -21850 to -20401
+tiles 72500, empty 54006, failed 0, blocks 1274, road pieces 28881, buildings 23710, named places 396
+trees 423, foot and trail bridges 27, tunnel pieces 2
+colorado
+area packs: 29, all together 4.3 MB, biggest 0.5 MB (148_-431)
+== row 150: 37.5 to 37.75, -109.25 to -102.0 20:41:11
+blocks 1274, nodes 1493, ways 29169, relations 3, tile rows 7500 to 7549, tile columns -21850 to -20401
+tiles 72500, empty 54193, failed 0, blocks 1274, road pieces 22829, buildings 10652, named places 317
+trees 1851, foot and trail bridges 37, tunnel pieces 3
+colorado
+area packs: 29, all together 4.7 MB, biggest 0.4 MB (150_-418)
+== row 152: 38.0 to 38.25, -109.25 to -102.0 20:41:33
+blocks 1274, nodes 3771, ways 51611, relations 14, tile rows 7600 to 7649, tile columns -21850 to -20401
+tiles 72500, empty 50014, failed 0, blocks 1274, road pieces 36453, buildings 21437, named places 1013
+trees 3415, foot and trail bridges 57, tunnel pieces 3
+colorado
+area packs: 29, all together 5.8 MB, biggest 0.5 MB (152_-419)
+== row 154: 38.5 to 38.75, -109.25 to -102.0 20:41:57
+blocks 1274, nodes 3802, ways 66808, relations 13, tile rows 7700 to 7749, tile columns -21850 to -20401
+tiles 72500, empty 56728, failed 0, blocks 1274, road pieces 28595, buildings 41116, named places 736
+trees 6289, foot and trail bridges 85, tunnel pieces 11
+colorado
+area packs: 29, all together 5.3 MB, biggest 1.0 MB (154_-419)
+== row 156: 39.0 to 39.25, -109.25 to -102.0 20:42:20
+blocks 1274, nodes 15840, ways 166303, relations 153, tile rows 7800 to 7849, tile columns -21850 to -20401
+tiles 72500, empty 49439, failed 0, blocks 1274, road pieces 55559, buildings 97562, named places 3353
+trees 18313, foot and trail bridges 321, tunnel pieces 20
+colorado
+area packs: 29, all together 11.9 MB, biggest 3.3 MB (156_-435)
+== row 158: 39.5 to 39.75, -109.25 to -102.0 20:43:00
+blocks 1274, nodes 165361, ways 783577, relations 442, tile rows 7900 to 7949, tile columns -21850 to -20401
+tiles 72500, empty 47417, failed 0, blocks 1274, road pieces 164428, buildings 531286, named places 18135
+trees 137186, foot and trail bridges 2149, tunnel pieces 62
+colorado
+area packs: 29, all together 38.5 MB, biggest 19.0 MB (158_-420)
+== row 160: 40.0 to 40.25, -109.25 to -102.0 20:44:56
+blocks 1274, nodes 21320, ways 203093, relations 74, tile rows 8000 to 8049, tile columns -21850 to -20401
+tiles 72500, empty 45811, failed 0, blocks 1274, road pieces 72237, buildings 117358, named places 3994
+trees 47154, foot and trail bridges 571, tunnel pieces 7
+colorado
+area packs: 29, all together 12.8 MB, biggest 3.7 MB (160_-421)
+== row 162: 40.5 to 40.75, -109.25 to -102.0 20:45:37
+blocks 1274, nodes 21087, ways 164258, relations 67, tile rows 8100 to 8149, tile columns -21850 to -20401
+tiles 72500, empty 50408, failed 0, blocks 1274, road pieces 54241, buildings 108438, named places 2762
+trees 47191, foot and trail bridges 392, tunnel pieces 2
+colorado
+area packs: 29, all together 10.7 MB, biggest 4.7 MB (162_-421)
+== row 164: 41.0 to 41.25, -104.0 to -102.0 20:46:09
+blocks 350, nodes 8, ways 500, relations 0, tile rows 8200 to 8249, tile columns -20800 to -20401
+tiles 20000, empty 19531, failed 0, blocks 350, road pieces 525, buildings 124, named places 0
+trees 5839, foot and trail bridges 0, tunnel pieces 0
+colorado
+area packs: 8, all together 0.1 MB, biggest 0.0 MB (164_-412)
+95M	out/colorado
+== done 20:46:21
+==== logs/log-idaho-0/rows.log
+== idaho share 0 of 2, tools 20:40:11
+== row 167: 41.75 to 42.0, -117.0 to -111.25 20:40:39
+blocks 1008, nodes 2489, ways 40028, relations 51, tile rows 8350 to 8399, tile columns -23400 to -22251
+tiles 57500, empty 48045, failed 0, blocks 1008, road pieces 13839, buildings 23451, named places 660
+trees 2822, foot and trail bridges 69, tunnel pieces 3
+idaho
+area packs: 22, all together 3.6 MB, biggest 1.2 MB (167_-448)
+== row 169: 42.25 to 42.5, -117.0 to -111.0 20:40:54
+blocks 1050, nodes 606, ways 10498, relations 0, tile rows 8450 to 8499, tile columns -23400 to -22201
+tiles 60000, empty 47877, failed 0, blocks 1050, road pieces 19365, buildings 3135, named places 147
+trees 570, foot and trail bridges 5, tunnel pieces 4
+idaho
+area packs: 24, all together 2.4 MB, biggest 0.2 MB (169_-446)
+== row 171: 42.75 to 43.0, -117.0 to -111.0 20:41:05
+blocks 1050, nodes 1444, ways 46386, relations 15, tile rows 8550 to 8599, tile columns -23400 to -22201
+tiles 60000, empty 42736, failed 0, blocks 1050, road pieces 36985, buildings 21459, named places 878
+trees 775, foot and trail bridges 49, tunnel pieces 9
+idaho
+area packs: 24, all together 4.5 MB, biggest 0.8 MB (171_-450)
+== row 173: 43.25 to 43.5, -117.0 to -111.0 20:41:21
+blocks 1050, nodes 1649, ways 68060, relations 20, tile rows 8650 to 8699, tile columns -23400 to -22201
+tiles 60000, empty 47367, failed 0, blocks 1050, road pieces 28291, buildings 42737, named places 1493
+trees 720, foot and trail bridges 150, tunnel pieces 4
+idaho
+area packs: 24, all together 4.4 MB, biggest 1.0 MB (173_-449)
+== row 175: 43.75 to 44.0, -117.0 to -111.0 20:41:40
+blocks 1050, nodes 981, ways 64909, relations 21, tile rows 8750 to 8799, tile columns -23400 to -22201
+tiles 60000, empty 44108, failed 0, blocks 1050, road pieces 36193, buildings 39594, named places 830
+trees 711, foot and trail bridges 51, tunnel pieces 4
+idaho
+area packs: 24, all together 5.0 MB, biggest 0.8 MB (175_-468)
+== row 177: 44.25 to 44.5, -117.25 to -111.0 20:41:59
+blocks 1099, nodes 515, ways 17025, relations 0, tile rows 8850 to 8899, tile columns -23450 to -22201
+tiles 62500, empty 50058, failed 0, blocks 1099, road pieces 19172, buildings 7348, named places 66
+trees 487, foot and trail bridges 39, tunnel pieces 2
+idaho
+area packs: 25, all together 2.9 MB, biggest 0.3 MB (177_-468)
+== row 179: 44.75 to 45.0, -117.0 to -113.5 20:42:11
+blocks 616, nodes 247, ways 8855, relations 2, tile rows 8950 to 8999, tile columns -23400 to -22701
+tiles 35000, empty 29843, failed 0, blocks 616, road pieces 9163, buildings 3411, named places 150
+trees 119, foot and trail bridges 63, tunnel pieces 1
+idaho
+area packs: 14, all together 1.4 MB, biggest 0.5 MB (179_-465)
+== row 181: 45.25 to 45.5, -116.5 to -113.75 20:42:20
+blocks 483, nodes 137, ways 2831, relations 0, tile rows 9050 to 9099, tile columns -23300 to -22751
+tiles 27500, empty 24555, failed 0, blocks 483, road pieces 3702, buildings 670, named places 39
+trees 0, foot and trail bridges 17, tunnel pieces 0
+idaho
+area packs: 11, all together 0.8 MB, biggest 0.1 MB (181_-466)
+== row 183: 45.75 to 46.0, -116.75 to -114.5 20:42:27
+blocks 399, nodes 137, ways 9208, relations 0, tile rows 9150 to 9199, tile columns -23350 to -22901
+tiles 22500, empty 18222, failed 0, blocks 399, road pieces 6953, buildings 4535, named places 106
+trees 1, foot and trail bridges 19, tunnel pieces 0
+idaho
+area packs: 9, all together 1.3 MB, biggest 0.4 MB (183_-465)
+== row 185: 46.25 to 46.5, -117.0 to -114.5 20:42:36
+blocks 441, nodes 253, ways 8454, relations 12, tile rows 9250 to 9299, tile columns -23400 to -22901
+tiles 25000, empty 18021, failed 0, blocks 441, road pieces 12773, buildings 2957, named places 218
+trees 101, foot and trail bridges 20, tunnel pieces 0
+idaho
+area packs: 10, all together 1.8 MB, biggest 0.3 MB (185_-468)
+== row 187: 46.75 to 47.0, -117.0 to -115.0 20:42:45
+blocks 350, nodes 132, ways 5490, relations 0, tile rows 9350 to 9399, tile columns -23400 to -23001
+tiles 20000, empty 13232, failed 0, blocks 350, road pieces 11565, buildings 1112, named places 41
+trees 62, foot and trail bridges 12, tunnel pieces 0
+idaho
+area packs: 8, all together 1.7 MB, biggest 0.3 MB (187_-468)
+== row 189: 47.25 to 47.5, -117.0 to -115.5 20:42:53
+blocks 266, nodes 447, ways 14040, relations 6, tile rows 9450 to 9499, tile columns -23400 to -23101
+tiles 15000, empty 9246, failed 0, blocks 266, road pieces 9782, buildings 3576, named places 226
+trees 293, foot and trail bridges 57, tunnel pieces 8
+idaho
+area packs: 6, all together 1.8 MB, biggest 0.5 MB (189_-468)
+== row 191: 47.75 to 48.0, -117.0 to -116.0 20:43:02
+blocks 175, nodes 646, ways 15188, relations 24, tile rows 9550 to 9599, tile columns -23400 to -23201
+tiles 10000, empty 5348, failed 0, blocks 175, road pieces 11766, buildings 4662, named places 643
+trees 293, foot and trail bridges 16, tunnel pieces 0
+idaho
+area packs: 4, all together 1.5 MB, biggest 0.7 MB (191_-468)
+== row 193: 48.25 to 48.5, -117.0 to -116.0 20:43:11
+blocks 175, nodes 141, ways 10778, relations 2, tile rows 9650 to 9699, tile columns -23400 to -23201
+tiles 10000, empty 6455, failed 0, blocks 175, road pieces 6491, buildings 3179, named places 217
+trees 13, foot and trail bridges 34, tunnel pieces 0
+idaho
+area packs: 4, all together 1.3 MB, biggest 0.6 MB (193_-467)
+== row 195: 48.75 to 49.0, -117.0 to -116.0 20:43:21
+blocks 175, nodes 48, ways 3517, relations 0, tile rows 9750 to 9799, tile columns -23400 to -23201
+tiles 10000, empty 7529, failed 0, blocks 175, road pieces 2958, buildings 615, named places 4
+trees 127, foot and trail bridges 14, tunnel pieces 0
+idaho
+area packs: 4, all together 0.8 MB, biggest 0.2 MB (195_-468)
+36M	out/idaho
+== done 20:43:28
+==== logs/log-idaho-1/rows.log
+== idaho share 1 of 2, tools 20:40:41
+== row 168: 42.0 to 42.25, -117.0 to -111.0 20:41:12
+blocks 1050, nodes 166, ways 24671, relations 8, tile rows 8400 to 8449, tile columns -23400 to -22201
+tiles 60000, empty 48987, failed 0, blocks 1050, road pieces 16494, buildings 13652, named places 201
+trees 342, foot and trail bridges 18, tunnel pieces 5
+idaho
+area packs: 24, all together 2.9 MB, biggest 0.6 MB (168_-448)
+== row 170: 42.5 to 42.75, -117.0 to -111.0 20:41:21
+blocks 1050, nodes 1237, ways 38978, relations 6, tile rows 8500 to 8549, tile columns -23400 to -22201
+tiles 60000, empty 41580, failed 0, blocks 1050, road pieces 46486, buildings 12089, named places 1036
+trees 380, foot and trail bridges 58, tunnel pieces 7
+idaho
+area packs: 24, all together 4.5 MB, biggest 0.7 MB (170_-458)
+== row 172: 43.0 to 43.25, -117.0 to -111.0 20:41:31
+blocks 1050, nodes 658, ways 34855, relations 1, tile rows 8600 to 8649, tile columns -23400 to -22201
+tiles 60000, empty 47277, failed 0, blocks 1050, road pieces 22308, buildings 18352, named places 363
+trees 2069, foot and trail bridges 18, tunnel pieces 0
+idaho
+area packs: 24, all together 3.4 MB, biggest 0.6 MB (172_-445)
+== row 174: 43.5 to 43.75, -117.0 to -111.0 20:41:41
+blocks 1050, nodes 12519, ways 397640, relations 127, tile rows 8700 to 8749, tile columns -23400 to -22201
+tiles 60000, empty 41238, failed 0, blocks 1050, road pieces 107076, buildings 289958, named places 5837
+trees 9101, foot and trail bridges 719, tunnel pieces 7
+idaho
+area packs: 24, all together 16.9 MB, biggest 6.8 MB (174_-466)
+== row 176: 44.0 to 44.25, -117.0 to -111.0 20:42:23
+blocks 1050, nodes 2799, ways 39434, relations 11, tile rows 8800 to 8849, tile columns -23400 to -22201
+tiles 60000, empty 47658, failed 0, blocks 1050, road pieces 23289, buildings 23604, named places 476
+trees 2632, foot and trail bridges 47, tunnel pieces 2
+idaho
+area packs: 24, all together 3.7 MB, biggest 1.1 MB (176_-468)
+== row 178: 44.5 to 44.75, -117.0 to -111.25 20:42:34
+blocks 1008, nodes 593, ways 14099, relations 0, tile rows 8900 to 8949, tile columns -23400 to -22251
+tiles 57500, empty 48306, failed 0, blocks 1008, road pieces 14805, buildings 5749, named places 168
+trees 437, foot and trail bridges 34, tunnel pieces 3
+idaho
+area packs: 17, all together 1.8 MB, biggest 0.4 MB (178_-465)
+== row 180: 45.0 to 45.25, -116.75 to -113.5 20:42:41
+blocks 574, nodes 153, ways 7050, relations 3, tile rows 9000 to 9049, tile columns -23350 to -22701
+tiles 32500, empty 28620, failed 0, blocks 574, road pieces 5915, buildings 4103, named places 86
+trees 631, foot and trail bridges 33, tunnel pieces 0
+idaho
+area packs: 13, all together 1.1 MB, biggest 0.3 MB (180_-456)
+== row 182: 45.5 to 45.75, -116.5 to -114.5 20:42:47
+blocks 350, nodes 54, ways 1741, relations 0, tile rows 9100 to 9149, tile columns -23300 to -22901
+tiles 20000, empty 17302, failed 0, blocks 350, road pieces 3541, buildings 363, named places 3
+trees 0, foot and trail bridges 9, tunnel pieces 0
+idaho
+area packs: 8, all together 0.7 MB, biggest 0.2 MB (182_-466)
+== row 184: 46.0 to 46.25, -117.0 to -114.5 20:42:52
+blocks 441, nodes 91, ways 6998, relations 0, tile rows 9200 to 9249, tile columns -23400 to -22901
+tiles 25000, empty 18887, failed 0, blocks 441, road pieces 10897, buildings 1846, named places 69
+trees 0, foot and trail bridges 19, tunnel pieces 0
+idaho
+area packs: 10, all together 1.5 MB, biggest 0.3 MB (184_-464)
+== row 186: 46.5 to 46.75, -117.0 to -114.5 20:42:58
+blocks 441, nodes 326, ways 12463, relations 8, tile rows 9300 to 9349, tile columns -23400 to -22901
+tiles 25000, empty 16817, failed 0, blocks 441, road pieces 14402, buildings 6693, named places 107
+trees 138, foot and trail bridges 22, tunnel pieces 0
+idaho
+area packs: 10, all together 2.1 MB, biggest 0.5 MB (186_-468)
+== row 188: 47.0 to 47.25, -117.0 to -115.25 20:43:05
+blocks 308, nodes 47, ways 2008, relations 0, tile rows 9400 to 9449, tile columns -23400 to -23051
+tiles 17500, empty 11731, failed 0, blocks 308, road pieces 9073, buildings 165, named places 17
+trees 0, foot and trail bridges 3, tunnel pieces 0
+idaho
+area packs: 7, all together 1.2 MB, biggest 0.2 MB (188_-465)
+== row 190: 47.5 to 47.75, -117.0 to -115.75 20:43:10
+blocks 224, nodes 2206, ways 39387, relations 83, tile rows 9500 to 9549, tile columns -23400 to -23151
+tiles 12500, empty 6139, failed 0, blocks 224, road pieces 21582, buildings 15314, named places 1834
+trees 1502, foot and trail bridges 55, tunnel pieces 0
+idaho
+area packs: 5, all together 3.3 MB, biggest 1.8 MB (190_-468)
+== row 192: 48.0 to 48.25, -117.0 to -116.0 20:43:20
+blocks 175, nodes 44, ways 12924, relations 9, tile rows 9600 to 9649, tile columns -23400 to -23201
+tiles 10000, empty 5137, failed 0, blocks 175, road pieces 7102, buildings 5057, named places 116
+trees 5, foot and trail bridges 11, tunnel pieces 0
+idaho
+area packs: 4, all together 1.6 MB, biggest 0.9 MB (192_-468)
+== row 194: 48.5 to 48.75, -117.0 to -116.0 20:43:26
+blocks 175, nodes 254, ways 12203, relations 2, tile rows 9700 to 9749, tile columns -23400 to -23201
+tiles 10000, empty 6619, failed 0, blocks 175, road pieces 5543, buildings 5254, named places 108
+trees 306, foot and trail bridges 21, tunnel pieces 0
+idaho
+area packs: 4, all together 1.3 MB, biggest 0.6 MB (194_-466)
+== row 196: 49.0 to 49.25, -117.25 to -116.0 20:43:32
+blocks 224, nodes 0, ways 562, relations 1, tile rows 9800 to 9849, tile columns -23450 to -23201
+tiles 12500, empty 12068, failed 0, blocks 224, road pieces 206, buildings 49, named places 0
+trees 1160, foot and trail bridges 0, tunnel pieces 0
+idaho
+area packs: 4, all together 0.0 MB, biggest 0.0 MB (196_-467)
+47M	out/idaho
+== done 20:43:37
+==== logs/log-montana-0/rows.log
+== montana share 0 of 2, tools 20:40:08
+== row 178: 44.5 to 44.75, -113.0 to -111.0 20:40:31
+blocks 350, nodes 273, ways 10686, relations 3, tile rows 8900 to 8949, tile columns -22600 to -22201
+tiles 20000, empty 16210, failed 0, blocks 350, road pieces 5139, buildings 2240, named places 182
+trees 25, foot and trail bridges 7, tunnel pieces 3
+montana
+area packs: 7, all together 1.2 MB, biggest 0.8 MB (178_-445)
+== row 180: 45.0 to 45.25, -113.5 to -104.0 20:40:36
+blocks 1666, nodes 391, ways 22125, relations 6, tile rows 9000 to 9049, tile columns -22700 to -20801
+tiles 95000, empty 80635, failed 0, blocks 1666, road pieces 18324, buildings 8274, named places 368
+trees 655, foot and trail bridges 83, tunnel pieces 2
+montana
+area packs: 38, all together 3.1 MB, biggest 0.2 MB (180_-451)
+== row 182: 45.5 to 45.75, -114.5 to -104.0 20:40:43
+blocks 1841, nodes 2797, ways 82462, relations 25, tile rows 9100 to 9149, tile columns -22900 to -20801
+tiles 105000, empty 85507, failed 0, blocks 1841, road pieces 38566, buildings 53308, named places 2246
+trees 1165, foot and trail bridges 179, tunnel pieces 10
+montana
+area packs: 42, all together 6.0 MB, biggest 1.8 MB (182_-445)
+== row 184: 46.0 to 46.25, -114.5 to -104.0 20:40:55
+blocks 1841, nodes 1089, ways 34600, relations 5, tile rows 9200 to 9249, tile columns -22900 to -20801
+tiles 105000, empty 86038, failed 0, blocks 1841, road pieces 29428, buildings 20260, named places 578
+trees 892, foot and trail bridges 82, tunnel pieces 7
+montana
+area packs: 42, all together 4.3 MB, biggest 0.8 MB (184_-457)
+== row 186: 46.5 to 46.75, -114.5 to -104.0 20:41:05
+blocks 1841, nodes 2352, ways 77116, relations 19, tile rows 9300 to 9349, tile columns -22900 to -20801
+tiles 105000, empty 86254, failed 0, blocks 1841, road pieces 38035, buildings 49512, named places 1318
+trees 1624, foot and trail bridges 44, tunnel pieces 5
+montana
+area packs: 42, all together 5.6 MB, biggest 1.4 MB (186_-449)
+== row 188: 47.0 to 47.25, -115.25 to -104.0 20:41:16
+blocks 1974, nodes 5192, ways 21850, relations 2, tile rows 9400 to 9449, tile columns -23050 to -20801
+tiles 112500, empty 94687, failed 0, blocks 1974, road pieces 27794, buildings 8843, named places 463
+trees 4792, foot and trail bridges 37, tunnel pieces 5
+montana
+area packs: 45, all together 3.7 MB, biggest 0.3 MB (188_-438)
+== row 190: 47.5 to 47.75, -115.75 to -104.0 20:41:23
+blocks 2058, nodes 2530, ways 51683, relations 55, tile rows 9500 to 9549, tile columns -23150 to -20801
+tiles 117500, empty 94517, failed 0, blocks 2058, road pieces 30600, buildings 28970, named places 992
+trees 6907, foot and trail bridges 55, tunnel pieces 0
+montana
+area packs: 47, all together 4.7 MB, biggest 0.7 MB (190_-446)
+== row 192: 48.0 to 48.25, -116.0 to -104.0 20:41:32
+blocks 2100, nodes 1837, ways 56754, relations 55, tile rows 9600 to 9649, tile columns -23200 to -20801
+tiles 120000, empty 92667, failed 0, blocks 2100, road pieces 39747, buildings 30986, named places 1222
+trees 3045, foot and trail bridges 31, tunnel pieces 3
+montana
+area packs: 48, all together 6.0 MB, biggest 1.3 MB (192_-458)
+== row 194: 48.5 to 48.75, -116.0 to -104.0 20:41:43
+blocks 2100, nodes 442, ways 25164, relations 15, tile rows 9700 to 9749, tile columns -23200 to -20801
+tiles 120000, empty 97715, failed 0, blocks 2100, road pieces 27465, buildings 10169, named places 524
+trees 2041, foot and trail bridges 47, tunnel pieces 1
+montana
+area packs: 48, all together 4.0 MB, biggest 0.2 MB (194_-439)
+== row 196: 49.0 to 49.25, -116.0 to -105.5 20:41:51
+blocks 1841, nodes 3, ways 1459, relations 0, tile rows 9800 to 9849, tile columns -23200 to -21101
+tiles 105000, empty 103735, failed 0, blocks 1841, road pieces 525, buildings 174, named places 2
+trees 0, foot and trail bridges 0, tunnel pieces 0
+montana
+area packs: 34, all together 0.0 MB, biggest 0.0 MB (196_-443)
+40M	out/montana
+== done 20:41:54
+==== logs/log-montana-1/rows.log
+== montana share 1 of 2, tools 20:40:05
+== row 179: 44.75 to 45.0, -113.5 to -111.0 20:40:50
+blocks 441, nodes 30, ways 3627, relations 0, tile rows 8950 to 8999, tile columns -22700 to -22201
+tiles 25000, empty 21649, failed 0, blocks 441, road pieces 3881, buildings 362, named places 8
+trees 0, foot and trail bridges 7, tunnel pieces 0
+montana
+area packs: 10, all together 0.8 MB, biggest 0.2 MB (179_-445)
+== row 181: 45.25 to 45.5, -113.75 to -104.0 20:40:56
+blocks 1708, nodes 418, ways 17742, relations 0, tile rows 9050 to 9099, tile columns -22750 to -20801
+tiles 97500, empty 83111, failed 0, blocks 1708, road pieces 21971, buildings 4702, named places 341
+trees 150, foot and trail bridges 65, tunnel pieces 3
+montana
+area packs: 39, all together 3.0 MB, biggest 0.4 MB (181_-446)
+== row 183: 45.75 to 46.0, -114.5 to -104.0 20:41:06
+blocks 1841, nodes 6093, ways 131397, relations 55, tile rows 9150 to 9199, tile columns -22900 to -20801
+tiles 105000, empty 82588, failed 0, blocks 1841, road pieces 46892, buildings 95014, named places 2698
+trees 3805, foot and trail bridges 121, tunnel pieces 10
+montana
+area packs: 42, all together 7.8 MB, biggest 1.8 MB (183_-435)
+== row 185: 46.25 to 46.5, -114.5 to -104.0 20:41:32
+blocks 1841, nodes 1603, ways 54297, relations 14, tile rows 9250 to 9299, tile columns -22900 to -20801
+tiles 105000, empty 83797, failed 0, blocks 1841, road pieces 35412, buildings 32451, named places 934
+trees 1271, foot and trail bridges 71, tunnel pieces 7
+montana
+area packs: 42, all together 5.3 MB, biggest 1.1 MB (185_-457)
+== row 187: 46.75 to 47.0, -115.0 to -104.0 20:41:48
+blocks 1925, nodes 5845, ways 71285, relations 65, tile rows 9350 to 9399, tile columns -23000 to -20801
+tiles 110000, empty 93217, failed 0, blocks 1925, road pieces 32751, buildings 45822, named places 1423
+trees 4974, foot and trail bridges 112, tunnel pieces 2
+montana
+area packs: 44, all together 5.2 MB, biggest 1.8 MB (187_-457)
+== row 189: 47.25 to 47.5, -115.5 to -104.0 20:42:07
+blocks 2016, nodes 5868, ways 34530, relations 4, tile rows 9450 to 9499, tile columns -23100 to -20801
+tiles 115000, empty 96129, failed 0, blocks 2016, road pieces 26621, buildings 17135, named places 740
+trees 5286, foot and trail bridges 23, tunnel pieces 0
+montana
+area packs: 46, all together 4.0 MB, biggest 0.5 MB (189_-446)
+== row 191: 47.75 to 48.0, -116.0 to -104.0 20:42:21
+blocks 2100, nodes 3577, ways 24216, relations 509, tile rows 9550 to 9599, tile columns -23200 to -20801
+tiles 120000, empty 94516, failed 0, blocks 2100, road pieces 29971, buildings 6878, named places 314
+trees 13020, foot and trail bridges 16, tunnel pieces 0
+montana
+area packs: 48, all together 4.3 MB, biggest 0.3 MB (191_-443)
+== row 193: 48.25 to 48.5, -116.0 to -104.0 20:42:33
+blocks 2100, nodes 1699, ways 38922, relations 41, tile rows 9650 to 9699, tile columns -23200 to -20801
+tiles 120000, empty 91661, failed 0, blocks 2100, road pieces 39218, buildings 13729, named places 826
+trees 2787, foot and trail bridges 44, tunnel pieces 2
+montana
+area packs: 48, all together 5.7 MB, biggest 0.8 MB (193_-458)
+== row 195: 48.75 to 49.0, -116.0 to -104.0 20:42:49
+blocks 2100, nodes 305, ways 18513, relations 1, tile rows 9750 to 9799, tile columns -23200 to -20801
+tiles 120000, empty 99116, failed 0, blocks 2100, road pieces 24122, buildings 2886, named places 221
+trees 42, foot and trail bridges 58, tunnel pieces 1
+montana
+area packs: 48, all together 3.6 MB, biggest 0.3 MB (195_-461)
+41M	out/montana
+== done 20:43:01
+==== logs/log-new-mexico-0/rows.log
+== new-mexico share 0 of 2, tools 20:40:05
+== row 125: 31.25 to 31.5, -109.25 to -108.0 20:40:32
+blocks 224, nodes 2, ways 293, relations 0, tile rows 6250 to 6299, tile columns -21850 to -21601
+tiles 12500, empty 11462, failed 0, blocks 224, road pieces 1231, buildings 101, named places 0
+trees 0, foot and trail bridges 0, tunnel pieces 0
+new-mexico
+area packs: 5, all together 0.2 MB, biggest 0.1 MB (125_-436)
+== row 127: 31.75 to 32.0, -109.25 to -103.0 20:40:37
+blocks 1099, nodes 304, ways 8906, relations 4, tile rows 6350 to 6399, tile columns -21850 to -20601
+tiles 62500, empty 56754, failed 0, blocks 1099, road pieces 11433, buildings 2591, named places 180
+trees 208, foot and trail bridges 13, tunnel pieces 1
+new-mexico
+area packs: 24, all together 1.0 MB, biggest 0.2 MB (127_-427)
+== row 129: 32.25 to 32.5, -109.25 to -103.0 20:40:46
+blocks 1099, nodes 5862, ways 85455, relations 45, tile rows 6450 to 6499, tile columns -21850 to -20601
+tiles 62500, empty 42951, failed 0, blocks 1099, road pieces 66254, buildings 42727, named places 1856
+trees 5322, foot and trail bridges 66, tunnel pieces 5
+new-mexico
+area packs: 25, all together 8.1 MB, biggest 1.3 MB (129_-428)
+== row 131: 32.75 to 33.0, -109.25 to -103.0 20:41:12
+blocks 1099, nodes 3268, ways 46347, relations 24, tile rows 6550 to 6599, tile columns -21850 to -20601
+tiles 62500, empty 42840, failed 0, blocks 1099, road pieces 57201, buildings 16036, named places 1201
+trees 2883, foot and trail bridges 38, tunnel pieces 8
+new-mexico
+area packs: 25, all together 5.6 MB, biggest 0.6 MB (131_-417)
+== row 133: 33.25 to 33.5, -109.25 to -103.0 20:41:30
+blocks 1099, nodes 6101, ways 23968, relations 9, tile rows 6650 to 6699, tile columns -21850 to -20601
+tiles 62500, empty 49026, failed 0, blocks 1099, road pieces 27379, buildings 10762, named places 759
+trees 6463, foot and trail bridges 38, tunnel pieces 1
+new-mexico
+area packs: 25, all together 3.1 MB, biggest 0.6 MB (133_-419)
+== row 135: 33.75 to 34.0, -109.25 to -103.0 20:41:42
+blocks 1099, nodes 427, ways 8020, relations 8, tile rows 6750 to 6799, tile columns -21850 to -20601
+tiles 62500, empty 48104, failed 0, blocks 1099, road pieces 20503, buildings 1545, named places 80
+trees 554, foot and trail bridges 8, tunnel pieces 1
+new-mexico
+area packs: 25, all together 2.4 MB, biggest 0.2 MB (135_-428)
+== row 137: 34.25 to 34.5, -109.25 to -103.0 20:41:52
+blocks 1099, nodes 544, ways 16160, relations 12, tile rows 6850 to 6899, tile columns -21850 to -20601
+tiles 62500, empty 47955, failed 0, blocks 1099, road pieces 25528, buildings 5148, named places 349
+trees 1052, foot and trail bridges 8, tunnel pieces 5
+new-mexico
+area packs: 25, all together 2.7 MB, biggest 0.4 MB (137_-413)
+== row 139: 34.75 to 35.0, -109.25 to -103.0 20:42:02
+blocks 1099, nodes 884, ways 44936, relations 9, tile rows 6950 to 6999, tile columns -21850 to -20601
+tiles 62500, empty 48132, failed 0, blocks 1099, road pieces 27881, buildings 28806, named places 679
+trees 1760, foot and trail bridges 13, tunnel pieces 4
+new-mexico
+area packs: 25, all together 3.8 MB, biggest 1.3 MB (139_-427)
+== row 141: 35.25 to 35.5, -109.25 to -103.0 20:42:16
+blocks 1099, nodes 6312, ways 48358, relations 10, tile rows 7050 to 7099, tile columns -21850 to -20601
+tiles 62500, empty 44453, failed 0, blocks 1099, road pieces 37369, buildings 28727, named places 684
+trees 5968, foot and trail bridges 21, tunnel pieces 31
+new-mexico
+area packs: 25, all together 4.5 MB, biggest 1.3 MB (141_-427)
+== row 143: 35.75 to 36.0, -109.25 to -103.0 20:42:32
+blocks 1099, nodes 1680, ways 32872, relations 209, tile rows 7150 to 7199, tile columns -21850 to -20601
+tiles 62500, empty 47943, failed 0, blocks 1099, road pieces 24909, buildings 15631, named places 658
+trees 1707, foot and trail bridges 82, tunnel pieces 6
+new-mexico
+area packs: 25, all together 3.5 MB, biggest 0.5 MB (143_-425)
+== row 145: 36.25 to 36.5, -109.25 to -103.0 20:42:46
+blocks 1099, nodes 836, ways 18455, relations 8, tile rows 7250 to 7299, tile columns -21850 to -20601
+tiles 62500, empty 45118, failed 0, blocks 1099, road pieces 29834, buildings 5187, named places 740
+trees 693, foot and trail bridges 63, tunnel pieces 5
+new-mexico
+area packs: 25, all together 3.3 MB, biggest 0.4 MB (145_-423)
+== row 147: 36.75 to 37.0, -109.25 to -103.0 20:42:58
+blocks 1099, nodes 1403, ways 45878, relations 19, tile rows 7350 to 7399, tile columns -21850 to -20601
+tiles 62500, empty 44390, failed 0, blocks 1099, road pieces 31993, buildings 21161, named places 674
+trees 990, foot and trail bridges 34, tunnel pieces 1
+new-mexico
+area packs: 25, all together 5.2 MB, biggest 1.6 MB (147_-433)
+45M	out/new-mexico
+== done 20:43:18
+==== logs/log-new-mexico-1/rows.log
+== new-mexico share 1 of 2, tools 20:40:36
+== row 126: 31.5 to 31.75, -109.25 to -108.0 20:41:09
+blocks 224, nodes 6, ways 626, relations 0, tile rows 6300 to 6349, tile columns -21850 to -21601
+tiles 12500, empty 10829, failed 0, blocks 224, road pieces 2011, buildings 93, named places 3
+trees 0, foot and trail bridges 0, tunnel pieces 0
+new-mexico
+area packs: 5, all together 0.3 MB, biggest 0.1 MB (126_-437)
+== row 128: 32.0 to 32.25, -109.25 to -103.0 20:41:12
+blocks 1099, nodes 1149, ways 26197, relations 4, tile rows 6400 to 6449, tile columns -21850 to -20601
+tiles 62500, empty 43224, failed 0, blocks 1099, road pieces 49178, buildings 2558, named places 149
+trees 1341, foot and trail bridges 6, tunnel pieces 4
+new-mexico
+area packs: 25, all together 5.2 MB, biggest 1.1 MB (128_-415)
+== row 130: 32.5 to 32.75, -109.25 to -103.0 20:41:24
+blocks 1099, nodes 1972, ways 26116, relations 11, tile rows 6500 to 6549, tile columns -21850 to -20601
+tiles 62500, empty 42440, failed 0, blocks 1099, road pieces 47573, buildings 5290, named places 464
+trees 1647, foot and trail bridges 10, tunnel pieces 6
+new-mexico
+area packs: 25, all together 4.6 MB, biggest 0.6 MB (130_-413)
+== row 132: 33.0 to 33.25, -109.25 to -103.0 20:41:33
+blocks 1099, nodes 3223, ways 13255, relations 7, tile rows 6600 to 6649, tile columns -21850 to -20601
+tiles 62500, empty 48193, failed 0, blocks 1099, road pieces 23584, buildings 4795, named places 355
+trees 2940, foot and trail bridges 22, tunnel pieces 2
+new-mexico
+area packs: 25, all together 2.9 MB, biggest 0.3 MB (132_-429)
+== row 134: 33.5 to 33.75, -109.25 to -103.0 20:41:41
+blocks 1099, nodes 536, ways 7464, relations 2, tile rows 6700 to 6749, tile columns -21850 to -20601
+tiles 62500, empty 49604, failed 0, blocks 1099, road pieces 19494, buildings 1746, named places 114
+trees 525, foot and trail bridges 4, tunnel pieces 4
+new-mexico
+area packs: 25, all together 2.3 MB, biggest 0.2 MB (134_-415)
+== row 136: 34.0 to 34.25, -109.25 to -103.0 20:41:47
+blocks 1099, nodes 922, ways 21434, relations 146, tile rows 6800 to 6849, tile columns -21850 to -20601
+tiles 62500, empty 47880, failed 0, blocks 1099, road pieces 25062, buildings 9902, named places 529
+trees 1878, foot and trail bridges 17, tunnel pieces 5
+new-mexico
+area packs: 25, all together 3.0 MB, biggest 0.4 MB (136_-414)
+== row 138: 34.5 to 34.75, -109.25 to -103.0 20:41:54
+blocks 1099, nodes 284, ways 23268, relations 1, tile rows 6900 to 6949, tile columns -21850 to -20601
+tiles 62500, empty 49579, failed 0, blocks 1099, road pieces 20260, buildings 15442, named places 408
+trees 1090, foot and trail bridges 2, tunnel pieces 4
+new-mexico
+area packs: 25, all together 2.8 MB, biggest 0.6 MB (138_-428)
+== row 140: 35.0 to 35.25, -109.25 to -103.0 20:42:01
+blocks 1099, nodes 12986, ways 339057, relations 180, tile rows 7000 to 7049, tile columns -21850 to -20601
+tiles 62500, empty 44276, failed 0, blocks 1099, road pieces 92357, buildings 246596, named places 6559
+trees 8524, foot and trail bridges 658, tunnel pieces 22
+new-mexico
+area packs: 25, all together 14.4 MB, biggest 10.2 MB (140_-427)
+== row 142: 35.5 to 35.75, -109.25 to -103.0 20:42:34
+blocks 1099, nodes 9552, ways 104949, relations 239, tile rows 7100 to 7149, tile columns -21850 to -20601
+tiles 62500, empty 47390, failed 0, blocks 1099, road pieces 39905, buildings 66017, named places 3806
+trees 8371, foot and trail bridges 178, tunnel pieces 13
+new-mexico
+area packs: 25, all together 6.6 MB, biggest 2.3 MB (142_-424)
+== row 144: 36.0 to 36.25, -109.25 to -103.0 20:42:49
+blocks 1099, nodes 539, ways 17045, relations 2, tile rows 7200 to 7249, tile columns -21850 to -20601
+tiles 62500, empty 47691, failed 0, blocks 1099, road pieces 22971, buildings 5396, named places 531
+trees 226, foot and trail bridges 24, tunnel pieces 5
+new-mexico
+area packs: 25, all together 3.0 MB, biggest 0.4 MB (144_-425)
+== row 146: 36.5 to 36.75, -109.25 to -103.0 20:42:57
+blocks 1099, nodes 1275, ways 43876, relations 9, tile rows 7300 to 7349, tile columns -21850 to -20601
+tiles 62500, empty 42857, failed 0, blocks 1099, road pieces 34141, buildings 22047, named places 825
+trees 619, foot and trail bridges 69, tunnel pieces 3
+new-mexico
+area packs: 25, all together 5.0 MB, biggest 1.2 MB (146_-433)
+51M	out/new-mexico
+== done 20:43:09
+==== logs/log-oregon-0/rows.log
+== oregon share 0 of 2, tools 20:40:04
+== row 167: 41.75 to 42.0, -126.5 to -117.0 20:40:31
+blocks 1666, nodes 565, ways 22905, relations 3, tile rows 8350 to 8399, tile columns -25300 to -23401
+tiles 95000, empty 80336, failed 0, blocks 1666, road pieces 17503, buildings 8210, named places 308
+trees 185, foot and trail bridges 64, tunnel pieces 12
+oregon
+area packs: 29, all together 3.7 MB, biggest 0.5 MB (167_-497)
+== row 169: 42.25 to 42.5, -126.5 to -117.0 20:40:49
+blocks 1666, nodes 9555, ways 125958, relations 83, tile rows 8450 to 8499, tile columns -25300 to -23401
+tiles 95000, empty 79184, failed 0, blocks 1666, road pieces 33504, buildings 86661, named places 2536
+trees 6267, foot and trail bridges 217, tunnel pieces 7
+oregon
+area packs: 30, all together 7.3 MB, biggest 3.6 MB (169_-492)
+== row 171: 42.75 to 43.0, -126.5 to -117.0 20:41:15
+blocks 1666, nodes 422, ways 11271, relations 2, tile rows 8550 to 8599, tile columns -25300 to -23401
+tiles 95000, empty 83450, failed 0, blocks 1666, road pieces 13730, buildings 3156, named places 208
+trees 159, foot and trail bridges 22, tunnel pieces 0
+oregon
+area packs: 31, all together 2.6 MB, biggest 0.2 MB (171_-494)
+== row 173: 43.25 to 43.5, -126.5 to -117.0 20:41:28
+blocks 1666, nodes 2165, ways 38636, relations 14, tile rows 8650 to 8699, tile columns -25300 to -23401
+tiles 95000, empty 80769, failed 0, blocks 1666, road pieces 21404, buildings 22742, named places 493
+trees 855, foot and trail bridges 65, tunnel pieces 14
+oregon
+area packs: 30, all together 4.0 MB, biggest 0.7 MB (173_-497)
+== row 175: 43.75 to 44.0, -126.5 to -117.0 20:41:44
+blocks 1666, nodes 2089, ways 83586, relations 33, tile rows 8750 to 8799, tile columns -25300 to -23401
+tiles 95000, empty 79202, failed 0, blocks 1666, road pieces 27301, buildings 52551, named places 925
+trees 1508, foot and trail bridges 116, tunnel pieces 0
+oregon
+area packs: 29, all together 5.9 MB, biggest 1.1 MB (175_-493)
+== row 177: 44.25 to 44.5, -126.5 to -117.25 20:42:06
+blocks 1624, nodes 3272, ways 94353, relations 21, tile rows 8850 to 8899, tile columns -25300 to -23451
+tiles 92500, empty 74879, failed 0, blocks 1624, road pieces 31602, buildings 62981, named places 1322
+trees 3453, foot and trail bridges 137, tunnel pieces 0
+oregon
+area packs: 28, all together 6.8 MB, biggest 0.9 MB (177_-485)
+== row 179: 44.75 to 45.0, -126.5 to -117.0 20:42:29
+blocks 1666, nodes 6100, ways 189534, relations 56, tile rows 8950 to 8999, tile columns -25300 to -23401
+tiles 95000, empty 76585, failed 0, blocks 1666, road pieces 55362, buildings 134212, named places 3169
+trees 11961, foot and trail bridges 316, tunnel pieces 4
+oregon
+area packs: 29, all together 10.1 MB, biggest 3.3 MB (179_-493)
+== row 181: 45.25 to 45.5, -126.5 to -116.5 20:43:00
+blocks 1750, nodes 41335, ways 579302, relations 477, tile rows 9050 to 9099, tile columns -25300 to -23301
+tiles 100000, empty 73992, failed 0, blocks 1750, road pieces 122800, buildings 419873, named places 10231
+trees 35065, foot and trail bridges 926, tunnel pieces 2
+oregon
+area packs: 31, all together 26.3 MB, biggest 10.1 MB (181_-491)
+== row 183: 45.75 to 46.0, -126.5 to -116.75 20:44:14
+blocks 1708, nodes 3146, ways 147117, relations 47, tile rows 9150 to 9199, tile columns -25300 to -23351
+tiles 97500, empty 71643, failed 0, blocks 1708, road pieces 58067, buildings 96587, named places 2092
+trees 1802, foot and trail bridges 148, tunnel pieces 3
+oregon
+area packs: 18, all together 4.4 MB, biggest 1.1 MB (183_-492)
+== row 185: 46.25 to 46.5, -126.25 to -125.5 20:44:41
+blocks 133, nodes 0, ways 0, relations 0, tile rows 9250 to 9299, tile columns -25250 to -25101
+tiles 7500, empty 7500, failed 0, blocks 133, road pieces 0, buildings 0, named places 0
+trees 0, foot and trail bridges 0, tunnel pieces 0
+oregon
+area packs: 0, all together 0.0 MB, biggest 0.0 MB ()
+72M	out/oregon
+== done 20:44:48
+==== logs/log-oregon-1/rows.log
+== oregon share 1 of 2, tools 20:40:07
+== row 168: 42.0 to 42.25, -126.5 to -117.0 20:40:42
+blocks 1666, nodes 2579, ways 70460, relations 29, tile rows 8400 to 8449, tile columns -25300 to -23401
+tiles 95000, empty 79199, failed 0, blocks 1666, road pieces 24552, buildings 45433, named places 1296
+trees 1548, foot and trail bridges 115, tunnel pieces 2
+oregon
+area packs: 30, all together 5.3 MB, biggest 0.8 MB (168_-491)
+== row 170: 42.5 to 42.75, -126.5 to -117.0 20:41:08
+blocks 1666, nodes 411, ways 16961, relations 10, tile rows 8500 to 8549, tile columns -25300 to -23401
+tiles 95000, empty 82455, failed 0, blocks 1666, road pieces 15483, buildings 6048, named places 260
+trees 58, foot and trail bridges 27, tunnel pieces 3
+oregon
+area packs: 30, all together 2.9 MB, biggest 0.4 MB (170_-494)
+== row 172: 43.0 to 43.25, -126.5 to -117.0 20:41:25
+blocks 1666, nodes 1306, ways 36880, relations 15, tile rows 8600 to 8649, tile columns -25300 to -23401
+tiles 95000, empty 81328, failed 0, blocks 1666, road pieces 22566, buildings 20182, named places 910
+trees 311, foot and trail bridges 51, tunnel pieces 1
+oregon
+area packs: 30, all together 4.0 MB, biggest 1.0 MB (172_-494)
+== row 174: 43.5 to 43.75, -126.5 to -117.0 20:41:45
+blocks 1666, nodes 602, ways 32250, relations 15, tile rows 8700 to 8749, tile columns -25300 to -23401
+tiles 95000, empty 79569, failed 0, blocks 1666, road pieces 21254, buildings 16710, named places 463
+trees 127, foot and trail bridges 57, tunnel pieces 12
+oregon
+area packs: 30, all together 3.9 MB, biggest 0.4 MB (174_-490)
+== row 176: 44.0 to 44.25, -126.5 to -117.0 20:42:05
+blocks 1666, nodes 15522, ways 255613, relations 183, tile rows 8800 to 8849, tile columns -25300 to -23401
+tiles 95000, empty 76285, failed 0, blocks 1666, road pieces 53160, buildings 186480, named places 5674
+trees 11665, foot and trail bridges 336, tunnel pieces 3
+oregon
+area packs: 29, all together 13.2 MB, biggest 5.4 MB (176_-493)
+== row 178: 44.5 to 44.75, -126.5 to -117.0 20:42:58
+blocks 1666, nodes 13718, ways 151148, relations 86, tile rows 8900 to 8949, tile columns -25300 to -23401
+tiles 95000, empty 76991, failed 0, blocks 1666, road pieces 41659, buildings 103012, named places 2311
+trees 11513, foot and trail bridges 230, tunnel pieces 2
+oregon
+area packs: 29, all together 9.3 MB, biggest 2.5 MB (178_-494)
+== row 180: 45.0 to 45.25, -126.5 to -116.75 20:43:35
+blocks 1708, nodes 2651, ways 120193, relations 27, tile rows 9000 to 9049, tile columns -25300 to -23351
+tiles 97500, empty 75961, failed 0, blocks 1708, road pieces 48825, buildings 78738, named places 1347
+trees 1660, foot and trail bridges 95, tunnel pieces 3
+oregon
+area packs: 30, all together 7.9 MB, biggest 1.4 MB (180_-493)
+== row 182: 45.5 to 45.75, -126.5 to -116.5 20:44:07
+blocks 1750, nodes 49933, ways 718333, relations 539, tile rows 9100 to 9149, tile columns -25300 to -23301
+tiles 100000, empty 72136, failed 0, blocks 1750, road pieces 149291, buildings 534443, named places 15666
+trees 36332, foot and trail bridges 1128, tunnel pieces 52
+oregon
+area packs: 28, all together 13.7 MB, biggest 6.1 MB (182_-492)
+== row 184: 46.0 to 46.25, -126.5 to -123.0 20:46:04
+blocks 616, nodes 1174, ways 27717, relations 15, tile rows 9200 to 9249, tile columns -25300 to -24601
+tiles 35000, empty 28754, failed 0, blocks 616, road pieces 11628, buildings 13920, named places 768
+trees 287, foot and trail bridges 49, tunnel pieces 0
+oregon
+area packs: 5, all together 2.0 MB, biggest 0.8 MB (184_-496)
+63M	out/oregon
+== done 20:46:18
+==== logs/log-washington-0/rows.log
+== washington share 0 of 2, tools 20:40:06
+== row 182: 45.5 to 45.75, -122.75 to -122.0 20:40:50
+blocks 133, nodes 27322, ways 468778, relations 336, tile rows 9100 to 9149, tile columns -24550 to -24401
+tiles 7500, empty 1948, failed 0, blocks 133, road pieces 85343, buildings 362951, named places 11771
+trees 16481, foot and trail bridges 624, tunnel pieces 30
+washington
+area packs: 3, all together 18.6 MB, biggest 13.7 MB (182_-491)
+== row 184: 46.0 to 46.25, -123.0 to -117.0 20:41:52
+blocks 1050, nodes 4124, ways 132299, relations 79, tile rows 9200 to 9249, tile columns -24600 to -23401
+tiles 60000, empty 42351, failed 0, blocks 1050, road pieces 47487, buildings 89770, named places 3168
+trees 2168, foot and trail bridges 165, tunnel pieces 1
+washington
+area packs: 24, all together 7.9 MB, biggest 2.0 MB (184_-477)
+== row 186: 46.5 to 46.75, -125.75 to -117.0 20:42:24
+blocks 1533, nodes 6398, ways 207372, relations 165, tile rows 9300 to 9349, tile columns -25150 to -23401
+tiles 87500, empty 57193, failed 0, blocks 1533, road pieces 72575, buildings 145808, named places 3419
+trees 6027, foot and trail bridges 196, tunnel pieces 5
+washington
+area packs: 29, all together 12.9 MB, biggest 2.7 MB (186_-483)
+== row 188: 47.0 to 47.25, -126.0 to -117.0 20:43:02
+blocks 1575, nodes 25130, ways 604328, relations 351, tile rows 9400 to 9449, tile columns -25200 to -23401
+tiles 90000, empty 59325, failed 0, blocks 1575, road pieces 131679, buildings 441057, named places 9930
+trees 26338, foot and trail bridges 538, tunnel pieces 5
+washington
+area packs: 30, all together 27.4 MB, biggest 8.5 MB (188_-490)
+== row 190: 47.5 to 47.75, -126.25 to -117.0 20:44:22
+blocks 1624, nodes 78835, ways 960583, relations 1014, tile rows 9500 to 9549, tile columns -25250 to -23401
+tiles 92500, empty 61088, failed 0, blocks 1624, road pieces 190974, buildings 674025, named places 26558
+trees 57321, foot and trail bridges 2405, tunnel pieces 162
+washington
+area packs: 31, all together 42.8 MB, biggest 11.9 MB (190_-490)
+== row 192: 48.0 to 48.25, -126.75 to -117.0 20:46:23
+blocks 1708, nodes 6564, ways 220150, relations 118, tile rows 9600 to 9649, tile columns -25350 to -23401
+tiles 97500, empty 67678, failed 0, blocks 1708, road pieces 67380, buildings 136507, named places 3500
+trees 13591, foot and trail bridges 307, tunnel pieces 4
+washington
+area packs: 32, all together 12.3 MB, biggest 2.5 MB (192_-489)
+== row 194: 48.5 to 48.75, -126.75 to -117.0 20:46:59
+blocks 1708, nodes 3794, ways 115233, relations 60, tile rows 9700 to 9749, tile columns -25350 to -23401
+tiles 97500, empty 72342, failed 0, blocks 1708, road pieces 35569, buildings 69357, named places 2059
+trees 1559, foot and trail bridges 222, tunnel pieces 3
+washington
+area packs: 26, all together 7.9 MB, biggest 1.5 MB (194_-490)
+== row 196: 49.0 to 49.25, -123.5 to -117.5 20:47:27
+blocks 1050, nodes 2475, ways 13108, relations 4, tile rows 9800 to 9849, tile columns -24700 to -23501
+tiles 60000, empty 56773, failed 0, blocks 1050, road pieces 3401, buildings 6217, named places 98
+trees 2949, foot and trail bridges 24, tunnel pieces 3
+washington
+area packs: 22, all together 0.3 MB, biggest 0.1 MB (196_-493)
+131M	out/washington
+== done 20:47:41
+==== logs/log-washington-1/rows.log
+== washington share 1 of 2, tools 20:41:28
+== row 183: 45.75 to 46.0, -122.75 to -119.75 20:42:04
+blocks 525, nodes 1863, ways 99476, relations 15, tile rows 9150 to 9199, tile columns -24550 to -23951
+tiles 30000, empty 19047, failed 0, blocks 525, road pieces 27603, buildings 71933, named places 957
+trees 1347, foot and trail bridges 71, tunnel pieces 0
+washington
+area packs: 12, all together 5.5 MB, biggest 2.9 MB (183_-491)
+== row 185: 46.25 to 46.5, -125.5 to -117.0 20:42:23
+blocks 1491, nodes 3806, ways 131767, relations 89, tile rows 9250 to 9299, tile columns -25100 to -23401
+tiles 85000, empty 59026, failed 0, blocks 1491, road pieces 56028, buildings 85682, named places 2328
+trees 2570, foot and trail bridges 122, tunnel pieces 3
+washington
+area packs: 29, all together 8.8 MB, biggest 1.0 MB (185_-478)
+== row 187: 46.75 to 47.0, -125.75 to -117.0 20:42:47
+blocks 1533, nodes 3500, ways 219047, relations 65, tile rows 9350 to 9399, tile columns -25150 to -23401
+tiles 87500, empty 58567, failed 0, blocks 1533, road pieces 67412, buildings 153154, named places 2558
+trees 1703, foot and trail bridges 244, tunnel pieces 7
+washington
+area packs: 29, all together 12.7 MB, biggest 2.1 MB (187_-492)
+== row 189: 47.25 to 47.5, -126.25 to -117.0 20:43:21
+blocks 1624, nodes 48427, ways 555697, relations 416, tile rows 9450 to 9499, tile columns -25250 to -23401
+tiles 92500, empty 61855, failed 0, blocks 1624, road pieces 133477, buildings 396842, named places 12054
+trees 45426, foot and trail bridges 814, tunnel pieces 20
+washington
+area packs: 30, all together 24.9 MB, biggest 7.5 MB (189_-489)
+== row 191: 47.75 to 48.0, -126.5 to -117.0 20:44:24
+blocks 1666, nodes 18685, ways 313118, relations 229, tile rows 9550 to 9599, tile columns -25300 to -23401
+tiles 95000, empty 64942, failed 0, blocks 1666, road pieces 110308, buildings 168464, named places 7085
+trees 11996, foot and trail bridges 608, tunnel pieces 5
+washington
+area packs: 32, all together 16.6 MB, biggest 3.9 MB (191_-490)
+== row 193: 48.25 to 48.5, -126.75 to -117.0 20:45:06
+blocks 1708, nodes 4208, ways 145044, relations 119, tile rows 9650 to 9699, tile columns -25350 to -23401
+tiles 97500, empty 71971, failed 0, blocks 1708, road pieces 42060, buildings 94087, named places 2194
+trees 1922, foot and trail bridges 152, tunnel pieces 0
+washington
+area packs: 30, all together 9.1 MB, biggest 2.3 MB (193_-490)
+== row 195: 48.75 to 49.0, -123.5 to -117.0 20:45:31
+blocks 1141, nodes 5597, ways 90744, relations 47, tile rows 9750 to 9799, tile columns -24700 to -23401
+tiles 65000, empty 46159, failed 0, blocks 1141, road pieces 33607, buildings 51883, named places 2250
+trees 2367, foot and trail bridges 245, tunnel pieces 1
+washington
+area packs: 25, all together 6.1 MB, biggest 1.6 MB (195_-490)
+85M	out/washington
+== done 20:45:51
+==== logs/log-wyoming-0/rows.log
+== wyoming share 0 of 2, tools 20:40:02
+== row 163: 40.75 to 41.0, -111.25 to -109.25 20:40:36
+blocks 350, nodes 506, ways 4921, relations 0, tile rows 8150 to 8199, tile columns -22250 to -21851
+tiles 20000, empty 16245, failed 0, blocks 350, road pieces 4261, buildings 818, named places 25
+trees 16, foot and trail bridges 55, tunnel pieces 0
+wyoming
+area packs: 8, all together 0.9 MB, biggest 0.2 MB (163_-439)
+== row 165: 41.25 to 41.5, -111.25 to -104.0 20:40:40
+blocks 1274, nodes 3105, ways 48645, relations 15, tile rows 8250 to 8299, tile columns -22250 to -20801
+tiles 72500, empty 58512, failed 0, blocks 1274, road pieces 22425, buildings 31852, named places 647
+trees 5891, foot and trail bridges 69, tunnel pieces 4
+wyoming
+area packs: 29, all together 3.9 MB, biggest 0.9 MB (165_-423)
+== row 167: 41.75 to 42.0, -111.25 to -104.0 20:40:49
+blocks 1274, nodes 139, ways 18286, relations 6, tile rows 8350 to 8399, tile columns -22250 to -20801
+tiles 72500, empty 60942, failed 0, blocks 1274, road pieces 16014, buildings 10736, named places 177
+trees 648, foot and trail bridges 4, tunnel pieces 3
+wyoming
+area packs: 29, all together 2.3 MB, biggest 0.2 MB (167_-429)
+== row 169: 42.25 to 42.5, -111.0 to -104.0 20:40:55
+blocks 1225, nodes 159, ways 10862, relations 1, tile rows 8450 to 8499, tile columns -22200 to -20801
+tiles 70000, empty 60151, failed 0, blocks 1225, road pieces 14336, buildings 3237, named places 67
+trees 155, foot and trail bridges 16, tunnel pieces 0
+wyoming
+area packs: 28, all together 2.2 MB, biggest 0.3 MB (169_-444)
+== row 171: 42.75 to 43.0, -111.0 to -104.0 20:41:01
+blocks 1225, nodes 1712, ways 86452, relations 26, tile rows 8550 to 8599, tile columns -22200 to -20801
+tiles 70000, empty 54917, failed 0, blocks 1225, road pieces 27271, buildings 57938, named places 713
+trees 3115, foot and trail bridges 96, tunnel pieces 5
+wyoming
+area packs: 28, all together 5.9 MB, biggest 1.3 MB (171_-426)
+== row 173: 43.25 to 43.5, -111.0 to -104.0 20:41:14
+blocks 1225, nodes 1102, ways 21524, relations 10, tile rows 8650 to 8699, tile columns -22200 to -20801
+tiles 70000, empty 58682, failed 0, blocks 1225, road pieces 15202, buildings 9994, named places 396
+trees 1103, foot and trail bridges 76, tunnel pieces 4
+wyoming
+area packs: 28, all together 3.0 MB, biggest 0.7 MB (173_-444)
+== row 175: 43.75 to 44.0, -111.0 to -104.0 20:41:21
+blocks 1225, nodes 315, ways 22223, relations 1, tile rows 8750 to 8799, tile columns -22200 to -20801
+tiles 70000, empty 52716, failed 0, blocks 1225, road pieces 20299, buildings 6204, named places 108
+trees 215, foot and trail bridges 58, tunnel pieces 1
+wyoming
+area packs: 28, all together 4.3 MB, biggest 0.5 MB (175_-444)
+== row 177: 44.25 to 44.5, -111.0 to -104.0 20:41:30
+blocks 1225, nodes 2454, ways 64864, relations 17, tile rows 8850 to 8899, tile columns -22200 to -20801
+tiles 70000, empty 52037, failed 0, blocks 1225, road pieces 25351, buildings 32711, named places 905
+trees 5936, foot and trail bridges 137, tunnel pieces 1
+wyoming
+area packs: 28, all together 5.1 MB, biggest 0.7 MB (177_-422)
+== row 179: 44.75 to 45.0, -111.0 to -104.0 20:41:41
+blocks 1225, nodes 356, ways 54923, relations 11, tile rows 8950 to 8999, tile columns -22200 to -20801
+tiles 70000, empty 52678, failed 0, blocks 1225, road pieces 17181, buildings 21827, named places 315
+trees 25, foot and trail bridges 104, tunnel pieces 1
+wyoming
+area packs: 28, all together 5.4 MB, biggest 0.6 MB (179_-444)
+34M	out/wyoming
+== done 20:41:52
+==== logs/log-wyoming-1/rows.log
+== wyoming share 1 of 2, tools 20:40:02
+== row 164: 41.0 to 41.25, -111.25 to -104.0 20:40:28
+blocks 1274, nodes 4949, ways 84102, relations 22, tile rows 8200 to 8249, tile columns -22250 to -20801
+tiles 72500, empty 57069, failed 0, blocks 1274, road pieces 30619, buildings 56624, named places 947
+trees 7841, foot and trail bridges 79, tunnel pieces 6
+wyoming
+area packs: 29, all together 5.3 MB, biggest 1.9 MB (164_-420)
+== row 166: 41.5 to 41.75, -111.25 to -104.0 20:40:40
+blocks 1274, nodes 1019, ways 32524, relations 5, tile rows 8300 to 8349, tile columns -22250 to -20801
+tiles 72500, empty 59083, failed 0, blocks 1274, road pieces 22469, buildings 21350, named places 295
+trees 4876, foot and trail bridges 15, tunnel pieces 4
+wyoming
+area packs: 29, all together 3.1 MB, biggest 0.4 MB (166_-438)
+== row 168: 42.0 to 42.25, -111.0 to -104.0 20:40:47
+blocks 1225, nodes 317, ways 20436, relations 1, tile rows 8400 to 8449, tile columns -22200 to -20801
+tiles 70000, empty 59281, failed 0, blocks 1225, road pieces 14873, buildings 11643, named places 213
+trees 161, foot and trail bridges 16, tunnel pieces 0
+wyoming
+area packs: 28, all together 2.6 MB, biggest 0.3 MB (168_-443)
+== row 170: 42.5 to 42.75, -111.0 to -104.0 20:40:54
+blocks 1225, nodes 1702, ways 24708, relations 2, tile rows 8500 to 8549, tile columns -22200 to -20801
+tiles 70000, empty 58926, failed 0, blocks 1225, road pieces 13805, buildings 9753, named places 242
+trees 2394, foot and trail bridges 49, tunnel pieces 1
+wyoming
+area packs: 28, all together 3.4 MB, biggest 1.1 MB (170_-444)
+== row 172: 43.0 to 43.25, -111.0 to -104.0 20:41:02
+blocks 1225, nodes 2607, ways 28662, relations 4, tile rows 8600 to 8649, tile columns -22200 to -20801
+tiles 70000, empty 56678, failed 0, blocks 1225, road pieces 17617, buildings 12759, named places 184
+trees 2889, foot and trail bridges 29, tunnel pieces 2
+wyoming
+area packs: 28, all together 3.8 MB, biggest 0.8 MB (172_-444)
+== row 174: 43.5 to 43.75, -111.0 to -104.0 20:41:10
+blocks 1225, nodes 5647, ways 31481, relations 13, tile rows 8700 to 8749, tile columns -22200 to -20801
+tiles 70000, empty 56229, failed 0, blocks 1225, road pieces 21510, buildings 11876, named places 243
+trees 5599, foot and trail bridges 139, tunnel pieces 1
+wyoming
+area packs: 28, all together 3.9 MB, biggest 1.2 MB (174_-444)
+== row 176: 44.0 to 44.25, -111.0 to -104.0 20:41:19
+blocks 1225, nodes 257, ways 35042, relations 5, tile rows 8800 to 8849, tile columns -22200 to -20801
+tiles 70000, empty 52331, failed 0, blocks 1225, road pieces 22136, buildings 12421, named places 152
+trees 1621, foot and trail bridges 37, tunnel pieces 0
+wyoming
+area packs: 28, all together 4.5 MB, biggest 0.5 MB (176_-442)
+== row 178: 44.5 to 44.75, -111.0 to -104.0 20:41:28
+blocks 1225, nodes 666, ways 44918, relations 9, tile rows 8900 to 8949, tile columns -22200 to -20801
+tiles 70000, empty 54336, failed 0, blocks 1225, road pieces 17801, buildings 16681, named places 336
+trees 431, foot and trail bridges 110, tunnel pieces 5
+wyoming
+area packs: 28, all together 4.8 MB, biggest 0.7 MB (178_-431)
+32M	out/wyoming
+== done 20:41:39
