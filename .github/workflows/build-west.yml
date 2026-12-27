@@ -43,9 +43,14 @@ jobs:
             /tmp/venv/bin/python tools/water.py water.osm.pbf water.tsv 31.25 -125.5 49.25 -101.75
             /tmp/venv/bin/python tools/split_water.py region/plan.json region water.tsv sea.tsv
             date -u +%T
-            /tmp/venv/bin/python tools/state_boxes.py region/plan.json region boxes.json
-            osmium extract -c boxes.json west.osm.pbf --no-progress
-            date -u +%T; ls -l region region/*
+            rm -f sea.zip water.osm.pbf water.tsv
+            # One state at a time: all seven at once need more memory than the machine has.
+            /tmp/venv/bin/python tools/state_boxes.py region/plan.json > boxes.txt
+            while read -r STATE BOX; do
+              osmium extract -b "$BOX" west.osm.pbf -o "region/$STATE/streets.osm.pbf" --no-progress
+              echo "$STATE $BOX $(date -u +%T)"
+            done < boxes.txt
+            ls -l region region/*
           } 2>&1 | tee fetch.log
       - name: Hand each state its own part
         run: |
@@ -144,7 +149,7 @@ jobs:
             /tmp/venv/bin/python tools/west_check.py all region lists /tmp/checked 2>&1 && echo "CHECK PASSED" || echo "CHECK FAILED"
           } > /tmp/checked/check.txt
           for f in $(ls logs/*/* 2>/dev/null | sort); do echo "==== $f"; tail -n 140 "$f"; done > /tmp/checked/build-log.txt
-          cp -r region /tmp/checked/region
+          cp -r region /tmp/checked/region || true
           du -sh /tmp/checked/look || true
           git fetch -q origin "$GITHUB_REF_NAME"
           git checkout -q -f FETCH_HEAD
