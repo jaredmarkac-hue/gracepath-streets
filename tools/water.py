@@ -46,6 +46,29 @@ def clip(shape, w, s, e, n):
         return shapely.make_valid(shape).intersection(shapely.box(w, s, e, n))
 
 
+def cut(shape, a0, b0, a1, b1, found):
+    """Halves the shape down to single tiles. Collects (tile, piece, is it all water)."""
+    if shape.is_empty or shape.area == 0:
+        return
+    box = shapely.box(b0 * DEG, a0 * DEG, b1 * DEG, a1 * DEG)
+    if shape.area >= box.area * (1 - 1e-9):
+        for a in range(a0, a1):
+            for b in range(b0, b1):
+                found.append((a, b, shapely.box(b * DEG, a * DEG, (b + 1) * DEG, (a + 1) * DEG), True))
+        return
+    if a1 - a0 == 1 and b1 - b0 == 1:
+        found.extend((a0, b0, p, False) for p in pieces_of(shape))
+        return
+    if a1 - a0 >= b1 - b0:
+        m = (a0 + a1) // 2
+        halves = [(a0, b0, m, b1), (m, b0, a1, b1)]
+    else:
+        m = (b0 + b1) // 2
+        halves = [(a0, b0, a1, m), (a0, m, a1, b1)]
+    for h in halves:
+        cut(clip(shape, h[1] * DEG, h[0] * DEG, h[3] * DEG, h[2] * DEG), *h, found)
+
+
 def main():
     path, out_path = sys.argv[1], sys.argv[2]
     south, west, north, east = (float(v) for v in sys.argv[3:7])
@@ -64,28 +87,6 @@ def main():
             out.write("%d_%d\t%s\t%s\n" % (a, b, name, json.dumps(ring, separators=(",", ":"))))
             lines += 1
             return True
-
-        def cut(shape, a0, b0, a1, b1, found):
-            """Halves the shape down to single tiles. Collects (tile, piece, is it all water)."""
-            if shape.is_empty or shape.area == 0:
-                return
-            box = shapely.box(b0 * DEG, a0 * DEG, b1 * DEG, a1 * DEG)
-            if shape.area >= box.area * (1 - 1e-9):
-                for a in range(a0, a1):
-                    for b in range(b0, b1):
-                        found.append((a, b, shapely.box(b * DEG, a * DEG, (b + 1) * DEG, (a + 1) * DEG), True))
-                return
-            if a1 - a0 == 1 and b1 - b0 == 1:
-                found.extend((a0, b0, p, False) for p in pieces_of(shape))
-                return
-            if a1 - a0 >= b1 - b0:
-                m = (a0 + a1) // 2
-                halves = [(a0, b0, m, b1), (m, b0, a1, b1)]
-            else:
-                m = (b0 + b1) // 2
-                halves = [(a0, b0, a1, m), (a0, m, a1, b1)]
-            for h in halves:
-                cut(clip(shape, h[1] * DEG, h[0] * DEG, h[3] * DEG, h[2] * DEG), *h, found)
 
         for o in osmium.FileProcessor(path).with_areas():
             if not o.is_area() or o.tags.get("natural") != "water":
