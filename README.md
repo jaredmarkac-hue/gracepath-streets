@@ -10,6 +10,8 @@ buildings and place names without waiting on a map server.
 - A pack carries streets, buildings, parks, water, places, traffic lights and stop signs. In
   `california-2` it also carries the trees and tree rows the map marks, foot and trail bridges,
   and roads the map marks as tunnels. Tunnels sit in a list of their own in each tile.
+- `units/` holds `units.pack`, the apartment and mobile home space numbers the app carries, and
+  the scripts that make it. See its own README.
 
 ## Where the data comes from
 

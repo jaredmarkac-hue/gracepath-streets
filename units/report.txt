@@ -1,0 +1,7 @@
+addresses with 3 or more numbers: 15851
+numbers with a spot: 272688
+numbers that stand for two far apart spots, not used as exact: 570
+complexes with inside roads: 5082, pieces of road: 129504
+gates on roads: 41808
+file: 2.26 MB
+points came from: us/ca/san_bernardino 191381, us/ca/orange 74510, us/ca/riverside 25850, us/ca/los_angeles 5265
