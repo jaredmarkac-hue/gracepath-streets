@@ -15,7 +15,8 @@ struct WorldBuilding: Codable, Sendable {
     var p: [Int32]
     /// The map's own word for the building, finer than `k`: 1 house, 2 apartments, 3 shop,
     /// 4 office, 5 warehouse or factory, 6 school, 7 church, 8 hospital, 9 garage or shed,
-    /// 10 hotel, 11 a roof on posts (gas station canopy, carport). nil when the map only says "building".
+    /// 10 hotel, 11 a roof on posts (gas station canopy, carport), 12 a parking structure.
+    /// nil when the map only says "building".
     var t: UInt8? = nil
     /// Roof shape, when the map gives one: 1 flat, 2 gabled, 3 hipped, 4 pyramid, 5 one slope.
     var r: UInt8? = nil
@@ -69,6 +70,11 @@ struct WorldRoad: Codable, Sendable {
     /// each only when the map has it, and only on the ramp's first piece.
     var e: String? = nil
     var d: String? = nil
+    /// Bike lanes on the left and on the right of the line as drawn, when the map marks them:
+    /// 1 painted, 2 with a striped buffer, 3 behind a curb or posts, 4 a lane shared with cars.
+    /// Street packs made before Dec 29, 2026 don't have them.
+    var kl: UInt8? = nil
+    var kr: UInt8? = nil
 }
 
 /// Something standing at one spot. `p` is lat, lng × 1e6.
@@ -115,6 +121,10 @@ struct WorldTile: Codable, Sendable {
     /// Roads the map marks as tunnels, never guessed. They are kept apart from
     /// `roads` so a build of the app from before tunnels reads the same streets it always did.
     var tunnels: [WorldRoad]? = nil
+    /// Driveways the map marks, each a width and a line. They are kept apart from `roads`, so
+    /// nothing that reads the streets takes one for a street: a route search, the lane the car
+    /// is in, a likely stop sign. Nil in street packs made before Dec 29, 2026.
+    var drives: [WorldOver]? = nil
 }
 
 /// The grid the world is downloaded in.

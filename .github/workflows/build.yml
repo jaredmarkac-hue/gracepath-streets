@@ -1,7 +1,7 @@
-# Builds California's street packs from OpenStreetMap and checks them against "california-3".
+# Builds California's street packs from OpenStreetMap and checks them against "california-4".
 # It publishes NOTHING: the packs wait as this run's own files, and publish-california.yml puts
-# them in the release "california-4" later. New in this set: big lakes and rivers draw, dry ones don't.
-# Older copies of the app read "california-1", "california-2" or "california-3", which stay as they are.
+# them in the release "california-5" later. New in this set: bike lanes, driveways and parking structures.
+# Older copies of the app read "california-1" to "california-4", which stay as they are.
 # Runs only when a branch named build/california... is pushed.
 name: Build California packs (no release)
 on:
@@ -106,13 +106,14 @@ jobs:
           path: state
       - name: Hold the new packs against the last release
         env:
-          LIVE: california-3
+          LIVE: california-4
         run: |
           set -o pipefail
           cat state/water.log > count.txt
           python3 tools/publish.py all | tee summary.txt
           curl -sSL --fail --retry 3 -o live.json "https://github.com/$GITHUB_REPOSITORY/releases/download/$LIVE/packs.json"
           python3 tools/compare.py all/packs.json live.json | tee compare.txt
+          python3 tools/marks_check.py all california-4 | tee -a compare.txt
           mkdir -p look
           cp all/packs.json all/136_-468.pack all/136_-469.pack all/137_-469.pack all/137_-468.pack look/
       - uses: actions/upload-artifact@v4

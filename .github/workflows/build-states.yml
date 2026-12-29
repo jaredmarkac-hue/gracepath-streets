@@ -107,7 +107,7 @@ jobs:
           {
             echo "Build of $GITHUB_SHA, run $GITHUB_RUN_ID"
             echo "download: ${{ needs.fetch.result }}, rows: ${{ needs.rows.result }}"
-            python3 tools/states_check.py all checked 2>&1 && echo "CHECK PASSED" || echo "CHECK FAILED"
+            python3 tools/states_check.py all checked 2>&1 && (for s in arizona nevada utah; do python3 tools/marks_check.py "all/$s" "$s-1" 2>&1 || exit 1; done) && echo "CHECK PASSED" || echo "CHECK FAILED"
             for f in $(ls logs/*/* 2>/dev/null | sort); do
               echo "==== $f"
               tail -n 60 "$f"

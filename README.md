@@ -13,6 +13,9 @@ buildings and place names without waiting on a map server.
   (`oregon-1` and so on) once they are published, made the same way. Their areas on a line with
   Arizona, Nevada, Utah or California hold both sides, so the app looks at them first. The ocean
   and Puget Sound are in them too, from the coastline.
+- `california-5` and the other states' second sets (`arizona-2` and so on) also carry bike lanes,
+  driveways (in a list of their own, `drives`) and a mark on parking structures. The sets before
+  them stay as they were, for copies of the app that read those.
 - `tools/` holds the scripts that build the packs from an OpenStreetMap extract.
 - A pack carries streets, buildings, parks, water, places, traffic lights and stop signs. In
   `california-2` it also carries the trees and tree rows the map marks, foot and trail bridges,

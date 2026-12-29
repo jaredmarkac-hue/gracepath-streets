@@ -215,10 +215,16 @@ enum WorldParser {
         // A gas station's own building tagged as the station: treat it as its shop.
         if detail.type == nil, kind == 5, tags["shop"] != nil || tags["amenity"] == "restaurant" || tags["amenity"] == "fast_food" { kind = 1 }
         var building = WorldBuilding(h: height, k: kind, p: flatten(ring))
-        building.t = detail.type
+        building.t = isParkingStructure(tags) ? 12 : detail.type
         building.r = detail.roof
         building.hs = detail.source
         out[key]?.buildings.append(building)
+    }
+
+    /// A building the map calls a parking structure, either as its kind or as what it is used for.
+    static func isParkingStructure(_ tags: [String: String]) -> Bool {
+        if tags["building"] == "parking" { return true }
+        return tags["amenity"] == "parking" && tags["parking"] == "multi-storey"
     }
 
     /// What the map says about a building beyond its outline. Each part is nil when the map is silent.
@@ -398,7 +404,10 @@ enum WorldParser {
     }
 
     private static func addRoad(_ pts: [(Double, Double)], highway: String, tags: [String: String], into out: inout [String: WorldTile]) {
-        if highway == "service", let s = tags["service"], s == "driveway" || s == "parking_aisle" || s == "drive-through" { return }
+        if highway == "service", let s = tags["service"], s == "driveway" || s == "parking_aisle" || s == "drive-through" {
+            if s == "driveway" { addDrive(pts, tags: tags, into: &out) }
+            return
+        }
         if tags["area"] == "yes" { return }
         // A road the map itself calls a tunnel is kept and marked, so the world can put a roof
         // over it. A road that is only covered for a moment (under a trail bridge, a gas station
@@ -421,6 +430,7 @@ enum WorldParser {
             if let t = rawBackward, t.count == Int(split.backward) { turnsBackward = t }
         }
         let parking = parkingSides(tags)
+        let bikes = bikeLanes(tags, oneway: shape.oneway)
         // A bridge or overpass, and how many levels up the map puts it.
         var bridge: UInt8?
         if let b = tags["bridge"], b != "no" {
@@ -450,6 +460,8 @@ enum WorldParser {
                     road.tb = turnsBackward
                 }
                 road.pk = parking
+                road.kl = bikes.left
+                road.kr = bikes.right
                 road.b = bridge
                 road.sw = sidewalk
                 road.ms = limit
@@ -500,6 +512,10 @@ enum WorldParser {
         if let raw = tags["lanes"], let n = Int(raw.trimmingCharacters(in: .whitespaces)), (1...12).contains(n) {
             lanes = n
             tagged = true
+        } else if let n = laneSum(tags, oneway: oneway) {
+            // No total, but the map says how many go each way or lists them one by one.
+            lanes = n
+            tagged = true
         }
         var width: Double
         switch rank {
@@ -541,6 +557,45 @@ enum WorldParser {
         return (number, to)
     }
 
+    /// The lane count of a road whose tags leave out the total: the two directions added up,
+    /// or the lanes listed with their arrows. Nil when the map doesn't say.
+    static func laneSum(_ tags: [String: String], oneway: Bool) -> Int? {
+        func count(_ key: String) -> Int? {
+            guard let raw = tags[key], let n = Int(raw.trimmingCharacters(in: .whitespaces)), (0...12).contains(n) else { return nil }
+            return n
+        }
+        if oneway {
+            let n = count("lanes:forward") ?? turnLanes(tags["turn:lanes"])?.count ?? turnLanes(tags["turn:lanes:forward"])?.count
+            return n.flatMap { (1...12).contains($0) ? $0 : nil }
+        }
+        guard let forward = count("lanes:forward") ?? turnLanes(tags["turn:lanes:forward"])?.count,
+              let backward = count("lanes:backward") ?? turnLanes(tags["turn:lanes:backward"])?.count else { return nil }
+        let n = forward + backward + (count("lanes:both_ways") ?? 0)
+        return (1...12).contains(n) ? n : nil
+    }
+
+    /// The bike lanes the map marks on each side of a road's line: 1 painted, 2 with a buffer,
+    /// 3 behind a curb or posts, 4 a lane shared with cars. Nil for a side with none, for one
+    /// the map draws as a path of its own beside the road, and for one that runs against a one-way street.
+    static func bikeLanes(_ tags: [String: String], oneway: Bool) -> (left: UInt8?, right: UInt8?) {
+        func kind(_ side: String) -> UInt8? {
+            let value = tags["cycleway:\(side)"] ?? tags["cycleway:both"] ?? (side == "right" || !oneway ? tags["cycleway"] : nil)
+            if oneway, tags["cycleway:\(side):oneway"] == "-1" { return nil }
+            switch value {
+            case "lane":
+                let buffer = tags["cycleway:\(side):buffer"] ?? tags["cycleway:both:buffer"] ?? tags["cycleway:buffer"]
+                if let buffer, buffer != "no", buffer != "0" { return 2 }
+                let apart = tags["cycleway:\(side):separation:left"] ?? tags["cycleway:both:separation:left"] ?? tags["cycleway:\(side):separation"]
+                if let apart, ["bollard", "flex_post", "vertical_panel", "kerb", "separation_kerb", "planter", "guard_rail", "jersey_barrier"].contains(apart) { return 3 }
+                return 1
+            case "track": return 3
+            case "shared_lane": return 4
+            default: return nil
+            }
+        }
+        return (kind("left"), kind("right"))
+    }
+
     /// How a road's lanes divide between the two directions, or nil when the map
     /// leaves that open (an odd count on a two-way road with nothing more said).
     static func laneSplit(total: Int, oneway: Bool, tags: [String: String]) -> (forward: UInt8, backward: UInt8)? {
@@ -554,6 +609,13 @@ enum WorldParser {
             return forward + backward <= total && forward + backward > 0 ? (UInt8(forward), UInt8(backward)) : nil
         }
         let rest = total - (shared ?? 0)
+        if forward == nil, backward == nil {
+            // The arrows listed lane by lane say how many go that way.
+            let f = turnLanes(tags["turn:lanes:forward"])?.count, b = turnLanes(tags["turn:lanes:backward"])?.count
+            if let f, let b, f + b <= total { return (UInt8(f), UInt8(b)) }
+            if let f, f < rest { return (UInt8(f), UInt8(rest - f)) }
+            if let b, b < rest { return (UInt8(rest - b), UInt8(b)) }
+        }
         if let forward {
             return forward <= rest && rest > 0 ? (UInt8(forward), UInt8(rest - forward)) : nil
         }
@@ -690,6 +752,82 @@ enum WorldParser {
         if tags["landuse"] == "meadow" { return 3 }
         if let v = tags["natural"], ["scrub", "grassland"].contains(v) { return 3 }
         return nil
+    }
+
+    /// The most driveways kept for one tile.
+    static let maxDrives = 400
+    /// How much of a long ranch road is kept at each end, in meters. The map draws a driveway from
+    /// either end, so which one meets the street isn't known, and the middle is out of sight.
+    static let driveEnd = 100.0
+
+    /// A driveway. Each piece sits whole in the tile its middle is in.
+    private static func addDrive(_ pts: [(Double, Double)], tags: [String: String], into out: inout [String: WorldTile]) {
+        if tags["area"] == "yes" || (tags["tunnel"] ?? "no") != "no" || tags["location"] == "underground" { return }
+        if let layer = tags["layer"].flatMap({ Int($0.trimmingCharacters(in: .whitespaces)) }), layer < 0 { return }
+        var width = 3.4
+        if let n = tags["lanes"].flatMap({ Int($0) }), (2...4).contains(n) { width = Double(n) * 3 }
+        if let w = meters(tags["width"]), w >= 2, w <= 20 { width = w }
+        let pieces: [[(Double, Double)]]
+        if let start = clipped(pts, to: driveEnd, ofAtLeast: driveEnd * 2),
+           let end = clipped(pts.reversed(), to: driveEnd, ofAtLeast: driveEnd * 2) {
+            pieces = [start, end]
+        } else {
+            pieces = [pts]
+        }
+        for piece in pieces {
+            let line = straightened(piece, within: 0.4)
+            let mid = middle(line)
+            let key = WorldTiles.key(lat: mid.0, lng: mid.1)
+            guard line.count >= 2, let tile = out[key], (tile.drives?.count ?? 0) < maxDrives else { continue }
+            out[key]?.drives = (tile.drives ?? []) + [WorldOver(w: Float(width), p: flatten(line))]
+        }
+    }
+
+    /// The first `length` meters of a line, or nil when the whole line is no longer than `least`.
+    private static func clipped(_ pts: [(Double, Double)], to length: Double, ofAtLeast least: Double) -> [(Double, Double)]? {
+        let kx = 111_320 * cos(pts[0].0 * .pi / 180)
+        func step(_ a: (Double, Double), _ b: (Double, Double)) -> Double {
+            let dy = (b.0 - a.0) * 111_320, dx = (b.1 - a.1) * kx
+            return (dx * dx + dy * dy).squareRoot()
+        }
+        guard zip(pts, pts.dropFirst()).reduce(0, { $0 + step($1.0, $1.1) }) > least else { return nil }
+        var out = [pts[0]], left = length
+        for (a, b) in zip(pts, pts.dropFirst()) {
+            let long = step(a, b)
+            if long >= left {
+                let t = left / max(long, 0.001)
+                out.append((a.0 + (b.0 - a.0) * t, a.1 + (b.1 - a.1) * t))
+                break
+            }
+            left -= long
+            out.append(b)
+        }
+        return out
+    }
+
+    /// The line without the points that lie within `off` meters of the straight way past them.
+    private static func straightened(_ pts: [(Double, Double)], within off: Double) -> [(Double, Double)] {
+        guard pts.count > 2 else { return pts }
+        let kx = 111_320 * cos(pts[0].0 * .pi / 180), ky = 111_320.0
+        var keep = Set([0, pts.count - 1]), open = [(0, pts.count - 1)]
+        while let (a, b) = open.popLast() {
+            guard b - a > 1 else { continue }
+            let ax = pts[a].1 * kx, ay = pts[a].0 * ky
+            let dx = pts[b].1 * kx - ax, dy = pts[b].0 * ky - ay
+            let long = (dx * dx + dy * dy).squareRoot()
+            var worst = 0.0, at = a
+            for i in (a + 1)..<b {
+                let x = pts[i].1 * kx - ax, y = pts[i].0 * ky - ay
+                let d = long > 0.01 ? abs(x * dy - y * dx) / long : (x * x + y * y).squareRoot()
+                if d > worst { worst = d; at = i }
+            }
+            if worst > off {
+                keep.insert(at)
+                open.append((a, at))
+                open.append((at, b))
+            }
+        }
+        return keep.sorted().map { pts[$0] }
     }
 
     /// One tree the map marks. A tile keeps at most `maxTrees`.

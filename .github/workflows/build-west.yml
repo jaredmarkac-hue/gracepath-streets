@@ -146,7 +146,7 @@ jobs:
           {
             echo "Build of $GITHUB_SHA, run $GITHUB_RUN_ID"
             echo "download: ${{ needs.fetch.result }}, states: ${{ needs.state.result }}"
-            /tmp/venv/bin/python tools/west_check.py all region lists /tmp/checked 2>&1 && echo "CHECK PASSED" || echo "CHECK FAILED"
+            /tmp/venv/bin/python tools/west_check.py all region lists /tmp/checked 2>&1 && (for s in oregon washington idaho montana wyoming colorado new-mexico; do python3 tools/marks_check.py "all/$s" "$s-1" 2>&1 || exit 1; done) && echo "CHECK PASSED" || echo "CHECK FAILED"
           } > /tmp/checked/check.txt
           for f in $(ls logs/*/* 2>/dev/null | sort); do echo "==== $f"; tail -n 140 "$f"; done > /tmp/checked/build-log.txt
           cp -r region /tmp/checked/region || true
