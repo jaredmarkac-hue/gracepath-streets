@@ -12,6 +12,8 @@ buildings and place names without waiting on a map server.
   and roads the map marks as tunnels. Tunnels sit in a list of their own in each tile.
 - `units/` holds `units.pack`, the apartment and mobile home space numbers the app carries, and
   the scripts that make it. See its own README.
+- `landmarks/` holds `landmarks.json`, a few places the app draws from their own shapes (a dog
+  park with its fences so far), and the scripts that make it. See its own README.
 
 ## Where the data comes from
 
