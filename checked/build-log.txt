@@ -1,0 +1,602 @@
+Build of 093fb586e1745c65a79a9b55210f5fa91213d5d8, run 52459065322
+download: success, rows: success
+arizona: 483 packs, 170.4 MB in all, middle one 0.09 MB, biggest 12.9 MB (133_-448), rows 125 to 147, columns -460 to -437
+nevada: 503 packs, 73.0 MB in all, middle one 0.04 MB, biggest 10.9 MB (144_-461), rows 140 to 167, columns -481 to -457
+utah: 371 packs, 91.2 MB in all, middle one 0.07 MB, biggest 13.8 MB (162_-448), rows 148 to 168, columns -456 to -437
+Lake Havasu City: arizona pack 137_-458, 0.5 MB, tiles 2500 (474 with something), buildings 5205, places 198, lights 29, stop signs 34, cameras 6, water pieces 363, limits on 127 of 4058 road pieces; streets nearby: Swanson Ave, McCulloch Blvd N, N Acoma Blvd, S Acoma Blvd, Palo Verde Blvd S, Mesquite Ave
+London Bridge: arizona pack 137_-458, 0.5 MB, tiles 2500 (474 with something), buildings 5205, places 198, lights 29, stop signs 34, cameras 6, water pieces 363, limits on 127 of 4058 road pieces; streets nearby: McCulloch Blvd N, S Lake Havasu Ave, Quartzsite–Parker–Topock Hwy, London Bridge Rd, Swanson Ave, Smoketree Ave S
+Parker: arizona pack 136_-458, 0.2 MB, tiles 2500 (706 with something), buildings 1860, places 107, lights 7, stop signs 212, cameras 4, water pieces 164, limits on 194 of 2208 road pieces; streets nearby: California Ave, Rio Vista Hwy, Arizona Ave, Navajo Ave, Laguna Ave, 9th St
+Needles: arizona pack 139_-459, 0.3 MB, tiles 2500 (796 with something), buildings 2498, places 137, lights 11, stop signs 87, cameras 5, water pieces 513, limits on 461 of 2932 road pieces; streets nearby: I-40, Harbor Ave, Needles Hwy, E Dike Rd, W Broadway St, Front St
+Bullhead City: nevada pack 140_-459, 0.6 MB, tiles 2500 (844 with something), buildings 5097, places 471, lights 119, stop signs 62, cameras 13, water pieces 288, limits on 813 of 6284 road pieces; streets nearby: Laughlin Ranch Blvd, Sidewheel Dr, Esmerelda Dr, Fort Mojave Dr, Desert Trail Dr, Desert Vista Dr
+Laughlin: nevada pack 140_-459, 0.6 MB, tiles 2500 (844 with something), buildings 5097, places 471, lights 119, stop signs 62, cameras 13, water pieces 288, limits on 813 of 6284 road pieces; streets nearby: S Casino Dr, Mohave Valley Hwy, Colorado River Hwy, Bullhead City–Kingman Hwy, Thomas Edison Dr, Laughlin Civic Dr
+Kingman: arizona pack 140_-457, 0.7 MB, tiles 2500 (770 with something), buildings 16690, places 379, lights 37, stop signs 162, cameras 0, water pieces 8, limits on 592 of 3760 road pieces; streets nearby: I-40, W Beale St, E Andy Devine Ave, E Beale St, W Old Trails Rd, E Oak St
+Las Vegas: nevada pack 144_-461, 10.9 MB, tiles 2500 (2403 with something), buildings 174010, places 8008, lights 3834, stop signs 900, cameras 415, water pieces 184, limits on 14774 of 97978 road pieces; streets nearby: S Las Vegas Blvd, Koval Ln, Dean Martin Dr, Frank Sinatra Dr, W Tropicana Ave, W Harmon Ave
+Mesquite: nevada pack 147_-457, 0.7 MB, tiles 2500 (490 with something), buildings 10700, places 199, lights 49, stop signs 151, cameras 6, water pieces 140, limits on 543 of 3384 road pieces; streets nearby: W Mesquite Blvd, Sandhill Blvd, I-15, E Mesquite Blvd, W Pioneer Blvd, W Hafen Ln
+Phoenix: arizona pack 133_-449, 7.8 MB, tiles 2500 (1959 with something), buildings 179899, places 5081, lights 1008, stop signs 3595, cameras 76, water pieces 179, limits on 22180 of 43989 road pieces; streets nearby: S 7th St, N 7th St, N Central Ave, N 7th Ave, E Van Buren St, N 1st Ave
+Flagstaff: arizona pack 140_-447, 1.8 MB, tiles 2500 (1144 with something), buildings 28128, places 1400, lights 110, stop signs 206, cameras 21, water pieces 178, limits on 1371 of 8322 road pieces; streets nearby: S Milton Rd, S Woodlands Village Blvd, S Lone Tree Rd, N Switzer Canyon Dr, N San Francisco St, E Butler Ave
+Tucson: arizona pack 128_-444, 8.7 MB, tiles 2500 (1889 with something), buildings 174708, places 2950, lights 1019, stop signs 4026, cameras 275, water pieces 81, limits on 4659 of 45709 road pieces; streets nearby: I-10, E Broadway Blvd, W Speedway Blvd, E 6th St, W Congress St, N Euclid Ave
+Yuma: arizona pack 130_-459, 1.0 MB, tiles 2485 (1472 with something), buildings 9595, places 871, lights 182, stop signs 424, cameras 69, water pieces 212, limits on 842 of 11348 road pieces; streets nearby: S 4th Ave, W 16th St, S Arizona Ave, S Avenue A, W 24th St, S 3rd Ave
+Page: arizona pack 147_-446, 0.3 MB, tiles 2500 (525 with something), buildings 3959, places 184, lights 4, stop signs 24, cameras 7, water pieces 332, limits on 308 of 1288 road pieces; streets nearby: S Navajo Dr, Bitter Springs–Utah State Line Hwy, N Navajo Dr, N Lake Powell Blvd, Coppermine Rd, San Francisco Rd
+Reno: nevada pack 158_-480, 5.8 MB, tiles 2500 (1453 with something), buildings 94765, places 2045, lights 466, stop signs 1829, cameras 181, water pieces 285, limits on 6682 of 20396 road pieces; streets nearby: N Virginia St, N Wells Ave, S Wells Ave, N Sierra St, I-80, Evans Ave
+St. George: utah pack 148_-455, 3.4 MB, tiles 2500 (1069 with something), buildings 54063, places 1402, lights 148, stop signs 1073, cameras 40, water pieces 309, limits on 1851 of 14046 road pieces; streets nearby: Saint George Blvd, River Rd, Red Hills Pkwy, I-15, Main St, 100 South
+Salt Lake City: utah pack 163_-448, 4.5 MB, tiles 2500 (1471 with something), buildings 70066, places 3254, lights 821, stop signs 1518, cameras 90, water pieces 668, limits on 9214 of 23147 road pieces; streets nearby: 200 South, 300 South, 200 West, State St, 400 South, 300 West
+Moab: utah pack 154_-439, 0.3 MB, tiles 2500 (597 with something), buildings 3189, places 368, lights 17, stop signs 43, cameras 4, water pieces 147, limits on 367 of 1777 road pieces; streets nearby: Main St, Center St, 400 East, 200 South, 100 West, 500 West
+arizona: 483 packs, 166.5 MB today; 483 packs, 170.4 MB new, +2.3%
+133_-448: 12.75 to 12.89 MB, streets 8208 to 8208 km, names 5440 to 5440, buildings 275698 to 275746; bike lanes 1218.1 km, parking structures 147, driveways 5142
+134_-449: 12.45 to 12.64 MB, streets 7700 to 7700 km, names 2233 to 2233, buildings 315709 to 315709; bike lanes 715.5 km, parking structures 74, driveways 8719
+133_-447: 8.77 to 8.92 MB, streets 5946 to 5947 km, names 4861 to 4864, buildings 193752 to 193832; bike lanes 747.8 km, parking structures 5, driveways 5507
+128_-443: 0.75 to 0.86 MB, streets 715 to 715 km, names 827 to 827, buildings 10567 to 10567; bike lanes 43.2 km, parking structures 0, driveways 2881
+140_-452: 0.11 to 0.12 MB, streets 264 to 264 km, names 69 to 69, buildings 2 to 2; bike lanes 0.0 km, parking structures 0, driveways 32
+142_-453: 0.21 to 0.21 MB, streets 88 to 88 km, names 8 to 8, buildings 51 to 51; bike lanes 0.0 km, parking structures 0, driveways 8
+144_-445: 0.19 to 0.20 MB, streets 182 to 182 km, names 127 to 127, buildings 3431 to 3431; bike lanes 0.0 km, parking structures 0, driveways 519
+driveways weigh 1.4% of the squares looked at
+READY: arizona can take the place of arizona-1
+nevada: 503 packs, 72.2 MB today; 503 packs, 73.0 MB new, +1.2%
+144_-461: 10.79 to 10.88 MB, streets 10591 to 10591 km, names 15903 to 15903, buildings 174011 to 174010; bike lanes 560.6 km, parking structures 165, driveways 3601
+158_-480: 5.77 to 5.82 MB, streets 2795 to 2795 km, names 3443 to 3443, buildings 94765 to 94765; bike lanes 222.4 km, parking structures 33, driveways 1724
+144_-462: 5.53 to 5.57 MB, streets 3856 to 3857 km, names 9908 to 9911, buildings 94654 to 94654; bike lanes 436.7 km, parking structures 24, driveways 1191
+145_-461: 1.34 to 1.35 MB, streets 1881 to 1881 km, names 4479 to 4479, buildings 19394 to 19394; bike lanes 73.7 km, parking structures 2, driveways 304
+166_-475: 0.26 to 0.26 MB, streets 101 to 101 km, names 7 to 7, buildings 21 to 21; bike lanes 0.0 km, parking structures 0, driveways 5
+167_-465: 0.10 to 0.10 MB, streets 152 to 152 km, names 55 to 55, buildings 630 to 630; bike lanes 0.0 km, parking structures 0, driveways 42
+163_-470: 0.20 to 0.20 MB, streets 163 to 163 km, names 34 to 34, buildings 50 to 50; bike lanes 0.0 km, parking structures 0, driveways 8
+driveways weigh 0.7% of the squares looked at
+READY: nevada can take the place of nevada-1
+utah: 371 packs, 89.4 MB today; 371 packs, 91.2 MB new, +1.9%
+162_-448: 13.67 to 13.83 MB, streets 7359 to 7359 km, names 11589 to 11589, buildings 268210 to 269812; bike lanes 458.2 km, parking structures 78, driveways 5328
+161_-448: 5.12 to 5.19 MB, streets 3326 to 3327 km, names 5453 to 5453, buildings 90243 to 90331; bike lanes 141.8 km, parking structures 7, driveways 2502
+163_-448: 4.44 to 4.49 MB, streets 2723 to 2723 km, names 2077 to 2070, buildings 70065 to 70066; bike lanes 216.1 km, parking structures 76, driveways 1268
+150_-453: 0.79 to 0.81 MB, streets 1102 to 1102 km, names 1062 to 1062, buildings 12988 to 12988; bike lanes 9.3 km, parking structures 1, driveways 509
+166_-449: 0.75 to 0.78 MB, streets 1091 to 1091 km, names 457 to 457, buildings 10887 to 10887; bike lanes 9.3 km, parking structures 0, driveways 1990
+157_-447: 0.24 to 0.25 MB, streets 403 to 403 km, names 147 to 147, buildings 3965 to 3967; bike lanes 0.0 km, parking structures 0, driveways 116
+158_-447: 0.14 to 0.14 MB, streets 335 to 335 km, names 85 to 85, buildings 561 to 561; bike lanes 0.0 km, parking structures 0, driveways 89
+driveways weigh 1.1% of the squares looked at
+READY: utah can take the place of utah-1
+CHECK PASSED
+==== logs/log-0-fetch/fetch.log
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+outlines: arizona [-114.822, 31.327, -109.044, 37.006], nevada [-120.007, 35.001, -114.038, 42.004], utah [-114.056, 36.996, -109.039, 42.003]
+areas: arizona 487, nevada 508, utah 373; 93 on the outer edge are only part covered
+05:47:07
+05:50:38
+-rw-r--r-- 1 runner runner 3456676491 Dec 29 05:50 west.osm.pbf
+/dev/root       145G   62G   83G  43% /
+lakes and rivers cut to tiles: 3071, pieces 87072, dry ones left out 89237, unreadable 1
+biggest: Great Salt Lake (11633), Lake Powell (5527), Salton Sea (3351), Lake Mead (2342), Lake Tahoe (2278), Pyramid Lake (2177), Utah Lake (1759), Flaming Gorge Reservoir (1633), Bear Lake (1274), Lake Mohave (1129), Mono Lake (907), Lake Havasu (635), Walker Lake (556), Colorado River (526), Strawberry Reservoir (510), Theodore Roosevelt Lake (488), Cutler Reservoir (461), Rye Patch Reservoir (453), Lake Pleasant (426), Owens Lake (383), Dirty Devil River (336), Duchesne River (318), Lahontan Reservoir (270), Lower Humboldt Lake (261), Yuba Lake (252)
+05:53:11
+05:55:27
+total 1407596
+-rw-r--r-- 1 runner runner       8527 Dec 29 05:47 arizona.poly
+-rw-r--r-- 1 runner runner       2767 Dec 29 05:47 california.poly
+-rw-r--r-- 1 runner runner       4367 Dec 29 05:47 nevada.poly
+-rw-r--r-- 1 runner runner      32366 Dec 29 05:47 plan.json
+-rw-r--r-- 1 runner runner 1409019043 Dec 29 05:55 region.osm.pbf
+-rw-r--r-- 1 runner runner        943 Dec 29 05:47 utah.poly
+-rw-r--r-- 1 runner runner   32292124 Dec 29 05:53 water.tsv
+==== logs/log-rows-0/rows.log
+== tools 05:56:22
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 125: 31.25 to 31.5, -111.75 to -109.0 05:56:57
+blocks 483, nodes 1235, ways 38218, relations 13, tile rows 6250 to 6299, tile columns -22350 to -21801
+tiles 27500, empty 21553, failed 0, blocks 483, road pieces 14603, buildings 23160, named places 453
+trees 931, foot and trail bridges 23, tunnel pieces 3
+road pieces with a bike lane 1, driveways 1859, parking structures 0
+arizona
+area packs: 11, all together 2.6 MB, biggest 0.7 MB (125_-444)
+== row 135: 33.75 to 34.0, -114.75 to -109.0 05:58:23
+blocks 1008, nodes 2643, ways 133322, relations 83, tile rows 6750 to 6799, tile columns -22950 to -21801
+tiles 57500, empty 43853, failed 0, blocks 1008, road pieces 36727, buildings 82035, named places 943
+trees 963, foot and trail bridges 83, tunnel pieces 3
+road pieces with a bike lane 2612, driveways 8281, parking structures 1
+arizona
+area packs: 23, all together 9.3 MB, biggest 2.8 MB (135_-448)
+== row 145: 36.25 to 36.5, -116.75 to -109.0 05:59:59
+blocks 1358, nodes 5273, ways 96102, relations 62, tile rows 7250 to 7299, tile columns -23350 to -21801
+tiles 77500, empty 62758, failed 0, blocks 1358, road pieces 34598, buildings 50732, named places 912
+trees 4603, foot and trail bridges 109, tunnel pieces 5
+road pieces with a bike lane 1398, driveways 1260, parking structures 5
+arizona
+area packs: 20, all together 2.5 MB, biggest 0.4 MB (145_-455)
+nevada
+area packs: 11, all together 3.4 MB, biggest 1.4 MB (145_-461)
+== row 155: 38.75 to 39.0, -120.0 to -109.0 06:01:32
+blocks 1925, nodes 2569, ways 45587, relations 30, tile rows 7750 to 7799, tile columns -24000 to -21801
+tiles 110000, empty 97536, failed 0, blocks 1925, road pieces 22154, buildings 30403, named places 1158
+trees 1287, foot and trail bridges 54, tunnel pieces 12
+road pieces with a bike lane 226, driveways 1717, parking structures 5
+nevada
+area packs: 24, all together 2.3 MB, biggest 0.9 MB (155_-480)
+utah
+area packs: 20, all together 1.5 MB, biggest 0.2 MB (155_-448)
+== row 165: 41.25 to 41.5, -120.0 to -111.0 06:02:56
+blocks 1575, nodes 9457, ways 59585, relations 38, tile rows 8250 to 8299, tile columns -24000 to -22201
+tiles 90000, empty 77731, failed 0, blocks 1575, road pieces 17028, buildings 32691, named places 740
+trees 13206, foot and trail bridges 120, tunnel pieces 1
+road pieces with a bike lane 120, driveways 5445, parking structures 0
+nevada
+area packs: 23, all together 1.0 MB, biggest 0.2 MB (165_-471)
+utah
+area packs: 12, all together 3.3 MB, biggest 1.4 MB (165_-448)
+15M	out/arizona
+6.9M	out/nevada
+4.9M	out/utah
+== done 06:04:42
+==== logs/log-rows-1/rows.log
+== tools 05:56:16
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 126: 31.5 to 31.75, -112.5 to -109.0 05:56:48
+blocks 616, nodes 1849, ways 49498, relations 32, tile rows 6300 to 6349, tile columns -22500 to -21801
+tiles 35000, empty 26170, failed 0, blocks 616, road pieces 17034, buildings 31131, named places 605
+trees 1573, foot and trail bridges 37, tunnel pieces 1
+road pieces with a bike lane 13, driveways 2673, parking structures 0
+arizona
+area packs: 14, all together 3.4 MB, biggest 0.8 MB (126_-442)
+== row 136: 34.0 to 34.25, -114.5 to -109.0 05:57:31
+blocks 966, nodes 1364, ways 49373, relations 11, tile rows 6800 to 6849, tile columns -22900 to -21801
+tiles 55000, empty 45736, failed 0, blocks 966, road pieces 18249, buildings 34330, named places 529
+trees 335, foot and trail bridges 12, tunnel pieces 0
+road pieces with a bike lane 5, driveways 1272, parking structures 0
+arizona
+area packs: 22, all together 3.8 MB, biggest 0.7 MB (136_-440)
+== row 146: 36.5 to 36.75, -117.0 to -109.0 05:58:14
+blocks 1400, nodes 459, ways 28537, relations 6, tile rows 7300 to 7349, tile columns -23400 to -21801
+tiles 80000, empty 68183, failed 0, blocks 1400, road pieces 11339, buildings 7230, named places 232
+trees 1060, foot and trail bridges 5, tunnel pieces 8
+road pieces with a bike lane 0, driveways 534, parking structures 0
+arizona
+area packs: 20, all together 2.1 MB, biggest 0.3 MB (146_-455)
+nevada
+area packs: 12, all together 0.8 MB, biggest 0.2 MB (146_-458)
+== row 156: 39.0 to 39.25, -120.25 to -109.0 05:58:56
+blocks 1974, nodes 3496, ways 75141, relations 25, tile rows 7800 to 7849, tile columns -24050 to -21801
+tiles 112500, empty 99182, failed 0, blocks 1974, road pieces 24802, buildings 47000, named places 1225
+trees 1508, foot and trail bridges 114, tunnel pieces 8
+road pieces with a bike lane 530, driveways 3227, parking structures 6
+nevada
+area packs: 25, all together 4.2 MB, biggest 1.6 MB (156_-480)
+utah
+area packs: 20, all together 1.2 MB, biggest 0.2 MB (156_-448)
+== row 166: 41.5 to 41.75, -120.0 to -111.0 05:59:45
+blocks 1575, nodes 3157, ways 63515, relations 111, tile rows 8300 to 8349, tile columns -24000 to -22201
+tiles 90000, empty 77323, failed 0, blocks 1575, road pieces 19882, buildings 38891, named places 954
+trees 5230, foot and trail bridges 139, tunnel pieces 0
+road pieces with a bike lane 172, driveways 3961, parking structures 2
+nevada
+area packs: 24, all together 1.8 MB, biggest 0.4 MB (166_-471)
+utah
+area packs: 12, all together 3.5 MB, biggest 1.7 MB (166_-448)
+9.4M	out/arizona
+7.0M	out/nevada
+4.9M	out/utah
+== done 06:00:33
+==== logs/log-rows-2/rows.log
+== tools 05:56:27
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 127: 31.75 to 32.0, -113.25 to -109.0 05:56:42
+blocks 749, nodes 1279, ways 55946, relations 18, tile rows 6350 to 6399, tile columns -22650 to -21801
+tiles 42500, empty 33643, failed 0, blocks 749, road pieces 22438, buildings 30762, named places 403
+trees 944, foot and trail bridges 61, tunnel pieces 4
+road pieces with a bike lane 73, driveways 4374, parking structures 0
+arizona
+area packs: 17, all together 4.3 MB, biggest 1.2 MB (127_-444)
+== row 137: 34.25 to 34.5, -114.5 to -109.0 05:57:16
+blocks 966, nodes 1532, ways 66641, relations 12, tile rows 6850 to 6899, tile columns -22900 to -21801
+tiles 55000, empty 44370, failed 0, blocks 966, road pieces 24363, buildings 48919, named places 614
+trees 723, foot and trail bridges 13, tunnel pieces 0
+road pieces with a bike lane 13, driveways 1970, parking structures 0
+arizona
+area packs: 21, all together 4.2 MB, biggest 0.6 MB (137_-441)
+== row 147: 36.75 to 37.0, -117.25 to -109.0 05:57:46
+blocks 1449, nodes 1056, ways 38831, relations 38, tile rows 7350 to 7399, tile columns -23450 to -21801
+tiles 82500, empty 71979, failed 0, blocks 1449, road pieces 13067, buildings 18847, named places 610
+trees 883, foot and trail bridges 25, tunnel pieces 4
+road pieces with a bike lane 33, driveways 891, parking structures 1
+arizona
+area packs: 20, all together 2.1 MB, biggest 0.3 MB (147_-446)
+nevada
+area packs: 13, all together 1.1 MB, biggest 0.7 MB (147_-457)
+== row 157: 39.25 to 39.5, -120.25 to -109.0 05:58:15
+blocks 1974, nodes 7394, ways 122525, relations 46, tile rows 7850 to 7899, tile columns -24050 to -21801
+tiles 112500, empty 96913, failed 0, blocks 1974, road pieces 40049, buildings 83259, named places 1730
+trees 4988, foot and trail bridges 139, tunnel pieces 7
+road pieces with a bike lane 1196, driveways 6182, parking structures 2
+nevada
+area packs: 25, all together 8.0 MB, biggest 3.6 MB (157_-480)
+utah
+area packs: 20, all together 1.5 MB, biggest 0.2 MB (157_-447)
+== row 167: 41.75 to 42.0, -120.0 to -111.0 05:58:56
+blocks 1575, nodes 2508, ways 42530, relations 52, tile rows 8350 to 8399, tile columns -24000 to -22201
+tiles 90000, empty 77964, failed 0, blocks 1575, road pieces 16066, buildings 23971, named places 685
+trees 2822, foot and trail bridges 69, tunnel pieces 3
+road pieces with a bike lane 85, driveways 2364, parking structures 1
+nevada
+area packs: 23, all together 1.9 MB, biggest 0.3 MB (167_-457)
+utah
+area packs: 12, all together 2.8 MB, biggest 1.3 MB (167_-448)
+11M	out/arizona
+12M	out/nevada
+4.4M	out/utah
+== done 05:59:27
+==== logs/log-rows-3/rows.log
+== tools 05:56:17
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 128: 32.0 to 32.25, -114.25 to -109.0 05:56:37
+blocks 924, nodes 42111, ways 324649, relations 209, tile rows 6400 to 6449, tile columns -22850 to -21801
+tiles 52500, empty 43536, failed 0, blocks 924, road pieces 66826, buildings 227091, named places 3217
+trees 29886, foot and trail bridges 594, tunnel pieces 10
+road pieces with a bike lane 4301, driveways 14409, parking structures 42
+arizona
+area packs: 20, all together 12.9 MB, biggest 8.7 MB (128_-444)
+== row 138: 34.5 to 34.75, -114.75 to -109.0 05:58:01
+blocks 1008, nodes 6329, ways 115953, relations 49, tile rows 6900 to 6949, tile columns -22950 to -21801
+tiles 57500, empty 45575, failed 0, blocks 1008, road pieces 38112, buildings 81551, named places 1147
+trees 4433, foot and trail bridges 91, tunnel pieces 3
+road pieces with a bike lane 75, driveways 5199, parking structures 4
+arizona
+area packs: 23, all together 6.4 MB, biggest 2.7 MB (138_-450)
+== row 148: 37.0 to 37.25, -117.75 to -109.0 05:58:56
+blocks 1533, nodes 7086, ways 120135, relations 64, tile rows 7400 to 7449, tile columns -23550 to -21801
+tiles 87500, empty 74245, failed 0, blocks 1533, road pieces 31366, buildings 82496, named places 2153
+trees 3105, foot and trail bridges 146, tunnel pieces 13
+road pieces with a bike lane 373, driveways 3940, parking structures 4
+nevada
+area packs: 14, all together 0.5 MB, biggest 0.1 MB (148_-465)
+utah
+area packs: 20, all together 6.9 MB, biggest 3.4 MB (148_-455)
+== row 158: 39.5 to 39.75, -120.25 to -109.0 05:59:55
+blocks 1974, nodes 10368, ways 209285, relations 53, tile rows 7900 to 7949, tile columns -24050 to -21801
+tiles 112500, empty 96451, failed 0, blocks 1974, road pieces 54423, buildings 161131, named places 3161
+trees 4335, foot and trail bridges 195, tunnel pieces 21
+road pieces with a bike lane 2230, driveways 4142, parking structures 33
+nevada
+area packs: 25, all together 10.8 MB, biggest 5.8 MB (158_-480)
+utah
+area packs: 20, all together 2.1 MB, biggest 0.4 MB (158_-444)
+== row 168: 42.0 to 42.25, -115.0 to -111.0 06:01:17
+blocks 700, nodes 166, ways 22195, relations 8, tile rows 8400 to 8449, tile columns -23000 to -22201
+tiles 40000, empty 30290, failed 0, blocks 700, road pieces 15222, buildings 13011, named places 200
+trees 342, foot and trail bridges 17, tunnel pieces 5
+road pieces with a bike lane 5, driveways 1329, parking structures 0
+nevada
+area packs: 0, all together 0.0 MB, biggest 0.0 MB ()
+utah
+area packs: 3, all together 0.0 MB, biggest 0.0 MB (168_-450)
+20M	out/arizona
+12M	out/nevada
+9.1M	out/utah
+== done 06:01:58
+==== logs/log-rows-4/rows.log
+== tools 05:56:07
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 129: 32.25 to 32.5, -115.0 to -109.0 05:56:31
+blocks 1050, nodes 14606, ways 243664, relations 115, tile rows 6450 to 6499, tile columns -23000 to -21801
+tiles 60000, empty 51329, failed 0, blocks 1050, road pieces 55866, buildings 156859, named places 2736
+trees 9389, foot and trail bridges 278, tunnel pieces 16
+road pieces with a bike lane 3097, driveways 16706, parking structures 11
+arizona
+area packs: 22, all together 11.7 MB, biggest 6.2 MB (129_-444)
+== row 139: 34.75 to 35.0, -114.75 to -109.0 05:57:17
+blocks 1008, nodes 1163, ways 35312, relations 50, tile rows 6950 to 6999, tile columns -22950 to -21801
+tiles 57500, empty 47619, failed 0, blocks 1008, road pieces 22704, buildings 19151, named places 768
+trees 502, foot and trail bridges 35, tunnel pieces 5
+road pieces with a bike lane 191, driveways 2110, parking structures 0
+arizona
+area packs: 23, all together 3.3 MB, biggest 1.0 MB (139_-448)
+== row 149: 37.25 to 37.5, -118.0 to -109.0 05:57:43
+blocks 1575, nodes 860, ways 14595, relations 9, tile rows 7450 to 7499, tile columns -23600 to -21801
+tiles 90000, empty 79810, failed 0, blocks 1575, road pieces 13354, buildings 7492, named places 210
+trees 300, foot and trail bridges 44, tunnel pieces 0
+road pieces with a bike lane 32, driveways 821, parking structures 0
+nevada
+area packs: 16, all together 0.7 MB, biggest 0.1 MB (149_-461)
+utah
+area packs: 20, all together 1.7 MB, biggest 0.2 MB (149_-455)
+== row 159: 39.75 to 40.0, -120.25 to -109.0 05:58:09
+blocks 1974, nodes 635, ways 19606, relations 3, tile rows 7950 to 7999, tile columns -24050 to -21801
+tiles 112500, empty 97021, failed 0, blocks 1974, road pieces 22150, buildings 9356, named places 121
+trees 105, foot and trail bridges 21, tunnel pieces 3
+road pieces with a bike lane 0, driveways 1731, parking structures 0
+nevada
+area packs: 25, all together 1.4 MB, biggest 0.1 MB (159_-480)
+utah
+area packs: 20, all together 2.2 MB, biggest 0.4 MB (159_-448)
+16M	out/arizona
+2.2M	out/nevada
+4.0M	out/utah
+== done 05:58:35
+==== logs/log-rows-5/rows.log
+== tools 05:56:10
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 130: 32.5 to 32.75, -115.0 to -109.0 05:56:51
+blocks 1050, nodes 6575, ways 64780, relations 36, tile rows 6500 to 6549, tile columns -23000 to -21801
+tiles 60000, empty 50703, failed 0, blocks 1050, road pieces 29698, buildings 35787, named places 1320
+trees 5908, foot and trail bridges 31, tunnel pieces 0
+road pieces with a bike lane 293, driveways 3539, parking structures 2
+arizona
+area packs: 24, all together 3.9 MB, biggest 1.0 MB (130_-459)
+== row 140: 35.0 to 35.25, -115.0 to -109.0 05:57:36
+blocks 1050, nodes 5377, ways 88647, relations 99, tile rows 7000 to 7049, tile columns -23000 to -21801
+tiles 60000, empty 47333, failed 0, blocks 1050, road pieces 36276, buildings 58843, named places 2510
+trees 3622, foot and trail bridges 80, tunnel pieces 10
+road pieces with a bike lane 994, driveways 3131, parking structures 18
+arizona
+area packs: 22, all together 4.9 MB, biggest 1.8 MB (140_-447)
+nevada
+area packs: 2, all together 0.6 MB, biggest 0.6 MB (140_-459)
+== row 150: 37.5 to 37.75, -118.25 to -109.0 05:58:24
+blocks 1624, nodes 1784, ways 34115, relations 15, tile rows 7500 to 7549, tile columns -23650 to -21801
+tiles 92500, empty 80407, failed 0, blocks 1624, road pieces 19660, buildings 20968, named places 797
+trees 1244, foot and trail bridges 60, tunnel pieces 3
+road pieces with a bike lane 43, driveways 1704, parking structures 1
+nevada
+area packs: 17, all together 0.8 MB, biggest 0.1 MB (150_-461)
+utah
+area packs: 20, all together 2.5 MB, biggest 0.8 MB (150_-453)
+== row 160: 40.0 to 40.25, -120.0 to -109.0 05:59:07
+blocks 1925, nodes 5774, ways 95195, relations 58, tile rows 8000 to 8049, tile columns -24000 to -21801
+tiles 110000, empty 88127, failed 0, blocks 1925, road pieces 47057, buildings 55194, named places 1581
+trees 3248, foot and trail bridges 111, tunnel pieces 3
+road pieces with a bike lane 740, driveways 3614, parking structures 16
+nevada
+area packs: 24, all together 1.3 MB, biggest 0.4 MB (160_-465)
+utah
+area packs: 20, all together 5.8 MB, biggest 3.0 MB (160_-447)
+8.9M	out/arizona
+2.9M	out/nevada
+8.5M	out/utah
+== done 05:59:58
+==== logs/log-rows-6/rows.log
+== tools 05:56:40
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 131: 32.75 to 33.0, -114.75 to -109.0 05:57:16
+blocks 1008, nodes 4391, ways 59936, relations 15, tile rows 6550 to 6599, tile columns -22950 to -21801
+tiles 57500, empty 46336, failed 0, blocks 1008, road pieces 32259, buildings 32486, named places 1015
+trees 1962, foot and trail bridges 44, tunnel pieces 1
+road pieces with a bike lane 443, driveways 4476, parking structures 0
+arizona
+area packs: 23, all together 4.0 MB, biggest 1.2 MB (131_-447)
+== row 141: 35.25 to 35.5, -115.5 to -109.0 05:58:00
+blocks 1141, nodes 523, ways 36139, relations 6, tile rows 7050 to 7099, tile columns -23100 to -21801
+tiles 65000, empty 50771, failed 0, blocks 1141, road pieces 19161, buildings 17122, named places 281
+trees 852, foot and trail bridges 6, tunnel pieces 3
+road pieces with a bike lane 0, driveways 940, parking structures 0
+arizona
+area packs: 22, all together 3.3 MB, biggest 0.6 MB (141_-447)
+nevada
+area packs: 4, all together 0.3 MB, biggest 0.1 MB (141_-459)
+== row 151: 37.75 to 38.0, -118.75 to -109.0 05:58:40
+blocks 1708, nodes 1525, ways 15125, relations 11, tile rows 7550 to 7599, tile columns -23750 to -21801
+tiles 97500, empty 86830, failed 0, blocks 1708, road pieces 13841, buildings 8756, named places 385
+trees 1175, foot and trail bridges 14, tunnel pieces 5
+road pieces with a bike lane 0, driveways 1134, parking structures 0
+nevada
+area packs: 19, all together 1.0 MB, biggest 0.2 MB (151_-458)
+utah
+area packs: 20, all together 1.4 MB, biggest 0.1 MB (151_-452)
+== row 161: 40.25 to 40.5, -120.0 to -109.0 05:59:21
+blocks 1925, nodes 15169, ways 234639, relations 122, tile rows 8050 to 8099, tile columns -24000 to -21801
+tiles 110000, empty 94091, failed 0, blocks 1925, road pieces 62746, buildings 162154, named places 4194
+trees 10738, foot and trail bridges 491, tunnel pieces 16
+road pieces with a bike lane 1593, driveways 10941, parking structures 12
+nevada
+area packs: 24, all together 1.0 MB, biggest 0.1 MB (161_-474)
+utah
+area packs: 20, all together 11.1 MB, biggest 5.2 MB (161_-448)
+7.4M	out/arizona
+2.4M	out/nevada
+13M	out/utah
+== done 06:00:29
+==== logs/log-rows-7/rows.log
+== tools 05:56:35
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 132: 33.0 to 33.25, -114.75 to -109.0 05:57:24
+blocks 1008, nodes 3527, ways 151519, relations 60, tile rows 6600 to 6649, tile columns -22950 to -21801
+tiles 57500, empty 48735, failed 0, blocks 1008, road pieces 39786, buildings 112488, named places 1409
+trees 3368, foot and trail bridges 62, tunnel pieces 6
+road pieces with a bike lane 3112, driveways 3344, parking structures 2
+arizona
+area packs: 23, all together 6.9 MB, biggest 2.7 MB (132_-447)
+== row 142: 35.5 to 35.75, -115.75 to -109.0 05:58:27
+blocks 1183, nodes 322, ways 20855, relations 4, tile rows 7100 to 7149, tile columns -23150 to -21801
+tiles 67500, empty 55603, failed 0, blocks 1183, road pieces 13999, buildings 4844, named places 194
+trees 4080, foot and trail bridges 5, tunnel pieces 0
+road pieces with a bike lane 0, driveways 813, parking structures 2
+arizona
+area packs: 23, all together 2.6 MB, biggest 0.5 MB (142_-448)
+nevada
+area packs: 4, all together 0.2 MB, biggest 0.1 MB (142_-462)
+== row 152: 38.0 to 38.25, -119.0 to -109.0 05:59:12
+blocks 1750, nodes 945, ways 9097, relations 10, tile rows 7600 to 7649, tile columns -23800 to -21801
+tiles 100000, empty 90979, failed 0, blocks 1750, road pieces 9848, buildings 4163, named places 194
+trees 504, foot and trail bridges 3, tunnel pieces 2
+road pieces with a bike lane 0, driveways 364, parking structures 0
+nevada
+area packs: 20, all together 0.9 MB, biggest 0.1 MB (152_-469)
+utah
+area packs: 20, all together 1.3 MB, biggest 0.3 MB (152_-447)
+== row 162: 40.5 to 40.75, -120.0 to -109.0 05:59:59
+blocks 1925, nodes 53867, ways 532726, relations 275, tile rows 8100 to 8149, tile columns -24000 to -21801
+tiles 110000, empty 91400, failed 0, blocks 1925, road pieces 116613, buildings 378039, named places 9707
+trees 36848, foot and trail bridges 995, tunnel pieces 23
+road pieces with a bike lane 4570, driveways 11549, parking structures 81
+nevada
+area packs: 24, all together 1.6 MB, biggest 0.1 MB (162_-463)
+utah
+area packs: 20, all together 24.0 MB, biggest 13.8 MB (162_-448)
+9.7M	out/arizona
+2.8M	out/nevada
+26M	out/utah
+== done 06:02:06
+==== logs/log-rows-8/rows.log
+== tools 05:56:29
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 133: 33.25 to 33.5, -114.75 to -109.0 05:57:14
+blocks 1008, nodes 69471, ways 1079353, relations 782, tile rows 6650 to 6699, tile columns -22950 to -21801
+tiles 57500, empty 40803, failed 0, blocks 1008, road pieces 200705, buildings 792986, named places 24245
+trees 42075, foot and trail bridges 960, tunnel pieces 28
+road pieces with a bike lane 26104, driveways 20191, parking structures 258
+arizona
+area packs: 23, all together 38.1 MB, biggest 12.9 MB (133_-448)
+== row 143: 35.75 to 36.0, -116.0 to -109.0 05:59:37
+blocks 1225, nodes 3729, ways 71920, relations 37, tile rows 7150 to 7199, tile columns -23200 to -21801
+tiles 70000, empty 56354, failed 0, blocks 1225, road pieces 29878, buildings 41035, named places 701
+trees 2993, foot and trail bridges 31, tunnel pieces 2
+road pieces with a bike lane 1232, driveways 1483, parking structures 1
+arizona
+area packs: 23, all together 2.5 MB, biggest 0.3 MB (143_-448)
+nevada
+area packs: 5, all together 2.4 MB, biggest 1.6 MB (143_-461)
+== row 153: 38.25 to 38.5, -119.5 to -109.0 06:00:25
+blocks 1841, nodes 3648, ways 17654, relations 20, tile rows 7650 to 7699, tile columns -23900 to -21801
+tiles 105000, empty 93893, failed 0, blocks 1841, road pieces 13460, buildings 9081, named places 356
+trees 3324, foot and trail bridges 18, tunnel pieces 0
+road pieces with a bike lane 16, driveways 1121, parking structures 0
+nevada
+area packs: 22, all together 1.0 MB, biggest 0.1 MB (153_-478)
+utah
+area packs: 20, all together 1.9 MB, biggest 0.3 MB (153_-437)
+== row 163: 40.75 to 41.0, -120.0 to -109.0 06:01:08
+blocks 1925, nodes 23786, ways 142681, relations 84, tile rows 8150 to 8199, tile columns -24000 to -21801
+tiles 110000, empty 91513, failed 0, blocks 1925, road pieces 47430, buildings 80369, named places 4072
+trees 18758, foot and trail bridges 433, tunnel pieces 9
+road pieces with a bike lane 2244, driveways 4211, parking structures 78
+nevada
+area packs: 24, all together 3.2 MB, biggest 1.3 MB (163_-471)
+utah
+area packs: 19, all together 7.1 MB, biggest 4.5 MB (163_-448)
+41M	out/arizona
+6.8M	out/nevada
+9.1M	out/utah
+== done 06:02:06
+==== logs/log-rows-9/rows.log
+== tools 05:56:42
+tools/main.swift:26:21: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 24 | let aMin = range[0], aMax = range[1], bMin = range[2], bMax = range[3]
+ 25 | 
+ 26 | FileManager.default.createFile(atPath: outPath, contents: nil)
+    |                     `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused [#NoUsage]
+ 27 | guard let out = FileHandle(forWritingAtPath: outPath) else {
+ 28 |     print("can't write \(outPath)")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+== row 134: 33.5 to 33.75, -114.75 to -109.0 05:57:05
+blocks 1008, nodes 43481, ways 858714, relations 584, tile rows 6700 to 6749, tile columns -22950 to -21801
+tiles 57500, empty 41352, failed 0, blocks 1008, road pieces 153533, buildings 642503, named places 11738
+trees 21937, foot and trail bridges 740, tunnel pieces 16
+road pieces with a bike lane 15302, driveways 19666, parking structures 148
+arizona
+area packs: 23, all together 32.6 MB, biggest 12.6 MB (134_-449)
+== row 144: 36.0 to 36.25, -116.25 to -109.0 05:58:53
+blocks 1274, nodes 25378, ways 487531, relations 379, tile rows 7200 to 7249, tile columns -23250 to -21801
+tiles 72500, empty 53559, failed 0, blocks 1274, road pieces 155214, buildings 304544, named places 10357
+trees 15332, foot and trail bridges 737, tunnel pieces 57
+road pieces with a bike lane 8769, driveways 6505, parking structures 194
+arizona
+area packs: 21, all together 3.0 MB, biggest 0.3 MB (144_-449)
+nevada
+area packs: 8, all together 18.5 MB, biggest 10.9 MB (144_-461)
+== row 154: 38.5 to 38.75, -119.75 to -109.0 06:00:05
+blocks 1883, nodes 2077, ways 25966, relations 19, tile rows 7700 to 7749, tile columns -23950 to -21801
+tiles 107500, empty 95562, failed 0, blocks 1883, road pieces 16870, buildings 14941, named places 580
+trees 787, foot and trail bridges 66, tunnel pieces 3
+road pieces with a bike lane 63, driveways 1637, parking structures 0
+nevada
+area packs: 23, all together 1.2 MB, biggest 0.2 MB (154_-475)
+utah
+area packs: 20, all together 1.9 MB, biggest 0.3 MB (154_-439)
+== row 164: 41.0 to 41.25, -120.0 to -109.0 06:00:37
+blocks 1925, nodes 10444, ways 179619, relations 62, tile rows 8200 to 8249, tile columns -24000 to -21801
+tiles 110000, empty 93411, failed 0, blocks 1925, road pieces 42102, buildings 125844, named places 2875
+trees 7589, foot and trail bridges 258, tunnel pieces 6
+road pieces with a bike lane 708, driveways 3911, parking structures 11
+nevada
+area packs: 23, all together 1.1 MB, biggest 0.2 MB (164_-471)
+utah
+area packs: 13, all together 7.5 MB, biggest 3.9 MB (164_-448)
+36M	out/arizona
+21M	out/nevada
+9.6M	out/utah
+== done 06:01:22
