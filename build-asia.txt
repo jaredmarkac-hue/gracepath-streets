@@ -1,6 +1,6 @@
-# country and the run that holds its map, then each set and how many jobs build it
-japan 53295708473
-japan-tokyo 5
+# country, the run that holds its map, the run that holds the sea; then each set and how many jobs build it
+# (greater Tokyo is finished: build/asia-tokyo-2)
+japan 53301091989 53295708473
 japan-hiroshima 2
 japan-hokkaido 3
 japan-tohoku 3
