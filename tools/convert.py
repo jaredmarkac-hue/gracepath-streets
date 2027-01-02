@@ -19,9 +19,16 @@ NATURAL = {"water", "wood", "scrub", "grassland"}
 # Paths for people. Only their bridges are kept: the foot and trail bridges a car drives under.
 FOOTWAYS = {"footway", "cycleway", "path", "pedestrian"}
 
+# Japan and Thailand: their packs carry railways and stations too, which the packs at home don't.
+ABROAD = os.environ.get("STREETS_ABROAD") == "1"
+RAILWAYS = {"rail", "narrow_gauge", "subway", "light_rail", "tram", "monorail"}
+STATIONS = {"station", "halt", "tram_stop"}
+
 
 def want_way(t):
     if "building" in t:
+        return True
+    if ABROAD and t.get("railway") in RAILWAYS and "tunnel" not in t and t.get("service") != "yard":
         return True
     if t.get("highway") in HIGHWAYS:
         return True
@@ -38,6 +45,8 @@ def want_way(t):
 
 
 def want_node(t):
+    if ABROAD and (t.get("railway") in STATIONS or t.get("railway") == "level_crossing"):
+        return True
     if t.get("highway") in ("traffic_signals", "stop"):
         return True
     # A tree the map marks by itself.
@@ -146,6 +155,13 @@ def main():
             is_member = o.id in needed
             tags = {t.k: t.v for t in o.tags} if len(o.tags) else {}
             wanted = bool(tags) and want_way(tags)
+            if ABROAD and tags.get("railway") in STATIONS and "name" in tags:
+                # A station drawn as an outline: its middle stands for it, as a marked spot would.
+                spots = [n.location for n in o.nodes if n.location.valid()]
+                if spots:
+                    lat = round(sum(p.lat for p in spots) / len(spots), 7)
+                    lon = round(sum(p.lon for p in spots) / len(spots), 7)
+                    put({"type": "node", "lat": lat, "lon": lon, "tags": tags}, lat, lon, lat, lon)
             if not (is_member or wanted):
                 continue
             shape = [{"lat": round(n.location.lat, 7), "lon": round(n.location.lon, 7)} for n in o.nodes if n.location.valid()]

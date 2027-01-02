@@ -96,10 +96,16 @@ enum WorldParser {
 
         for item in body.elements {
             guard let el = item.element else { continue }
-            let tags = el.tags ?? [:]
+            var tags = el.tags ?? [:]
             if el.type == "way" {
-                let pts = points(el.geometry)
+                var pts = points(el.geometry)
                 guard pts.count >= 2 else { continue }
+                // Abroad, a one-way street drawn against its traffic is turned around, so every
+                // one-way line runs the way the cars do.
+                if tags["oneway"] == "-1", tags["highway"] != nil, WorldLand.at(lat: pts[0].0, lng: pts[0].1) != .home {
+                    pts.reverse()
+                    tags = turnedAround(tags)
+                }
                 if let kind = tags["building"], kind != "no" {
                     addBuilding(pts, tags: tags, into: &out)
                     addPlace(at: middle(pts), tags: tags, into: &out)
@@ -109,16 +115,20 @@ enum WorldParser {
                     } else {
                         addRoad(pts, highway: highway, tags: tags, into: &out)
                     }
+                } else if let rail = tags["railway"], tags["natural"] == nil, tags["leisure"] == nil {
+                    addRail(pts, kind: rail, tags: tags, into: &out)
                 } else if tags["natural"] == "tree_row" {
                     addTreeRow(pts, into: &out)
                 } else {
                     if let kind = areaKind(tags) {
-                        addArea(pts, kind: kind, name: kind == 2 ? nil : placeName(tags["name"]), into: &out)
+                        addArea(pts, kind: kind, tags: kind == 2 ? [:] : tags, into: &out)
                     }
                     addPlace(at: middle(pts), tags: tags, into: &out)
                 }
             } else if el.type == "node", let lat = el.lat, let lon = el.lon {
-                if tags["natural"] == "tree" {
+                if let rail = tags["railway"], addRailSpot(lat: lat, lng: lon, kind: rail, tags: tags, into: &out) {
+                    continue
+                } else if tags["natural"] == "tree" {
                     addTree(lat: lat, lng: lon, into: &out)
                 } else if !addSpot(lat: lat, lng: lon, tags: tags, into: &out) {
                     addPlace(at: (lat, lon), tags: tags, into: &out)
@@ -140,7 +150,7 @@ enum WorldParser {
                 // A park drawn as several outlines: each complete outer ring is a patch of it.
                 for m in el.members ?? [] where m.type == "way" && (m.role ?? "outer") != "inner" {
                     let pts = points(m.geometry)
-                    if pts.count >= 4 { addArea(pts, kind: 0, name: placeName(tags["name"]), into: &out) }
+                    if pts.count >= 4 { addArea(pts, kind: 0, tags: tags, into: &out) }
                 }
             }
         }
@@ -208,6 +218,11 @@ enum WorldParser {
         guard out[key] != nil else { return }
         let size = area(ring)
         guard size >= 6 else { return }
+        var tags = tags
+        if let kind = tags["building"], kind == "shrine" || kind == "pagoda" || kind == "monastery" || kind == "religious",
+           WorldLand.at(lat: ring[0].0, lng: ring[0].1) != .home {
+            tags["building"] = "temple"
+        }
         var (height, kind) = buildingShape(tags: tags, area: size)
         let detail = buildingDetail(tags: tags)
         // A roof on posts with no height given: a gas station canopy when it is big, a carport when it is small.
@@ -343,12 +358,17 @@ enum WorldParser {
     private static func addPlace(at point: (Double, Double), tags: [String: String], into out: inout [String: WorldTile]) {
         guard let kind = placeKind(tags) else { return }
         // A gas station is worth showing even when the map only knows its brand, or nothing but that it sells gas.
-        var name = placeName(tags["name"])
-        if name == nil, kind == 0 { name = placeName(tags["brand"]) ?? placeName(tags["operator"]) ?? "Gas station" }
+        let land = WorldLand.at(lat: point.0, lng: point.1)
+        let named = land.names(tags)
+        var name = placeName(named.shown)
+        if name == nil, kind == 0 {
+            name = placeName(land.names(tags, key: "brand").shown) ?? placeName(land.names(tags, key: "operator").shown) ?? "Gas station"
+        }
         guard let name else { return }
         let key = WorldTiles.key(lat: point.0, lng: point.1)
         guard out[key] != nil else { return }
         var place = WorldPlace(n: name, k: kind, p: [Int32((point.0 * 1e6).rounded()), Int32((point.1 * 1e6).rounded())])
+        place.nl = placeName(named.local)
         if let number = tags["addr:housenumber"], let street = tags["addr:street"] {
             let line = "\(number) \(shortName(street))"
             if line.count <= 60 { place.a = line }
@@ -416,13 +436,15 @@ enum WorldParser {
         let below = tags["layer"].flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }.map { $0 < 0 } ?? false
         // Service ways underground are parking garages and loading docks: left out, as before.
         if highway == "service", tunnel || below { return }
-        guard let shape = roadShape(highway: highway, tags: tags) else { return }
-        let name = roadName(tags: tags, rank: shape.rank)
+        let land = WorldLand.at(lat: pts[0].0, lng: pts[0].1)
+        guard let shape = roadShape(highway: highway, tags: tags, land: land) else { return }
+        let abroad = land == .home ? nil : namesAbroad(tags, rank: shape.rank, land: land)
+        let name = land == .home ? roadName(tags: tags, rank: shape.rank) : abroad?.n
         // Lanes are only kept when the map gives a count and it is clear how they split between the two directions.
         let split = shape.tagged ? laneSplit(total: Int(shape.lanes), oneway: shape.oneway, tags: tags) : nil
         // Turn arrows painted in each lane, kept only when they match the lane count.
-        let rawForward = turnLanes(tags[shape.oneway ? "turn:lanes" : "turn:lanes:forward"] ?? (shape.oneway ? tags["turn:lanes:forward"] : nil))
-        let rawBackward = shape.oneway ? nil : turnLanes(tags["turn:lanes:backward"])
+        let rawForward = turnLanes(tags[shape.oneway ? "turn:lanes" : "turn:lanes:forward"] ?? (shape.oneway ? tags["turn:lanes:forward"] : nil), keepsLeft: land.keepsLeft)
+        let rawBackward = shape.oneway ? nil : turnLanes(tags["turn:lanes:backward"], keepsLeft: land.keepsLeft)
         var turnsForward: [UInt8]?
         var turnsBackward: [UInt8]?
         if let split {
@@ -430,7 +452,7 @@ enum WorldParser {
             if let t = rawBackward, t.count == Int(split.backward) { turnsBackward = t }
         }
         let parking = parkingSides(tags)
-        let bikes = bikeLanes(tags, oneway: shape.oneway)
+        let bikes = bikeLanes(tags, oneway: shape.oneway, keepsLeft: land.keepsLeft)
         // A bridge or overpass, and how many levels up the map puts it.
         var bridge: UInt8?
         if let b = tags["bridge"], b != "no" {
@@ -440,9 +462,15 @@ enum WorldParser {
         var sidewalk: Bool?
         if let s = tags["sidewalk"], s == "no" || s == "none" { sidewalk = false }
         let limit = speedLimit(tags["maxspeed"])
+        let limitAbroad = land.speedLimit(tags["maxspeed"])
         // What the exit sign for a freeway ramp says. It goes on the ramp's first piece only.
         var signWords: (number: String?, to: String?) = (nil, nil)
         if highway == "motorway_link" || highway == "trunk_link" { signWords = exitWords(tags) }
+        var leadsLocal: String?
+        if land != .home, let to = signWords.to {
+            let other = exitWords(["destination": tags["destination:en"] ?? ""]).to
+            if let other { (signWords.to, leadsLocal) = (other, WorldLand.isLatin(to) ? nil : to) }
+        }
 
         // Each stretch between two points goes to the tile its middle sits in, so a
         // road that crosses tiles is drawn once, with no gaps.
@@ -467,6 +495,13 @@ enum WorldParser {
                 road.ms = limit
                 road.e = signWords.number
                 road.d = signWords.to
+                if let abroad {
+                    road.mk = limitAbroad
+                    road.nl = abroad.nl
+                    road.ne = abroad.ne
+                    road.rf = abroad.rf
+                    road.dl = signWords.to == nil ? nil : leadsLocal
+                }
                 if tunnel {
                     // Read first, then write: the tile can't be read and changed in one step.
                     var kept = out[k]?.tunnels ?? []
@@ -493,7 +528,7 @@ enum WorldParser {
         flush()
     }
 
-    static func roadShape(highway: String, tags: [String: String]) -> (rank: UInt8, width: Float, lanes: UInt8, oneway: Bool, tagged: Bool)? {
+    static func roadShape(highway: String, tags: [String: String], land: WorldLand = .home) -> (rank: UInt8, width: Float, lanes: UInt8, oneway: Bool, tagged: Bool)? {
         let oneway = tags["oneway"] == "yes" || tags["oneway"] == "1" || highway == "motorway" || tags["junction"] == "roundabout"
         let rank: UInt8
         var lanes: Int
@@ -508,6 +543,7 @@ enum WorldParser {
         case "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link": rank = 7; lanes = 1
         default: return nil
         }
+        if land != .home { lanes = land.usual(rank: rank, oneway: oneway).lanes }
         var tagged = false
         if let raw = tags["lanes"], let n = Int(raw.trimmingCharacters(in: .whitespaces)), (1...12).contains(n) {
             lanes = n
@@ -525,7 +561,14 @@ enum WorldParser {
         case 4: width = Double(lanes) * 3.5 + (oneway ? 2 : 4)
         default: width = Double(lanes) * 3.6 + 2
         }
-        if let w = meters(tags["width"]), w >= 3, w <= 60 { width = w }
+        if land != .home {
+            let plain = land.usual(rank: rank, oneway: oneway).width
+            width = tagged ? land.width(lanes: lanes, rank: rank) : plain
+            // A two-way side street marked with one lane is as wide as any other.
+            if rank >= 5, rank != 7, tagged, lanes == 1, !oneway { width = max(3.5, min(width, plain)) }
+            if !tagged, let w = WorldLand.surveyWidth(tags["yh:WIDTH"]) { width = w }
+        }
+        if let w = meters(tags["width"]), w >= (land == .home ? 3 : 2), w <= 60 { width = w }
         return (rank, Float(width), UInt8(max(1, min(12, lanes))), oneway, tagged)
     }
 
@@ -577,9 +620,9 @@ enum WorldParser {
     /// The bike lanes the map marks on each side of a road's line: 1 painted, 2 with a buffer,
     /// 3 behind a curb or posts, 4 a lane shared with cars. Nil for a side with none, for one
     /// the map draws as a path of its own beside the road, and for one that runs against a one-way street.
-    static func bikeLanes(_ tags: [String: String], oneway: Bool) -> (left: UInt8?, right: UInt8?) {
+    static func bikeLanes(_ tags: [String: String], oneway: Bool, keepsLeft: Bool = false) -> (left: UInt8?, right: UInt8?) {
         func kind(_ side: String) -> UInt8? {
-            let value = tags["cycleway:\(side)"] ?? tags["cycleway:both"] ?? (side == "right" || !oneway ? tags["cycleway"] : nil)
+            let value = tags["cycleway:\(side)"] ?? tags["cycleway:both"] ?? (side == (keepsLeft ? "left" : "right") || !oneway ? tags["cycleway"] : nil)
             if oneway, tags["cycleway:\(side):oneway"] == "-1" { return nil }
             switch value {
             case "lane":
@@ -627,7 +670,8 @@ enum WorldParser {
     }
 
     /// "left|through|through;right" as one number per lane: 1 left, 2 straight, 4 right, added together.
-    static func turnLanes(_ raw: String?) -> [UInt8]? {
+    /// A U-turn lane is on the far side from the curb: the left here, the right where cars keep left.
+    static func turnLanes(_ raw: String?, keepsLeft: Bool = false) -> [UInt8]? {
         guard let raw, !raw.isEmpty else { return nil }
         var out: [UInt8] = []
         var marked = false
@@ -635,7 +679,8 @@ enum WorldParser {
             var mask: UInt8 = 0
             for part in lane.split(separator: ";") {
                 switch part.trimmingCharacters(in: .whitespaces) {
-                case "left", "slight_left", "sharp_left", "reverse": mask |= 1
+                case "reverse": mask |= keepsLeft ? 4 : 1
+                case "left", "slight_left", "sharp_left": mask |= 1
                 case "right", "slight_right", "sharp_right": mask |= 4
                 default: mask |= 2
                 }
@@ -673,6 +718,113 @@ enum WorldParser {
         return short.count <= 34 ? short : nil
     }
 
+    /// A street's names abroad: what to paint, the name in the country's own script, a freeway's full
+    /// English name beside its number, and the number of an ordinary road.
+    static func namesAbroad(_ tags: [String: String], rank: UInt8, land: WorldLand) -> (n: String?, nl: String?, ne: String?, rf: String?) {
+        func short(_ s: String?) -> String? {
+            guard let s else { return nil }
+            let out = shortName(s)
+            return out.count <= 44 ? out : nil
+        }
+        if rank == 6 { return (nil, nil, nil, nil) }
+        let name = land.names(tags)
+        var number: String?
+        if let ref = tags["ref"]?.split(separator: ";").first {
+            let r = ref.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: " ", with: "-")
+            if !r.isEmpty, r.count <= 10 { number = r }
+        }
+        if rank == 0 || rank == 7 {
+            // A ramp is never painted with a name, at home or here, but a sign can use it.
+            let english = name.shown.flatMap { WorldLand.isLatin($0) ? short($0) : nil }
+            let local = name.local ?? (english == nil ? name.shown : nil)
+            if rank == 7 { return (nil, placeName(local), english, number) }
+            if let number { return (number, placeName(local), english, nil) }
+        }
+        return (short(name.shown) ?? placeName(name.local).flatMap { $0.count <= 44 ? $0 : nil }, placeName(name.local), nil, number)
+    }
+
+    /// The tags of a road whose line has been turned around: ahead is behind, left is right, and it is a plain one-way.
+    static func turnedAround(_ tags: [String: String]) -> [String: String] {
+        let other = ["forward": "backward", "backward": "forward", "left": "right", "right": "left"]
+        var out: [String: String] = [:]
+        for (key, value) in tags {
+            // A destination or a name has no side to turn.
+            let parts = key.split(separator: ":", omittingEmptySubsequences: false).map(String.init)
+            out[parts.map { other[$0] ?? $0 }.joined(separator: ":")] = value
+        }
+        out["oneway"] = "yes"
+        return out
+    }
+
+    // MARK: Railways (abroad only)
+
+    private static func railKind(_ rail: String, tags: [String: String]) -> UInt8? {
+        if tags["highspeed"] == "yes" { return 4 }
+        switch rail {
+        case "rail", "narrow_gauge": return 0
+        case "subway": return 1
+        case "tram": return 2
+        case "monorail", "light_rail": return rail == "monorail" ? 3 : 1
+        default: return nil
+        }
+    }
+
+    /// Track in the open. Each stretch between two points goes to the tile its middle sits in, as roads do.
+    private static func addRail(_ pts: [(Double, Double)], kind: String, tags: [String: String], into out: inout [String: WorldTile]) {
+        guard WorldLand.at(lat: pts[0].0, lng: pts[0].1) != .home, let k = railKind(kind, tags: tags) else { return }
+        if tags["service"] == "yard" || (tags["tunnel"] ?? "no") != "no" || tags["covered"] == "yes" { return }
+        let layer = tags["layer"].flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }
+        if let layer, layer < 0 { return }
+        var bridge: UInt8?
+        if (tags["bridge"] ?? "no") != "no" { bridge = UInt8(max(1, min(5, layer ?? 1))) }
+        var runKey: String?
+        var run: [(Double, Double)] = []
+        func flush() {
+            if let key = runKey, run.count >= 2, out[key] != nil {
+                var kept = out[key]?.rails ?? []
+                kept.append(WorldRail(k: k, p: flatten(straightened(run, within: 0.3)), b: bridge))
+                out[key]?.rails = kept
+            }
+            run = []
+        }
+        for (a, b) in zip(pts, pts.dropFirst()) {
+            let key = WorldTiles.key(lat: (a.0 + b.0) / 2, lng: (a.1 + b.1) / 2)
+            if key != runKey {
+                flush()
+                runKey = key
+                run = [a]
+            }
+            run.append(b)
+        }
+        flush()
+    }
+
+    /// True when the point was a station or a level crossing.
+    private static func addRailSpot(lat: Double, lng: Double, kind: String, tags: [String: String], into out: inout [String: WorldTile]) -> Bool {
+        let land = WorldLand.at(lat: lat, lng: lng)
+        guard land != .home else { return false }
+        let key = WorldTiles.key(lat: lat, lng: lng)
+        switch kind {
+        case "level_crossing":
+            guard out[key] != nil else { return true }
+            let kept = out[key]?.crossings ?? []
+            out[key]?.crossings = kept + [Int32((lat * 1e6).rounded()), Int32((lng * 1e6).rounded())]
+            return true
+        case "station", "halt", "tram_stop":
+            let name = land.names(tags)
+            guard let shown = placeName(name.shown) else { return true }
+            var k: UInt8 = 0
+            if kind == "tram_stop" || tags["station"] == "tram" { k = 2 } else if tags["station"] == "subway" || tags["subway"] == "yes" || tags["station"] == "light_rail" { k = 1 } else if tags["station"] == "monorail" || tags["monorail"] == "yes" { k = 3 }
+            guard let tile = out[key] else { return true }
+            // Lines that share a station are often marked one by one: once per kind and name is enough.
+            if tile.stations?.contains(where: { $0.n == shown && $0.k == k }) == true { return true }
+            out[key]?.stations = (tile.stations ?? []) + [WorldStation(n: shown, nl: placeName(name.local), k: k, p: [Int32((lat * 1e6).rounded()), Int32((lng * 1e6).rounded())])]
+            return true
+        default:
+            return false
+        }
+    }
+
     private static let suffixes: [String: String] = [
         "street": "St", "avenue": "Ave", "boulevard": "Blvd", "drive": "Dr", "lane": "Ln", "road": "Rd",
         "court": "Ct", "place": "Pl", "circle": "Cir", "parkway": "Pkwy", "highway": "Hwy", "terrace": "Ter",
@@ -708,6 +860,12 @@ enum WorldParser {
         if tags["highway"] == "traffic_signals" {
             spot.k = 0
             spot.d = way(tags["traffic_signals:direction"] ?? tags["direction"])
+            let land = WorldLand.at(lat: lat, lng: lng)
+            if land != .home {
+                let name = land.names(tags)
+                spot.n = placeName(name.shown)
+                spot.nl = placeName(name.local)
+            }
         } else if tags["highway"] == "stop" {
             spot.k = 1
             spot.d = way(tags["direction"])
@@ -866,12 +1024,14 @@ enum WorldParser {
         out[key]?.overs = (tile.overs ?? []) + [WorldOver(w: Float(width), p: flatten(pts))]
     }
 
-    private static func addArea(_ pts: [(Double, Double)], kind: UInt8, name: String?, into out: inout [String: WorldTile]) {
+    private static func addArea(_ pts: [(Double, Double)], kind: UInt8, tags: [String: String], into out: inout [String: WorldTile]) {
         guard let ring = ring(pts) else { return }
         let key = centroidKey(ring)
         guard out[key] != nil else { return }
         var area = WorldArea(k: kind, p: flatten(ring))
-        area.n = name
+        let name = WorldLand.at(lat: ring[0].0, lng: ring[0].1).names(tags)
+        area.n = placeName(name.shown)
+        area.nl = placeName(name.local)
         out[key]?.areas.append(area)
     }
 }

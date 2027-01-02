@@ -33,6 +33,8 @@ struct WorldPlace: Codable, Sendable {
     var p: [Int32]
     /// Street address, when the map has one.
     var a: String? = nil
+    /// Outside the United States only: the name in the country's own script, when `n` is in English letters.
+    var nl: String? = nil
 }
 
 /// A piece of road centerline. `p` is lat/lng × 1e6, flattened.
@@ -75,6 +77,19 @@ struct WorldRoad: Codable, Sendable {
     /// Street packs made before Dec 29, 2026 don't have them.
     var kl: UInt8? = nil
     var kr: UInt8? = nil
+
+    // Outside the United States only. Nil at home, where nothing about a road is different.
+
+    /// The speed limit in kilometers an hour. `ms` stays empty there, so neither is ever taken for the other.
+    var mk: UInt8? = nil
+    /// The name in the country's own script, when `n` is in English letters or is a route number.
+    var nl: String? = nil
+    /// A freeway's or a ramp's full English name; `n` holds its number ("C1"), as the signs do.
+    var ne: String? = nil
+    /// The route number of an ordinary road ("246").
+    var rf: String? = nil
+    /// Where a ramp leads, in the country's own script.
+    var dl: String? = nil
 }
 
 /// Something standing at one spot. `p` is lat, lng × 1e6.
@@ -90,6 +105,10 @@ struct WorldSpot: Codable, Sendable {
     var h: Int16? = nil
     /// Who makes or runs a camera, when the map says.
     var m: String? = nil
+    /// Outside the United States only: the name of the crossing a traffic light stands at, in English
+    /// letters when the map has them, and in the country's own script. Japan hangs it beside the light.
+    var n: String? = nil
+    var nl: String? = nil
 }
 
 /// A flat patch of ground. `k`: 0 park or grass, 1 water, 2 parking lot, 3 open ground (brush, dry grassland).
@@ -98,6 +117,8 @@ struct WorldArea: Codable, Sendable {
     var p: [Int32]
     /// The park's or lake's name, when the map has one.
     var n: String? = nil
+    /// Outside the United States only: the name in the country's own script, when `n` is in English letters.
+    var nl: String? = nil
 }
 
 /// Something that crosses over the roads without carrying cars: a foot or bike bridge.
@@ -105,6 +126,26 @@ struct WorldArea: Codable, Sendable {
 struct WorldOver: Codable, Sendable {
     /// Width in meters.
     var w: Float
+    var p: [Int32]
+}
+
+/// Outside the United States only: a piece of railway in the open. Tracks are drawn one by one, as the
+/// map has them. Track in a tunnel is left out. `p` is its line, lat/lng × 1e6, flattened.
+struct WorldRail: Codable, Sendable {
+    /// 0 train, 1 subway running above ground, 2 tram, 3 monorail or guided train, 4 high speed train.
+    var k: UInt8
+    var p: [Int32]
+    /// Set on a bridge or an elevated line: how many levels up it runs.
+    var b: UInt8? = nil
+}
+
+/// Outside the United States only: a train, subway or tram station. `p` is lat, lng × 1e6.
+struct WorldStation: Codable, Sendable {
+    /// The name in English letters when the map has one, and in the country's own script.
+    var n: String
+    var nl: String? = nil
+    /// 0 train, 1 subway, 2 tram stop, 3 monorail or guided train.
+    var k: UInt8
     var p: [Int32]
 }
 
@@ -125,6 +166,11 @@ struct WorldTile: Codable, Sendable {
     /// nothing that reads the streets takes one for a street: a route search, the lane the car
     /// is in, a likely stop sign. Nil in street packs made before Dec 29, 2026.
     var drives: [WorldOver]? = nil
+    /// Outside the United States only, each nil where there is none: railways in the open,
+    /// stations, and the spots where a railway crosses a street on the level (lat, lng × 1e6, flattened).
+    var rails: [WorldRail]? = nil
+    var stations: [WorldStation]? = nil
+    var crossings: [Int32]? = nil
 }
 
 /// The grid the world is downloaded in.

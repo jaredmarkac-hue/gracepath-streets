@@ -6,6 +6,7 @@ The app keeps an outline whole in one tile, so a lake drawn as several outlines,
 long, would be left out or show up all at once from far away. Dry lakes and washes are skipped."""
 import json
 import math
+import os
 import sys
 
 import osmium
@@ -116,7 +117,9 @@ def main():
             cut(clip(shape, b0 * DEG, a0 * DEG, b1 * DEG, a1 * DEG), a0, b0, a1, b1, found)
             if not found:
                 continue
-            name = (o.tags.get("name") or "").replace("\t", " ").replace("\n", " ").strip()
+            # Abroad the water says its English name when the map has one.
+            english = o.tags.get("name:en") if os.environ.get("STREETS_ABROAD") == "1" else None
+            name = (english or o.tags.get("name") or "").replace("\t", " ").replace("\n", " ").strip()
             best = max(range(len(found)), key=lambda i: found[i][2].area)
             for i, (a, b, poly, full) in enumerate(found):
                 says = i == best or (full and a % FULL == 0 and b % FULL == 0)

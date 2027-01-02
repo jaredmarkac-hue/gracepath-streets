@@ -7,6 +7,7 @@ ground would run on past the beach. The zip is the sea worked out from OpenStree
 by osmdata.openstreetmap.de. Only sea near land is kept: nobody drives where the rest would show."""
 import json
 import math
+import os
 import sys
 
 import numpy as np
@@ -40,7 +41,14 @@ def main():
         shape = shape.simplify(0.00001)
         if not shape.is_valid:
             shape = shapely.make_valid(shape)
-        cut(clip(shape, b0 * DEG, a0 * DEG, b1 * DEG, a1 * DEG), a0, b0, a1, b1, found)
+        spans = [(a0, b0, a1, b1)]
+        if os.environ.get("STREETS_ABROAD") == "1":
+            # Island countries have far more sea than land, so only the areas with land in them are cut.
+            spans = [(max(a0, a * PER_CELL), max(b0, b * PER_CELL), min(a1, (a + 1) * PER_CELL), min(b1, (b + 1) * PER_CELL))
+                     for a in range(a0 // PER_CELL, (a1 - 1) // PER_CELL + 1) for b in range(b0 // PER_CELL, (b1 - 1) // PER_CELL + 1)
+                     if (a, b) in cells]
+        for a0, b0, a1, b1 in spans:
+            cut(clip(shape, b0 * DEG, a0 * DEG, b1 * DEG, a1 * DEG), a0, b0, a1, b1, found)
     # Land is every tile of ours that isn't sea from edge to edge.
     land = ours.copy()
     for a, b, _, full in found:

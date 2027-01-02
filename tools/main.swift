@@ -45,6 +45,10 @@ var tunnels = 0
 var bikeRoads = 0
 var drives = 0
 var parkingStructures = 0
+var rails = 0
+var stations = 0
+var crossings = 0
+var limitsAbroad = 0
 
 for name in names {
     // "a_b_n.json": the block's south-west tile, and how many tiles it spans each way.
@@ -70,6 +74,7 @@ for name in names {
         let spots = tile.spots ?? []
         let named = tile.places ?? []
         let extras = (tile.trees ?? []).count + (tile.overs ?? []).count + (tile.tunnels ?? []).count + (tile.drives ?? []).count
+            + (tile.rails ?? []).count + (tile.stations ?? []).count + (tile.crossings ?? []).count
         if tile.buildings.isEmpty && tile.roads.isEmpty && tile.areas.isEmpty && spots.isEmpty && named.isEmpty && extras == 0 {
             empty += 1
             lines.append(Data("\(key)\t\n".utf8))
@@ -88,6 +93,10 @@ for name in names {
         drives += (tile.drives ?? []).count
         parkingStructures += tile.buildings.filter { $0.t == 12 }.count
         places += named.count
+        rails += (tile.rails ?? []).count
+        stations += (tile.stations ?? []).count
+        crossings += (tile.crossings ?? []).count / 2
+        limitsAbroad += tile.roads.filter { $0.mk != nil }.count
         lines.append(Data("\(key)\t".utf8))
         lines.append(json)
         lines.append(Data("\n".utf8))
@@ -98,4 +107,7 @@ out.closeFile()
 print("tiles \(total), empty \(empty), failed \(failed), blocks \(names.count), road pieces \(roads), buildings \(buildings), named places \(places)")
 print("trees \(trees), foot and trail bridges \(footBridges), tunnel pieces \(tunnels)")
 print("road pieces with a bike lane \(bikeRoads), driveways \(drives), parking structures \(parkingStructures)")
+if rails + stations + crossings + limitsAbroad > 0 {
+    print("railway pieces \(rails), stations \(stations), level crossings \(crossings), road pieces with a limit in km/h \(limitsAbroad)")
+}
 if total == 0 { exit(1) }
