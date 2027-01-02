@@ -1,0 +1,104 @@
+total 513696
+-rw-r--r-- 1 runner runner 518631834 Jan  2 12:19 streets.osm.pbf
+-rw-r--r-- 1 runner runner   7385434 Jan  2 12:19 water.tsv
+-rw-r--r-- 1 runner runner 162405613 Jan  2 12:19 town.osm.pbf
+SURVEY japan-tokyo
+  building, all: 2943217
+  building, en: 9267
+  building, int_name: 87
+  building, latin name: 4536
+  building, local only: 36737
+  building, name: 50861
+  building, name:ja-Hira: 87
+  building, name:ja-Latn: 115
+  building, name:ja_rm: 32
+  place node, all: 208095
+  place node, en: 47481
+  place node, int_name: 23
+  place node, latin name: 17118
+  place node, local only: 66032
+  place node, name: 131443
+  place node, name:ja-Hira: 197
+  place node, name:ja-Latn: 296
+  place node, name:ja_kana: 2
+  place node, name:ja_rm: 294
+  place way, all: 100186
+  place way, en: 6759
+  place way, int_name: 8
+  place way, latin name: 1014
+  place way, local only: 12541
+  place way, name: 20670
+  place way, name:ja-Hira: 161
+  place way, name:ja-Latn: 75
+  place way, name:ja_rm: 112
+  rail node, all: 15311
+  rail node, en: 3678
+  rail node, int_name: 4
+  rail node, latin name: 103
+  rail node, local only: 1220
+  rail node, name: 5017
+  rail node, name:ja-Hira: 5
+  rail node, name:ja-Latn: 3
+  rail node, name:ja_rm: 4
+  rail way, all: 14107
+  rail way, en: 8616
+  rail way, latin name: 34
+  rail way, local only: 560
+  rail way, name: 9223
+  rail way, name:ja-Latn: 1
+  rail way, name:ja_rm: 12
+  road, all: 333417
+  road, en: 19726
+  road, latin name: 39
+  road, local only: 7519
+  road, name: 27682
+  road, name:ja-Hira: 58
+  road, name:ja-Latn: 176
+  road, name:ja_rm: 164
+  speed_camera, all: 30
+  stop, all: 33553
+  stop, latin name: 7
+  stop, name: 7
+  traffic_signals, all: 22568
+  traffic_signals, en: 6368
+  traffic_signals, int_name: 1
+  traffic_signals, local only: 2228
+  traffic_signals, name: 8745
+  traffic_signals, name:ja-Hira: 26
+  traffic_signals, name:ja-Latn: 96
+  traffic_signals, name:ja_rm: 26
+  bridge layer (6915): other 1=4229; other -=749; other 2=581; trunk 1=360; other 3=314; motorway 2=219; motorway 1=149; motorway 3=147; other 4=57; trunk 2=57; motorway 4=28; other 5=14; trunk -=5; motorway -=3; trunk 3=2; motorway 5=1
+  building (2943217): yes=1809694; house=776182; apartments=169575; residential=77842; public=15416; roof=14803; commercial=13841; industrial=12342; warehouse=11797; detached=11537; retail=11178; school=3268; greenhouse=1892; office=1537; government=1472; farm_auxiliary=1239; carport=970; university=928; garage=908; hotel=717; temple=621; train_station=552; kindergarten=507; hospital=459; parking=451; shed=418; shrine=372; construction=278
+  building height (2943217): -=1794118; height=1077870; levels=71229
+  lanes on living_street (18): -=17; 1=1
+  lanes on motorway (1023): 2=483; 3=357; -=101; 1=59; 4=23
+  lanes on motorway_link (1803): 1=895; -=635; 2=241; 8=16; 3=14; 4=1; 1.5=1
+  lanes on primary (6610): 2=3868; -=1334; 3=831; 4=350; 1=163; 5=24; 6=20; 2;3=8; 1.5=7; 3;2=4; 7=1
+  lanes on primary_link (950): -=584; 1=237; 2=121; 3=7; 4=1
+  lanes on residential (94042): -=92488; 1=1200; 2=346; 1.5=3; no=3; 1.7=1; 3=1
+  lanes on secondary (4656): 2=2200; -=1327; 3=598; 4=277; 1=204; 5=28; 6=13; 1.5=5; 7=3; 8=1
+  lanes on secondary_link (353): -=232; 1=65; 2=49; 3=7
+  lanes on tertiary (19582): -=10055; 2=8082; 3=566; 1=419; 4=407; 5=39; 6=13; 1.5=1
+  lanes on tertiary_link (410): -=295; 1=83; 2=29; 3=2; 1.5=1
+  lanes on trunk (3398): 2=1848; 3=693; 4=348; -=319; 1=125; 5=62; 6=3
+  lanes on trunk_link (753): 1=297; -=288; 2=151; 3=13; 4=4
+  lanes on unclassified (48786): -=47225; 1=1002; 2=538; 1.5=9; 1.8=3; 5=3; 2;1=2; 4=2; no=1; 3=1
+  local only building (36737): 2号棟=99; 3号棟=91; 1号棟=85; 4号棟=70; 5号棟=57; 創価学会=54; 6号棟=43; 7号棟=41; 1号館=40; 2号館=38; 3号館=37; 8号棟=33; 鈴木ビル=29; 4号館=27; 管理棟=26; B棟=25; A棟=25; 7号館=24; 6号館=24; 本館=24; 5号館=23; 9号棟=23; 10号棟=23; 小林ビル=22; 田中ビル=22; 佐藤ビル=21; 中村ビル=20; 10号館=19
+  local only place (78573): 台東区掲示板=125; 呑川緑道=68; 三井のリパーク=44; 月極駐車場=41; スワローチェーン=39; コインランドリー=37; 稲荷神社=35; 明光義塾=32; 牛繁=32; 郵便ポスト=30; 城北信用金庫=29; ABCマート=29; クリーニング=28; 朝日信用金庫=28; はんこ屋さん21=26; たんぽぽ=25; 氷川神社=25; 磯丸水産=25; スクールIE=25; 臨海セミナー=24; 小諸そば=23; 早稲田アカデミー=23; ピエロ=23; しゃぶしゃぶ温野菜=23; 大黒屋=21; 桜=21; 八幡神社=20; 城南信用金庫=20
+  local only rail (1780): 横浜市営3号線=49; 大崎支線（蛇窪支線）=33; JR鶴見線=29; 南口=17; 北口=15; 横浜市営地下鉄 ブルーライン=15; 東京駅=13; 新宿1号=12; 東海道本線貨物支線=10; 保谷第1号=9; 北千住一丁目=9; 入り口=9; 品川第1踏切=8; 春日=8; JR南武線=8; 車両所12番線=8; 車両所13番線=8; 赤坂駅=7; 池袋駅=7; 浅草地下街‧浅草駅=7; 等々力1号踏切=6; 冨士道=6; 豊洲駅=6; 地下鉄 新横浜駅=6; 渋谷=6; ブルーライン=6; 西武多摩川線=6; 尻手短絡線=6
+  local only road (7519): 東京丸子横浜線=102; 鮫洲大山線=101; 新横浜元石川線=91; 新羽荏田線=88; 横浜生田線=70; 池辺市ケ尾線=62; 旧大山街道=61; 荏田綱島線=51; 瀬田貫井線=45; 武蔵野狛江線=39; 東京都道446号長後赤塚線=38; 新荒川堤防線=35; 東京港臨港道路青海縦貫線=32; 青砥上星川線=30; 厚木街道=29; 練馬所沢線=28; 松原通り=27; 環状三号線=26; 大熊東山田線=26; 浦安市道幹線6号=26; 牛久保中川線=25; 東京湾岸道路=24; 南行徳駅前通り=24; 六郷田無道=23; 大師橋瓦斯橋線=23; 長後赤塚線=23; 四谷角筈線=23; 横浜上麻生道路バイパス=23
+  local only traffic_signals (2228): 赤坂見附=8; 飯田橋=7; 四面道=7; 新京橋=6; 松見坂=5; 六本木六丁目=5; 品川駅前=5; 八潮橋=5; 冠新道入口=5; 西幸門前=4; 都立三商前=4; 柿ノ木坂陸橋=4; 平台=4; 熊野町=4; 江東新橋西詰=4; 弁天町=4; 平和島口=4; 山口台南側=4; 十日市場=4; 下南畑=4; 千石橋北=4; 臨海斎場=4; 西台駅=4; 大杉二丁目=4; 高円寺駅入口=4; 鳩ヶ谷変電所前=4; 栄町公園入口=4; 大崎駅西口=4
+  maxspeed (182384): -=154776; 30=10031; 40=7541; 50=4237; 60=3642; 20=1659; 80=313; 100=141; 70=13; 50;40=10; 15=6; 10=4; 4=3; 30;40=3; 30 mph=2; 40; 30=1; 3=1; 1=1
+  motorway ref / name / en (1023): B / 首都高速湾岸線 / Bayshore Route=96; E1 / 東名高速道路 / Tomei Expressway=91; C3 / 東京外環自動車道 / Tokyo Gaikan Expressway=90; C2 / 首都高速中央環状線 / Central Circular Route=75; C1 / 首都高速都心環状線 / Circle 1=69; E83;466 / 第三京浜道路 / Daisan Keihin=64; 4 / 首都高速4号新宿線 / Route 4 Shinjuku Line=54; E17 / 関越自動車道 / Kan-Etsu Expressway=47; E20 / 中央自動車道 / Chuo Expressway=42; 1 / 首都高速1号羽田線 / Shuto Expressway Route 1 Haneda Line=40; E14;14 / 京葉道路 / Keiyo Expressway=35; 5 / 首都高速5号池袋線 / Route 5 Ikebukuro Line=30; C1 / 首都高速都心環状線 / Shuto Expressway Inner Circular Route=29; 3 / 首都高速3号渋谷線 / Route 3 Shibuya Line=27; 6 / 首都高速6号向島線 / Shuto Expressway Route 6 Mukojima Line=24; 6 / 首都高速6号三郷線 / Shuto Expressway Route 6 Misato Line=19; 2 / 首都高速2号目黒線 / Route 2 Meguro Line=15; 7 / 首都高速7号小松川線 / Shuto Expressway Route 7 Komatsugawa Line=15; K6 / 首都高速神奈川6号川崎線 / Kanagawa Route 6 Kawasaki Line=14; E6 / 常磐自動車道 / Joban Expressway=12; S1 / 首都高速川口線 / Shuto Expressway Kawaguchi Line=11; 11 / 首都高速11号台場線 / Daiba Route=10; 9 / 首都高速9号深川線 / Shuto Expressway Route 9 Fukagawa Line=10; E51 / 東関東自動車道 / Higashi-Kanto Expressway=10; 1 / 首都高速1号上野線 / Route 1 Ueno Line=9; K7 / 首都高速神奈川7号横浜北線 / Route Kanagawa 7 Yokohama=9; C1 / 首都高速都心環状線 / Inner Circular Route=8; K7 / 首都高速神奈川7号横浜北西線 / None=8
+  oneway (333417): -=278593; yes=44760; no=9965; -1=83; alternating=9; reversible=7
+  rail node (15311): switch=4936; stop=2096; level_crossing=1938; subway_entrance=1605; buffer_stop=1368; crossing=1071; train_station_entrance=931; station=867; railway_crossing=236; signal=69; tram_stop=59; milestone=51; tram_crossing=38; wash=11; tram_level_crossing=10; halt=5; yard=5; separate=5; owner_change=4; platform=2; yes=1; junction=1; ticket_gate=1; rail=1
+  rail service (14078): -=9388; yard=2994; siding=1187; crossover=414; spur=95
+  rail tunnel/bridge (14078): rail ground=6200; rail bridge=3376; platform ground=989; subway tunnel=914; rail tunnel=732; subway ground=585; subway bridge=328; platform tunnel=289; disused ground=96; light_rail bridge=71; light_rail ground=60; platform_edge ground=57; tram ground=50; abandoned ground=47; monorail bridge=42; monorail ground=37; disused bridge=36; construction tunnel=27; razed ground=25; construction ground=16; narrow_gauge ground=15; narrow_gauge bridge=15; monorail tunnel=10; platform bridge=10; miniature ground=9; narrow_gauge tunnel=8; razed bridge=6; construction bridge=5
+  rail way (14107): rail=10308; subway=1827; platform=1315; disused=134; light_rail=131; monorail=89; platform_edge=59; tram=54; abandoned=50; construction=48; narrow_gauge=38; razed=32; miniature=12; yard=2; turntable=2; station=2; proposed=1; funicular=1; halt=1; traverser=1
+  road kinds (333417): service=151033; residential=94042; unclassified=48786; tertiary=19582; primary=6610; secondary=4656; trunk=3398; motorway_link=1803; motorway=1023; primary_link=950; trunk_link=753; tertiary_link=410; secondary_link=353; living_street=18
+  tunnel (1646): yes=1359; building_passage=259; no=14; covered=8; passage=6
+  width (333417): -=329677; yh:WIDTH 3.0m〜5.5m=2386; has width=1004; yh:WIDTH 1.5m〜3.0m=246; yh:WIDTH 5.5m〜13.0m=98; yh:WIDTH 13.0m以上=3; yh:WIDTH 1.5m未満=2; yh:WIDTH 5.5m〜13.0m; 3.0m〜5.5m=1
+  other keys: cycleway:both=5718; cycleway:left=2658; cycleway:both:lane=1034; turn:lanes=965; cycleway:lane=964; cycleway=935; destination=781; cycleway:left:lane=573; turn:lanes:backward=258; destination:ref=244; cycleway:right=236; turn:lanes:forward=236; parking:both=235; destination:forward=216; destination:backward=188; parking:both:restriction=173; destination:en=150; destination:lanes=101; cycleway:left:segregated=52; cycleway:right:oneway=51; parking:lane:both=35; destination:lang:en:lanes=30; cycleway:left:oneway=26; parking:left=23; cycleway:both:segregated=19; parking:left:restriction=19; parking:condition:both:maxstay=16; parking:condition:left=16; destination:ref:lanes=15; parking:condition:both=15; cycleway:left:separation:right=15; parking:lane:left=14; destination:lang:en=13; parking:lane:side=13; parking:condition:both:time_interval=11; destination:lang:en:forward=10; cycleway:both:oneway=10; parking:right=8; parking:lane:both:conditional=6; destination:lanes:forward=5; parking:condition:left:time_interval=5; parking=5; destination:lang:en:backward=5; turn:lanes:conditional=5; destination:lang:en:lanes:forward=4
+total 12732
+-rw-r--r-- 1 runner runner 13021941 Jan  2 12:21 japan-tokyo-test.osm.pbf
+-rw-r--r-- 1 runner runner    11376 Jan  2 12:21 survey.txt
