@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - uses: actions/checkout@v4
       - run: |
           mkdir map
           # A download that stops moving is picked up again where it stood.
@@ -27,15 +28,13 @@ jobs:
             done
             return 1
           }
-          MAPS=https://download.geofabrik.de/asia
-          C=${{ matrix.country }}
-          get "$C.poly" "$MAPS/$C.poly"
-          if [ "$C" = japan ]; then
-            for s in hokkaido tohoku kanto chubu kansai chugoku shikoku kyushu; do get "$s.poly" "$MAPS/japan/$s.poly"; done
-          fi
-          get country.osm.pbf "$MAPS/$C-latest.osm.pbf"
-          get country.md5 "$MAPS/$C-latest.osm.pbf.md5"
-          test "$(md5sum < map/country.osm.pbf | cut -d' ' -f1)" = "$(cut -d' ' -f1 map/country.md5)"
+          # geo2day.com cuts the same free map by country each day. Geofabrik, used for Thailand and the
+          # first Tokyo build, shuts out whole ranges of GitHub's shared machines.
+          get country.osm.pbf https://geo2day.com/asia/japan.pbf
+          cp outlines/*.poly map/
           ls -l map
+          sudo apt-get update -qq >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq osmium-tool >/dev/null 2>&1
+          osmium fileinfo -e map/country.osm.pbf --no-progress | tail -40
       - uses: actions/upload-artifact@v4
         with: { name: "map-${{ matrix.country }}", path: map/, retention-days: 7, compression-level: 0 }

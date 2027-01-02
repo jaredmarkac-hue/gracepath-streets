@@ -23,6 +23,7 @@ jobs:
       country: ${{ steps.list.outputs.country }}
       run: ${{ steps.list.outputs.run }}
       sea: ${{ steps.list.outputs.sea }}
+      home: ${{ steps.list.outputs.home }}
       names: ${{ steps.list.outputs.names }}
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +37,7 @@ jobs:
           print("country=" + country)
           print("run=" + run)
           print("sea=" + sea)
+          print("home=" + ("yes" if any("check-home" in l for l in open("build-asia.txt")) else "no"))
           print("sets=" + " ".join(s for s, _ in sets))
           print("names=" + json.dumps([s for s, _ in sets]))
           print("matrix=" + json.dumps({"include": [{"set": s, "share": i, "shares": n} for s, n in sets for i in range(n)]}))
@@ -98,6 +100,9 @@ jobs:
         if: always()
         with: { name: "log-0-cut-${{ matrix.set }}", path: fetch.log, retention-days: 3 }
   home:
+    # Only when build-asia.txt asks for it: needed after a change to the reader, and not otherwise.
+    needs: list
+    if: needs.list.outputs.home == 'yes'
     # The same American streets through the reader the published packs were made with and through this one.
     runs-on: ubuntu-latest
     timeout-minutes: 40

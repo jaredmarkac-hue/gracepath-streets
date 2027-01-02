@@ -29,5 +29,5 @@ buildings and place names without waiting on a map server.
 
 Map data from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, made
 available under the Open Database License (ODbL). The packs are a database made from it and
-are offered under the same license. Extracts are downloaded from Geofabrik, and the sea from
+are offered under the same license. Extracts are downloaded from Geofabrik (Japan's from geo2day.com), and the sea from
 osmdata.openstreetmap.de, which works it out from OpenStreetMap's coastline.
