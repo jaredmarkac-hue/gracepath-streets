@@ -1,11 +1,13 @@
-# Looks at how the free map is written in Japan and Thailand, and cuts two small test areas.
-# It publishes nothing. Runs only when a branch named build/asia-survey... is pushed.
+# Looks at how the free map is written in Japan and Thailand, and cuts two small test areas, from the
+# pieces another build already downloaded. It publishes nothing.
+# Runs only when a branch named build/asia-survey... is pushed.
 name: Survey Japan and Thailand (no release)
 on:
   push:
     branches: ["build/asia-survey**"]
 permissions:
   contents: write
+  actions: read
 jobs:
   survey:
     runs-on: ubuntu-latest
@@ -13,27 +15,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch, count, cut
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p /tmp/s && {
           sudo apt-get update -qq >/dev/null 2>&1 || true
           sudo apt-get install -y -qq osmium-tool >/dev/null 2>&1
           python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet osmium
-          get() { curl -sSL --fail --retry 8 --retry-delay 30 --retry-all-errors -o "$1" "$2"; }
-          M=https://download.geofabrik.de/asia
-          get kanto.osm.pbf $M/japan/kanto-latest.osm.pbf &
-          get thailand.osm.pbf $M/thailand-latest.osm.pbf &
-          wait
-          for r in japan thailand; do get /tmp/s/$r.poly $M/$r.poly; done
-          for r in hokkaido tohoku kanto chubu kansai chugoku shikoku kyushu; do get /tmp/s/$r.poly $M/japan/$r.poly; curl -sIL $M/japan/$r-latest.osm.pbf | grep -i '^content-length' | tail -1 | sed "s/^/$r /"; done
-          for u in $M/japan-latest.osm.pbf $M/thailand-latest.osm.pbf; do curl -sIL $u | grep -iE '^(content-length|last-modified)' | tail -2; done
-          ls -l *.pbf
-          osmium extract -b 139.25,35.25,140.25,36.0 kanto.osm.pbf -o tokyo.osm.pbf --no-progress
-          osmium extract -b 100.25,13.5,100.9,14.0 thailand.osm.pbf -o bangkok.osm.pbf --no-progress
-          ls -l tokyo.osm.pbf bangkok.osm.pbf
-          /tmp/venv/bin/python tools/survey.py tokyo.osm.pbf Tokyo
-          /tmp/venv/bin/python tools/survey.py bangkok.osm.pbf Bangkok
-          osmium extract -b 139.68,35.64,139.78,35.71 tokyo.osm.pbf -o /tmp/s/tokyo-test.osm.pbf --no-progress
-          osmium extract -b 100.49,13.71,100.58,13.78 bangkok.osm.pbf -o /tmp/s/bangkok-test.osm.pbf --no-progress
+          while read -r RUN SET BOX TEST; do
+            rm -rf got && gh run download "$RUN" --name region-all --dir got < /dev/null
+            ls -l "got/$SET"
+            osmium extract -b "$BOX" "got/$SET/streets.osm.pbf" -o town.osm.pbf --overwrite --no-progress
+            ls -l town.osm.pbf
+            /tmp/venv/bin/python tools/survey.py town.osm.pbf "$SET"
+            osmium extract -b "$TEST" town.osm.pbf -o "/tmp/s/$SET-test.osm.pbf" --no-progress
+          done < survey.txt
           ls -l /tmp/s
           } 2>&1 | tee /tmp/s/survey.txt
           rm -rf survey && mv /tmp/s survey
