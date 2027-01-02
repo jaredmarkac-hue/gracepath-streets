@@ -1,5 +1,5 @@
 # Puts packs that build-asia.yml made and checked into new releases, one per set ("japan-tokyo-1").
-# publish-asia.txt says which sets, and which build run each one's packs come from.
+# publish-asia.txt says which sets, which build run each one's packs come from, and any areas to leave out.
 # It adds releases only. A set whose list is already up is left alone, and no other release is
 # touched. Stopped halfway, it can be run again: it goes on from the files that are missing.
 # Runs only when a branch named publish/asia... is pushed.
@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           printf 'Street packs for the GracePath app, one per quarter degree.\n\nMap data from OpenStreetMap contributors, under the Open Database License (ODbL). The sea comes from the coastline worked out by osmdata.openstreetmap.de.\n' > notes.md
-          grep -v '^#' publish-asia.txt | while read -r SET RUN; do
+          grep -v '^#' publish-asia.txt | while read -r SET RUN OUT; do
             [ -n "$SET" ] || continue
             TAG="$SET-1"
             if curl -sSL --fail -o /dev/null "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/packs.json"; then
@@ -32,6 +32,7 @@ jobs:
             gh run download "$RUN" --pattern "packs-$SET-*" --dir got < /dev/null
             for part in got/*; do cp -r "$part"/. all/; done
             rm -rf got
+            for a in $OUT; do rm "all/$SET/$a.pack"; done
             # The list that was checked, kept on this branch: every pack in it has to be here, at its size.
             python3 tools/west_ready.py "all/$SET" "checked/$SET/packs.json" > want.txt
             TITLE=$(python3 -c "print('$SET'.replace('-', ' ').title())")

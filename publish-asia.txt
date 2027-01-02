@@ -1,0 +1,15 @@
+# set, the build run its checked packs come from, and areas to leave out (two bits of another country's coast)
+japan-tokyo 53299923222
+thailand-bangkok 53297361250
+japan-hiroshima 53301524264
+japan-kansai 53301524264
+japan-chubu 53301524264
+japan-kanto 53301524264
+japan-chugoku 53301524264
+japan-kyushu 53301524264
+japan-shikoku 53301524264
+japan-tohoku 53301524264
+japan-hokkaido 53301524264 138_514 138_515
+thailand-north 53297361250
+thailand-south 53297361250
+thailand-east 53297361250

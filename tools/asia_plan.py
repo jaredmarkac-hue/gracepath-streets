@@ -102,7 +102,10 @@ def main():
                 continue
             best = next((n for n, (a0, a1, b0, b1) in FIRST[country].items() if a0 <= ca <= a1 and b0 <= cb <= b1), None)
             if best is None and country == "japan":
-                best = max(regions, key=lambda n: shapely.contains_xy(regions[n], lng, lat).sum())
+                count = {n: int(shapely.contains_xy(r, lng, lat).sum()) for n, r in regions.items()}
+                best = max(count, key=count.get)
+                if count[best] == 0:
+                    continue   # a corner of the country's wide box with somebody else's coast in it
             elif best is None:
                 best = next(n for n, rule in THAILAND.items() if rule(ca, cb))
             if best in only:

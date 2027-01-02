@@ -1,178 +1,347 @@
-Build of 093fb586e1745c65a79a9b55210f5fa91213d5d8, run 52459069020
-download: success, states: success
-oregon: 496 packs, 139.1 MB in all, middle one 0.11 MB, biggest 10.5 MB (181_-491), rows 167 to 184, columns -499 to -467
-washington: 384 packs, 223.1 MB in all, middle one 0.18 MB, biggest 13.9 MB (182_-491), rows 182 to 196, columns -500 to -469
-idaho: 415 packs, 83.2 MB in all, middle one 0.11 MB, biggest 7.0 MB (174_-466), rows 167 to 196, columns -469 to -445
-montana: 760 packs, 79.9 MB in all, middle one 0.07 MB, biggest 1.9 MB (187_-457), rows 178 to 196, columns -464 to -417
-wyoming: 460 packs, 65.4 MB in all, middle one 0.09 MB, biggest 2.0 MB (164_-420), rows 163 to 179, columns -445 to -417
-colorado: 476 packs, 186.1 MB in all, middle one 0.16 MB, biggest 19.4 MB (158_-420), rows 147 to 164, columns -437 to -409
-new-mexico: 534 packs, 95.3 MB in all, middle one 0.10 MB, biggest 10.3 MB (140_-427), rows 125 to 147, columns -437 to -413
-oregon has: buildings 1457168, places 37265, lights 3821, stop signs 12981, cameras 524, trees 106959, water pieces 70279, speed limits on 88191 of 654888 road pieces, home streets 73970 km, tiles of home streets 20047, almost no houses drawn in 55% of them
-washington has: buildings 2944384, places 89868, lights 10610, stop signs 26678, cameras 2341, trees 192140, water pieces 108514, speed limits on 245132 of 1102966 road pieces, home streets 110088 km, tiles of home streets 37940, almost no houses drawn in 47% of them
-idaho has: buildings 564632, places 16129, lights 1471, stop signs 3118, cameras 497, trees 25014, water pieces 38618, speed limits on 39777 of 535050 road pieces, home streets 90778 km, tiles of home streets 26189, almost no houses drawn in 79% of them
-montana has: buildings 430735, places 15385, lights 961, stop signs 964, cameras 87, trees 52481, water pieces 76712, speed limits on 28314 of 514359 road pieces, home streets 115906 km, tiles of home streets 34886, almost no houses drawn in 89% of them
-wyoming has: buildings 328386, places 5971, lights 519, stop signs 1986, cameras 73, trees 42903, water pieces 39443, speed limits on 30210 of 322674 road pieces, home streets 49760 km, tiles of home streets 10923, almost no houses drawn in 72% of them
-colorado has: buildings 1790209, places 55044, lights 13158, stop signs 31714, cameras 2792, trees 611854, water pieces 78993, speed limits on 138852 of 925979 road pieces, home streets 120321 km, tiles of home streets 44200, almost no houses drawn in 67% of them
-new-mexico has: buildings 558256, places 21588, lights 3436, stop signs 2839, cameras 1136, trees 54761, water pieces 16234, speed limits on 51649 of 736270 road pieces, home streets 125926 km, tiles of home streets 40827, almost no houses drawn in 87% of them
-areas with nothing on the map at all, so no pack: 237 of 3762
-beside the new areas, 166_-498 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-499 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-500 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-501 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-502 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-503 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-504 has 1400 covered tiles and no pack anywhere
-published areas beside the new ones: 109 looked at, 16400 tiles in no pack
-big roads followed across a state line: 88 run on, 1 do not
-  arizona to new-mexico 12; california to oregon 4; colorado to new-mexico 5; colorado to utah 2; colorado to wyoming 4; idaho to montana 7; idaho to nevada 1; idaho to oregon 4; idaho to utah 3; idaho to washington 22; idaho to wyoming 3; montana to wyoming 3; nevada to oregon 2; oregon to washington 14; utah to wyoming 2
-  I-10: arizona to new-mexico at 32.225, -109.050
-  I-40: arizona to new-mexico at 35.365, -109.045
-  I-5: california to oregon at 41.990, -122.610
-  I-25: colorado to new-mexico at 36.990, -104.485
-  I-70: colorado to utah at 39.190, -109.055
-  I-25: colorado to wyoming at 40.990, -104.910
-  I-15: idaho to montana at 44.555, -112.315
-  I-90: idaho to montana at 47.445, -115.695
-  I-84: idaho to oregon at 43.990, -116.935
-  I-15: idaho to utah at 41.990, -112.200
-  I-84: idaho to utah at 41.990, -112.830
-  I-90: idaho to washington at 47.695, -117.040
-  I-90: montana to wyoming at 44.995, -107.300
-  I-205: oregon to washington at 45.590, -122.550
-  I-5: oregon to washington at 45.615, -122.675
-  I-84: oregon to washington at 45.695, -121.385
-  I-80: utah to wyoming at 41.245, -111.045
-  BROKEN oregon to washington, I-84 near 45.695, -121.385
-Portland, oregon: area 182_-491 in washington, 13.9 MB; within 2 miles: buildings 20536, places 3381, lights 859, stop signs 1141, cameras 10, trees 3167, water pieces 71, speed limits on 6187 of 8150 road pieces, home streets 294 km, tiles of home streets 118, almost no houses drawn in 1% of them; streets: SW Naito Pkwy, SW 5th Ave, W Burnside St, SW 6th Ave, SW 1st Ave, Southwest Broadway
-Bend, oregon: area 176_-486 in oregon, 2.3 MB; within 2 miles: buildings 15030, places 1251, lights 38, stop signs 221, cameras 0, trees 857, water pieces 55, speed limits on 2575 of 4100 road pieces, home streets 290 km, tiles of home streets 147, almost no houses drawn in 14% of them; streets: Bend Pkwy, NW Newport Ave, NW Wall St, SW Industrial Way, SW Bond St, NW Franklin Ave
-Joseph, oregon: area 181_-469 in oregon, 0.2 MB; within 2 miles: buildings 109, places 46, lights 0, stop signs 2, cameras 0, trees 9, water pieces 17, speed limits on 10 of 330 road pieces, home streets 44 km, tiles of home streets 19, almost no houses drawn in 79% of them; streets: Wallowa Lake Hwy, W McCully Ave, E 4th St, N Main St, S Main St, Barton Heights Rd
-Government Camp, oregon: area 181_-488 in oregon, 0.2 MB; within 2 miles: buildings 372, places 27, lights 0, stop signs 10, cameras 0, trees 0, water pieces 13, speed limits on 43 of 211 road pieces, home streets 18 km, tiles of home streets 8, almost no houses drawn in 50% of them; streets: Mount Hood Hwy, E Government Camp Loop, E Multorpor Rd, E Wyeast Trl, E Steel Ln, E Alpen Way
-Cannon Beach, oregon: area 183_-496 in oregon, 0.5 MB; within 2 miles: buildings 972, places 155, lights 0, stop signs 93, cameras 0, trees 20, water pieces 178, speed limits on 178 of 538 road pieces, home streets 37 km, tiles of home streets 17, almost no houses drawn in 41% of them; streets: Oregon Coast Hwy, S Hemlock St, E Sunset Blvd, Pacific St, Fir St, N Larch St
-Seattle, washington: area 190_-490 in washington, 12.2 MB; within 2 miles: buildings 21691, places 4836, lights 601, stop signs 310, cameras 6, trees 7731, water pieces 82, speed limits on 5862 of 7616 road pieces, home streets 233 km, tiles of home streets 99, almost no houses drawn in 0% of them; streets: Boren Ave, I-5, 5th Ave, Madison St, Broadway, 4th Ave
-Spokane, washington: area 190_-470 in washington, 5.9 MB; within 2 miles: buildings 25170, places 1324, lights 213, stop signs 101, cameras 4, trees 1782, water pieces 70, speed limits on 1779 of 5536 road pieces, home streets 318 km, tiles of home streets 136, almost no houses drawn in 0% of them; streets: W Riverside Ave, W Boone Ave, W 7th Ave, S Maple St, S Lincoln St, W Main Ave
-Winthrop, washington: area 193_-481 in washington, 0.4 MB; within 2 miles: buildings 1812, places 90, lights 0, stop signs 3, cameras 0, trees 30, water pieces 49, speed limits on 41 of 562 road pieces, home streets 65 km, tiles of home streets 29, almost no houses drawn in 31% of them; streets: Highway 20, Riverside Ave, White Ave, Bluff St, Greenwood Rd, Castle Ave
-Chelan, washington: area 191_-481 in washington, 0.9 MB; within 2 miles: buildings 2679, places 138, lights 2, stop signs 27, cameras 4, trees 97, water pieces 31, speed limits on 36 of 827 road pieces, home streets 69 km, tiles of home streets 32, almost no houses drawn in 9% of them; streets: E Johnson Ave, W Noseeum, N Bradley St, W Woodin Ave, W Manson Hwy, E Woodin Ave
-Leavenworth, washington: area 190_-483 in washington, 0.8 MB; within 2 miles: buildings 3616, places 295, lights 4, stop signs 57, cameras 2, trees 315, water pieces 70, speed limits on 135 of 740 road pieces, home streets 62 km, tiles of home streets 32, almost no houses drawn in 19% of them; streets: US 2, Ski Hill Dr, Commercial St, Mine St, E Leavenworth Rd, 9th St
-Boise, idaho: area 174_-465 in idaho, 2.6 MB; within 2 miles: buildings 23683, places 907, lights 178, stop signs 253, cameras 0, trees 1299, water pieces 82, speed limits on 1150 of 4562 road pieces, home streets 302 km, tiles of home streets 130, almost no houses drawn in 0% of them; streets: W Fort St, S Capitol Blvd, S Broadway Ave, W Main St, W State St, N 15th St
-Salmon, idaho: area 180_-456 in idaho, 0.3 MB; within 2 miles: buildings 3157, places 78, lights 2, stop signs 0, cameras 0, trees 564, water pieces 53, speed limits on 0 of 721 road pieces, home streets 96 km, tiles of home streets 45, almost no houses drawn in 11% of them; streets: Salmon River Scenic Byway, Courthouse Dr, S Daisy St, Main St, Monroe St, N Saint Charles St
-Coeur d'Alene, idaho: area 190_-468 in idaho, 1.9 MB; within 2 miles: buildings 4842, places 796, lights 110, stop signs 95, cameras 9, trees 366, water pieces 109, speed limits on 276 of 2913 road pieces, home streets 166 km, tiles of home streets 69, almost no houses drawn in 30% of them; streets: Northwest Blvd, N Government Way, N 3rd St, Sherman Ave, N 4th St, W Hubbard Ave
-McCall, idaho: area 179_-465 in idaho, 0.5 MB; within 2 miles: buildings 2217, places 106, lights 2, stop signs 1, cameras 0, trees 118, water pieces 100, speed limits on 37 of 954 road pieces, home streets 113 km, tiles of home streets 58, almost no houses drawn in 52% of them; streets: E Lake St, Davis Ave, N 3rd St, Park St, Greystone Dr, N Samson Trl
-Billings, montana: area 183_-435 in montana, 1.8 MB; within 2 miles: buildings 15206, places 516, lights 107, stop signs 52, cameras 24, trees 159, water pieces 37, speed limits on 254 of 2468 road pieces, home streets 165 km, tiles of home streets 84, almost no houses drawn in 0% of them; streets: N 27th St, S 27th St, 2nd Ave N, 1st Ave S, 3rd Ave N, 1st Ave N
-Choteau, montana: area 191_-449 in montana, 0.1 MB; within 2 miles: buildings 235, places 75, lights 0, stop signs 7, cameras 0, trees 4, water pieces 2, speed limits on 37 of 460 road pieces, home streets 56 km, tiles of home streets 20, almost no houses drawn in 85% of them; streets: Main Ave S, W Division St, 1st St SW, 2nd St NE, 1st St NE, 4th Ave SW
-Polson, montana: area 190_-457 in montana, 0.4 MB; within 2 miles: buildings 929, places 52, lights 3, stop signs 1, cameras 3, trees 10, water pieces 95, speed limits on 20 of 660 road pieces, home streets 79 km, tiles of home streets 39, almost no houses drawn in 62% of them; streets: Main St, 12th Ave E, 14th Ave E, 13th Ave E, 1st St E, 2nd St E
-Whitefish, montana: area 193_-458 in montana, 0.8 MB; within 2 miles: buildings 4327, places 198, lights 8, stop signs 4, cameras 0, trees 328, water pieces 83, speed limits on 121 of 1301 road pieces, home streets 110 km, tiles of home streets 63, almost no houses drawn in 25% of them; streets: Baker Ave, Spokane Ave, Edgewood Pl, E 2nd St, Park Ave, Railway St
-Cheyenne, wyoming: area 164_-420 in wyoming, 2.0 MB; within 2 miles: buildings 14128, places 493, lights 130, stop signs 149, cameras 16, trees 1215, water pieces 23, speed limits on 186 of 4252 road pieces, home streets 193 km, tiles of home streets 88, almost no houses drawn in 2% of them; streets: Carey Ave, Pioneer Ave, Thomes Ave, Warren Ave, Evans Ave, Central Ave
-Lusk, wyoming: area 171_-418 in wyoming, 0.1 MB; within 2 miles: buildings 1808, places 39, lights 2, stop signs 0, cameras 2, trees 494, water pieces 4, speed limits on 28 of 384 road pieces, home streets 43 km, tiles of home streets 16, almost no houses drawn in 12% of them; streets: S Main St, US Highway 20, E 3rd St, S Diamond Ave, S Oak St, 3rd Ave
-Jackson, wyoming: area 173_-444 in wyoming, 0.7 MB; within 2 miles: buildings 3328, places 311, lights 16, stop signs 25, cameras 26, trees 1, water pieces 32, speed limits on 134 of 957 road pieces, home streets 61 km, tiles of home streets 34, almost no houses drawn in 15% of them; streets: Saddle Butte Dr, W Broadway Ave, Flat Creek Dr, N Cache St, Snow King Loop, Pine Dr
-Old Faithful, wyoming: area 177_-444 in wyoming, 0.3 MB; within 2 miles: buildings 185, places 30, lights 0, stop signs 1, cameras 0, trees 124, water pieces 73, speed limits on 67 of 174 road pieces, home streets 1 km, tiles of home streets 0, almost no houses drawn in 0% of them; streets: Old Faithful Rd, Grand Loop Rd, Geyser Ave, Pyramid Rd
-Denver, colorado: area 158_-420 in colorado, 19.4 MB; within 2 miles: buildings 41108, places 4172, lights 799, stop signs 1418, cameras 23, trees 52398, water pieces 100, speed limits on 2579 of 9824 road pieces, home streets 281 km, tiles of home streets 135, almost no houses drawn in 0% of them; streets: N Speer Blvd, W Colfax Ave, North Broadway, N Lincoln St, 16th St, Bannock St
-Lamar, colorado: area 152_-411 in colorado, 0.4 MB; within 2 miles: buildings 887, places 219, lights 16, stop signs 56, cameras 0, trees 277, water pieces 87, speed limits on 256 of 1149 road pieces, home streets 109 km, tiles of home streets 43, almost no houses drawn in 58% of them; streets: S Main St, N Main St, S 13th St, W Olive St, S 5th St, Willow Valley
-Grand Lake, colorado: area 161_-424 in colorado, 0.2 MB; within 2 miles: buildings 1686, places 49, lights 0, stop signs 21, cameras 1, trees 0, water pieces 68, speed limits on 38 of 437 road pieces, home streets 45 km, tiles of home streets 27, almost no houses drawn in 0% of them; streets: Grand Ave, Lake Ave, W Portal Rd, Park Ave, Mountain Ave, Trail Ridge Rd
-Dillon, colorado: area 158_-425 in colorado, 1.0 MB; within 2 miles: buildings 481, places 125, lights 23, stop signs 12, cameras 11, trees 25, water pieces 89, speed limits on 216 of 839 road pieces, home streets 57 km, tiles of home streets 28, almost no houses drawn in 64% of them; streets: I-70, Lake Dillon Dr, La Bonte St, N Dillon Dam Rd, Tenderfoot St, Straight Creek Dr
-Durango, colorado: area 149_-432 in colorado, 0.7 MB; within 2 miles: buildings 5626, places 267, lights 40, stop signs 3, cameras 16, trees 543, water pieces 48, speed limits on 840 of 1222 road pieces, home streets 92 km, tiles of home streets 41, almost no houses drawn in 2% of them; streets: Camino del Rio, W College Dr, E 3rd Ave, Main Ave, W U.S. Highway 160, E 2nd Ave
-Albuquerque, new-mexico: area 140_-427 in new-mexico, 10.3 MB; within 2 miles: buildings 18974, places 1121, lights 332, stop signs 145, cameras 56, trees 1505, water pieces 47, speed limits on 1542 of 7229 road pieces, home streets 250 km, tiles of home streets 125, almost no houses drawn in 0% of them; streets: Central Ave NW, 8th St SW, Broadway Blvd NE, Lomas Blvd NW, Broadway Blvd SE, 2nd St NW
-Tucumcari, new-mexico: area 140_-415 in new-mexico, 0.2 MB; within 2 miles: buildings 1761, places 129, lights 5, stop signs 8, cameras 1, trees 912, water pieces 18, speed limits on 61 of 1126 road pieces, home streets 102 km, tiles of home streets 40, almost no houses drawn in 52% of them; streets: S 1st St, E Main St, S 4th St, S Rock Island St, E Smith Ave, E Tucumcari Blvd
-Elephant Butte, new-mexico: area 132_-429 in new-mexico, 0.3 MB; within 2 miles: buildings 228, places 42, lights 4, stop signs 1, cameras 0, trees 0, water pieces 59, speed limits on 613 of 835 road pieces, home streets 92 km, tiles of home streets 44, almost no houses drawn in 89% of them; streets: Lakeshore Rd, Warm Springs Blvd, San Andres Dr, San Mateo Ave, Turtleback Pkwy, Country Club Blvd
-Red River, new-mexico: area 146_-422 in new-mexico, 0.3 MB; within 2 miles: buildings 560, places 55, lights 0, stop signs 1, cameras 3, trees 3, water pieces 9, speed limits on 0 of 245 road pieces, home streets 23 km, tiles of home streets 11, almost no houses drawn in 27% of them; streets: Main St, High St, Pioneer Creek Rd, Oro Fino St, Caribel Trl, Tenderfoot Trl
-area packs: 1, all together 1.3 MB, biggest 1.3 MB (0_0)
-area packs: 1, all together 0.8 MB, biggest 0.8 MB (0_0)
-area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
-area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 1.4 MB, biggest 1.4 MB (0_0)
+Build of 4556421964978be18caa0098a775c2582181cb83, run 53299923222
+map: success, home: failure, packs: success
+HOME not checked
+japan-tokyo: 44 packs, 331.7 MB in all, middle one 2.82 MB, biggest 63.4 MB, rows 140 to 144, columns 554 to 563 (south 35.00, west 138.50, north 36.25, east 141.00)
+the biggest: 142_558 63.4 MB, 143_558 31.0 MB, 143_559 24.8 MB, 143_557 24.1 MB, 141_558 24.0 MB, 141_557 21.1 MB, 142_557 20.8 MB, 142_559 16.6 MB, 140_555 9.1 MB, 142_560 8.7 MB
+all of it: buildings 7538754 (26% with a known height, 1839 over 60 m), most in one tile 2003; streets 192772 km, main roads 44791 km: one-way 25%, lane count 58%, limit 44%, name or number 61%, English or a number 56%; named streets in English letters 64%; elevated 3089 km, of them 1057 km two levels up or more; tunnel pieces 6818; places 301094 (40% English letters); lights 65007 (35% with a crossing name), stop signs 62675; railways 7126 km (26% elevated), stations 1926 (99% English letters), level crossings 7781; water 42333, trees 143953, foot bridges 21746, driveways 31938
+what weighs: buildings 71%, roads 17%, areas 7%, places 3%, spots 1%, rails 0%, drives 0%, trees 0%, overs 0%, tunnels 0%, stations 0%, crossings 0%
+the heaviest tiles, opened: 7132_27929 in 142_558 0.3 MB, 7145_27964 in 142_559 0.3 MB, 7153_27956 in 143_559 0.2 MB, 7162_27882 in 143_557 0.2 MB
+areas with nothing on the map, so no pack: 0 ()
+drive, a day in the middle of Tokyo: 2 areas, 80.0 MB (142_558 63.4, 142_559 16.6)
+drive, Narita to Shinjuku: 5 areas, 94.7 MB (143_561 3.0, 142_561 2.9, 142_560 8.7, 142_559 16.6, 142_558 63.4)
+drive, Haneda to Shibuya: 2 areas, 80.0 MB (142_559 16.6, 142_558 63.4)
+drive, Shinjuku to Mount Fuji's lakes: 5 areas, 91.7 MB (142_558 63.4, 142_557 20.8, 142_556 1.9, 142_555 2.2, 141_555 3.4)
+drive, Shinjuku to Kamakura: 2 areas, 87.4 MB (142_558 63.4, 141_558 24.0)
+Shinjuku (7138_27939): buildings 57873 (38% with a known height, 144 over 60 m), most in one tile 1858; streets 577 km, main roads 153 km: one-way 66%, lane count 76%, limit 70%, name or number 86%, English or a number 84%; named streets in English letters 87%; elevated 16 km, of them 13 km two levels up or more; tunnel pieces 69; places 6207 (55% English letters); lights 594 (46% with a crossing name), stop signs 410; railways 60 km (16% elevated), stations 40 (100% English letters), level crossings 33; water 92, trees 1789, foot bridges 156, driveways 126
+    streets: Koshu-kaido [甲州街道], Ome-kaido [青梅街道], Koen-dori Pkwy. [公園通り], Higashi-dori [東通り], Gijido-dori [議事堂通り], Tocho-dori [都庁通り], 四谷角筈線 [-], Chuo-dori [中央通り]
+    stations: Nishi-shinjuku [西新宿], Seibu-Shinjuku [西武新宿], Shinjuku [新宿], Shinjuku-nishiguchi [新宿西口], Shinjuku-sanchome [新宿三丁目], Shinsen-Shinjuku [新線新宿], Tochomae [都庁前]
+    tallest [243, 235, 225] m
+area packs: 1, all together 2.2 MB, biggest 2.2 MB (0_0)
+Shibuya (7131_27940): buildings 46307 (13% with a known height, 80 over 60 m), most in one tile 1326; streets 557 km, main roads 159 km: one-way 63%, lane count 85%, limit 68%, name or number 85%, English or a number 79%; named streets in English letters 80%; elevated 21 km, of them 14 km two levels up or more; tunnel pieces 94; places 5932 (71% English letters); lights 568 (40% with a crossing name), stop signs 639; railways 29 km (23% elevated), stations 22 (100% English letters), level crossings 16; water 51, trees 2296, foot bridges 209, driveways 120
+    streets: Jingu-dori [神宮通り], Meiji-dori [明治通り], Dogen-zaka St [道玄坂], Roppongi-dori [六本木通り], Tamagawa-dori [玉川通り], 3 [首都高速3号渋谷線], Hachiman-dori [八幡通り], 渋谷区特別区道1076号線（補助18号線） [-]
+    stations: Shibuya [渋谷]
+    tallest [230, 184, 182] m
+area packs: 1, all together 1.9 MB, biggest 1.9 MB (0_0)
+Tokyo Station (7136_27953): buildings 33841 (15% with a known height, 283 over 60 m), most in one tile 1589; streets 627 km, main roads 260 km: one-way 77%, lane count 73%, limit 48%, name or number 85%, English or a number 83%; named streets in English letters 96%; elevated 47 km, of them 35 km two levels up or more; tunnel pieces 87; places 11424 (59% English letters); lights 1229 (36% with a crossing name), stop signs 1049; railways 69 km (50% elevated), stations 70 (100% English letters), level crossings 0; water 155, trees 3046, foot bridges 301, driveways 86
+    streets: Sotobori-dori [外堀通り], Chuo-dori [中央通り], Eitai-dori [永代通り], Showa-dori [昭和通り], Marunouchi-Muromachi Line [丸の内室町線], Kajibashi-dori [鍛冶橋通り], Yaesu-dori [八重洲通り], Edo-dori [江戸通り]
+    stations: Hibiya [日比谷], Kyobashi [京橋], Mitsukoshimae [三越前], Nihombashi [日本橋], Nijubashimae 'Marunouchi' [二重橋前〈丸の内〉], Otemachi [大手町], Shin-Nihombashi [新日本橋], Takaracho [宝町]
+    tallest [250, 240, 212] m
+area packs: 1, all together 1.6 MB, biggest 1.6 MB (0_0)
+Ginza (7134_27953): buildings 24128 (10% with a known height, 330 over 60 m), most in one tile 1117; streets 545 km, main roads 259 km: one-way 77%, lane count 66%, limit 42%, name or number 82%, English or a number 80%; named streets in English letters 95%; elevated 55 km, of them 40 km two levels up or more; tunnel pieces 83; places 6771 (64% English letters); lights 1059 (38% with a crossing name), stop signs 520; railways 58 km (45% elevated), stations 62 (100% English letters), level crossings 0; water 175, trees 1902, foot bridges 303, driveways 69
+    streets: Showa-dori [昭和通り], Harumi-dori [晴海通り], Sotobori-dori [外堀通り], Chuo-dori [中央通り], Kajibashi-dori [鍛冶橋通り], C1 [首都高速都心環状線], Tsukuda Ohashi-dori [佃大橋通り], Shin-ohashi-dori [新大橋通り]
+    stations: Ginza [銀座], Ginza-itchome [銀座一丁目], Hibiya [日比谷], Higashi-Ginza [東銀座], Kyobashi [京橋], Shintomicho [新富町], Takaracho [宝町], Tokyo [東京]
+    tallest [240, 216, 205] m
 area packs: 1, all together 1.2 MB, biggest 1.2 MB (0_0)
+Asakusa (7142_27959): buildings 75801 (27% with a known height, 36 over 60 m), most in one tile 1695; streets 730 km, main roads 226 km: one-way 58%, lane count 63%, limit 51%, name or number 76%, English or a number 74%; named streets in English letters 97%; elevated 34 km, of them 28 km two levels up or more; tunnel pieces 26; places 8732 (50% English letters); lights 1013 (43% with a crossing name), stop signs 2189; railways 58 km (42% elevated), stations 47 (94% English letters), level crossings 16; water 92, trees 1407, foot bridges 232, driveways 66
+    streets: Asakusa-dori [浅草通り], Edo-dori [江戸通り], Kokusai-dori [国際通り], Kototoi-dori [言問通り], Mitsume-dori [三ツ目通り], Namiki-dori [並木通り], Kaminarimon-dori [雷門通り], Umamichi-dori [馬道通り]
+    stations: Asakusa [浅草], Honjo-azumabashi [本所吾妻橋], Kuramae [蔵前], Tawaramachi [田原町], 寺務所 [-], 本堂 [-], 駐車場 [-]
+    tallest [134, 108, 99] m
+area packs: 1, all together 2.6 MB, biggest 2.6 MB (0_0)
+Haneda (7109_27955): buildings 1160 (21% with a known height, 2 over 60 m), most in one tile 141; streets 208 km, main roads 67 km: one-way 89%, lane count 70%, limit 77%, name or number 62%, English or a number 62%; named streets in English letters 91%; elevated 15 km, of them 7 km two levels up or more; tunnel pieces 63; places 148 (84% English letters); lights 49 (59% with a crossing name), stop signs 120; railways 10 km (31% elevated), stations 7 (86% English letters), level crossings 11; water 55, trees 97, foot bridges 31, driveways 24
+    streets: Kanpachi-dori [環八通り], Tokyo Wangan Rd [東京湾岸道路], B [首都高速湾岸線]
+    stations: Haneda Airport Terminal 1 [羽田空港第1ターミナル]
+    tallest [140, 78, 50] m
 area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
-area packs: 1, all together 0.3 MB, biggest 0.3 MB (0_0)
-area packs: 1, all together 1.0 MB, biggest 1.0 MB (0_0)
+Narita Airport (7154_28078): buildings 1181 (3% with a known height, 0 over 60 m), most in one tile 249; streets 180 km, main roads 54 km: one-way 50%, lane count 61%, limit 32%, name or number 42%, English or a number 42%; named streets in English letters 99%; elevated 10 km, of them 7 km two levels up or more; tunnel pieces 24; places 141 (86% English letters); lights 66 (35% with a crossing name), stop signs 8; railways 4 km (22% elevated), stations 4 (100% English letters), level crossings 0; water 21, trees 49, foot bridges 13, driveways 53
+    streets: Kuko Higashi-dori [空港東通り], Kuko Nishi-dori [空港西通り]
+    stations: Higashi-Narita [東成田], Narita Airport Terminal 1 [成田空港], Narita Airport Terminal 2·3 [空港第2ビル]
+    tallest [20, 20, 20] m
 area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+Yokohama (7093_27924): buildings 47671 (3% with a known height, 101 over 60 m), most in one tile 1331; streets 573 km, main roads 170 km: one-way 65%, lane count 75%, limit 79%, name or number 69%, English or a number 64%; named streets in English letters 79%; elevated 24 km, of them 15 km two levels up or more; tunnel pieces 36; places 3645 (42% English letters); lights 588 (73% with a crossing name), stop signs 171; railways 67 km (18% elevated), stations 24 (100% English letters), level crossings 41; water 113, trees 3086, foot bridges 406, driveways 57
+    streets: National Highway Route 1 [国道1号], Prefectural Route 80 [県道80号], Kanjo 1go(Loop 1) [環状1号], K1 [首都高速神奈川1号横羽線], Tochinoki-dori [とちのき通り], Shinyokohama-dori [新横浜通り], Minatomirai-Odori Blvd [みなとみらい大通り], 5th Ave. [西口五番街]
+    stations: Kanagawa [神奈川], Shin-Takashima [新高島], Tammachi [反町], Yokohama [横浜 (横浜市交通局)], Yokohama [横浜]
+    tallest [178, 161, 153] m
+area packs: 1, all together 1.8 MB, biggest 1.8 MB (0_0)
+Kamakura (7063_27910): buildings 27178 (1% with a known height, 0 over 60 m), most in one tile 1013; streets 266 km, main roads 37 km: one-way 9%, lane count 65%, limit 72%, name or number 59%, English or a number 57%; named streets in English letters 80%; elevated 0 km, of them 0 km two levels up or more; tunnel pieces 26; places 1118 (41% English letters); lights 87 (33% with a crossing name), stop signs 213; railways 13 km (2% elevated), stations 5 (100% English letters), level crossings 49; water 99, trees 1378, foot bridges 67, driveways 7
+    streets: Wakamiya-oji [若宮大路], Kamakura Hayama Line [鎌倉葉山線], Imakoji [今小路], Komachi oji [小町大路], Yokohama-Kamakura Line [横浜鎌倉線], 御成通り [-], Komachi-dori [小町通り], Kaigan Bashi [海岸橋]
+    stations: Kamakura [鎌倉], Wadazuka [和田塚]
+    tallest [37, 37, 36] m
+area packs: 1, all together 1.1 MB, biggest 1.1 MB (0_0)
+Hakone (7046_27821): buildings 2687 (64% with a known height, 0 over 60 m), most in one tile 324; streets 72 km, main roads 23 km: one-way 19%, lane count 77%, limit 49%, name or number 80%, English or a number 80%; named streets in English letters 30%; elevated 2 km, of them 0 km two levels up or more; tunnel pieces 17; places 211 (32% English letters); lights 14 (29% with a crossing name), stop signs 3; railways 5 km (2% elevated), stations 5 (100% English letters), level crossings 6; water 7, trees 14, foot bridges 26, driveways 13
+    streets: National Highway Route 1 [国道1号], 1 [箱根新道], 神奈川県道732号湯本元箱根線 [-], 湯場滝通り [-], 旧東海道 [-], 滝通り [-], 林道茶屋線 [-], 林道 白銀線 [-]
+    stations: Hakone-Yumoto [箱根湯本]
+    tallest [48, 32, 32] m
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+Kawaguchiko (7099_27753): buildings 11134 (0% with a known height, 0 over 60 m), most in one tile 507; streets 209 km, main roads 55 km: one-way 33%, lane count 86%, limit 43%, name or number 81%, English or a number 75%; named streets in English letters 56%; elevated 1 km, of them 0 km two levels up or more; tunnel pieces 17; places 359 (69% English letters); lights 44 (70% with a crossing name), stop signs 5; railways 2 km (1% elevated), stations 2 (100% English letters), level crossings 10; water 27, trees 6, foot bridges 17, driveways 13
+    streets: National Highway Route 137 [国道137号], 富士河口湖富士線 [-], Shitamura St [-], National Highway Route 139 [国道139号], Maruyama South St [丸山南通り], 船津登山道 [-], Akane St [-], 二条 [-]
+    stations: Kawaguchiko [河口湖]
+    tallest [23, 23, 23] m
 area packs: 1, all together 0.4 MB, biggest 0.4 MB (0_0)
-area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
-area packs: 1, all together 0.6 MB, biggest 0.6 MB (0_0)
-area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
-area packs: 1, all together 0.7 MB, biggest 0.7 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 3.0 MB, biggest 3.0 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.3 MB, biggest 0.3 MB (0_0)
+Setagaya (7129_27930): buildings 79583 (38% with a known height, 6 over 60 m), most in one tile 2003; streets 656 km, main roads 108 km: one-way 40%, lane count 85%, limit 67%, name or number 90%, English or a number 78%; named streets in English letters 60%; elevated 15 km, of them 14 km two levels up or more; tunnel pieces 5; places 3672 (47% English letters); lights 314 (47% with a crossing name), stop signs 1379; railways 35 km (38% elevated), stations 25 (100% English letters), level crossings 119; water 10, trees 571, foot bridges 59, driveways 44
+    streets: 渋谷経堂線 [-], Setagaya-dori [世田谷通り], 世田谷区役所通り [-], Shiroyama-dori [城山通り], 滝坂道 [-], 都市計画道路補助第154号線（区役所西通り） [-], 堀之内道（古道） [-], 松原大山道 [-]
+    stations: Gotokuji [豪徳寺], Kamimachi [上町], Setagaya [世田谷], Shoin-jinja-mae [松陰神社前], Wakabayashi [若林], Yamashita [山下]
+    tallest [44, 44, 39] m
+area packs: 1, all together 2.8 MB, biggest 2.8 MB (0_0)
+CHECK PASSED: japan-tokyo
+Build of 8c90937f283621dece4b650626f477611f3af714, run 53297361250
+map: success, home: success, packs: success
+HOME SAME: 2500 American tiles read by both readers, 0 differ
+thailand-bangkok: 34 packs, 60.8 MB in all, middle one 1.01 MB, biggest 9.4 MB, rows 50 to 57, columns 400 to 404 (south 12.50, west 100.00, north 14.50, east 101.25)
+the biggest: 54_402 9.4 MB, 55_402 8.8 MB, 55_401 5.1 MB, 54_401 4.9 MB, 57_402 3.2 MB, 56_402 2.8 MB, 55_400 2.4 MB, 54_403 2.2 MB, 55_403 2.0 MB, 51_403 1.8 MB
+all of it: buildings 685077 (4% with a known height, 783 over 60 m), most in one tile 1699; streets 134503 km, main roads 17763 km: one-way 57%, lane count 35%, limit 16%, name or number 93%, English or a number 90%; named streets in English letters 72%; elevated 2250 km, of them 783 km two levels up or more; tunnel pieces 144; places 43485 (79% English letters); lights 1836 (1% with a crossing name), stop signs 76; railways 1781 km (28% elevated), stations 323 (99% English letters), level crossings 836; water 31268, trees 27353, foot bridges 6258, driveways 19325
+what weighs: roads 59%, buildings 29%, areas 7%, places 3%, drives 1%, overs 0%, rails 0%, trees 0%, spots 0%, stations 0%, crossings 0%, tunnels 0%
+the heaviest tiles, opened: 2752_20111 in 55_402 0.2 MB, 2750_20099 in 55_401 0.2 MB, 2747_20102 in 54_402 0.2 MB, 2764_20173 in 55_403 0.1 MB
+areas with nothing on the map, so no pack: 0 ()
+drive, a day in the middle of Bangkok: 3 areas, 19.3 MB (54_402 9.4, 54_401 4.9, 55_401 5.1)
+drive, Suvarnabhumi to Sukhumvit: 2 areas, 11.6 MB (54_403 2.2, 54_402 9.4)
+drive, Bangkok to Ayutthaya: 4 areas, 24.1 MB (54_402 9.4, 55_402 8.8, 56_402 2.8, 57_402 3.2)
+drive, Bangkok to Pattaya: 5 areas, 15.6 MB (54_402 9.4, 54_403 2.2, 53_403 1.0, 52_403 1.2, 51_403 1.8)
+Sukhumvit Asok (2747_20112): buildings 18787 (19% with a known height, 324 over 60 m), most in one tile 1247; streets 525 km, main roads 142 km: one-way 83%, lane count 63%, limit 59%, name or number 99%, English or a number 99%; named streets in English letters 95%; elevated 49 km, of them 26 km two levels up or more; tunnel pieces 4; places 3676 (96% English letters); lights 63 (3% with a crossing name), stop signs 3; railways 36 km (64% elevated), stations 16 (100% English letters), level crossings 31; water 349, trees 2600, foot bridges 290, driveways 1431
+    streets: Sukhumvit Rd [ถนนสุขุมวิท], Asok Montri Rd [ถนนอโศกมนตรี], Ratchadaphisek Rd [ถนนรัชดาภิเษก], Soi Sukhumvit 15 [ซอยสุขุมวิท 15], Soi Sukhumvit 19 [ซอยสุขุมวิท 19], Soi Sukhumvit 21 Soi 1 [ซอยสุขุมวิท 21 ซอย 1], Soi Sukhumvit 8 [ซอยสุขุมวิท 8], Soi Suk Chai [ซอยสุขใจ]
+    stations: Asok [อโศก], Nana [นานา], Phrom Phong [พร้อมพงษ์], Sukhumvit [สุขุมวิท]
+    tallest [177, 165, 161] m
+area packs: 1, all together 0.9 MB, biggest 0.9 MB (0_0)
+Siam (2749_20106): buildings 23305 (25% with a known height, 150 over 60 m), most in one tile 1004; streets 568 km, main roads 167 km: one-way 81%, lane count 68%, limit 81%, name or number 100%, English or a number 100%; named streets in English letters 96%; elevated 51 km, of them 38 km two levels up or more; tunnel pieces 6; places 5054 (84% English letters); lights 91 (3% with a crossing name), stop signs 5; railways 51 km (50% elevated), stations 21 (100% English letters), level crossings 44; water 412, trees 6260, foot bridges 409, driveways 1459
+    streets: Phaya Thai Rd [ถนนพญาไท], Rama I Rd [ถนนพระรามที่ 1], Phetchaburi Rd [ถนนเพชรบุรี], Soi Chulalongkorn 9 [ซอยจุฬาลงกรณ์ 9], Soi Chulalongkorn 12 [ซอยจุฬาลงกรณ์ 12], Soi Chulalongkorn 13 [ซอยจุฬาลงกรณ์ 13], Henri Dunant Rd [ถนนอังรีดูนังต์], Soi Chulalongkorn 64 [ซอยจุฬาลงกรณ์ 64]
+    stations: National Stadium [สนามกีฬาแห่งชาติ], Ratchathewi [ราชเทวี], Siam [สยาม]
+    tallest [139, 123, 119] m
+area packs: 1, all together 1.2 MB, biggest 1.2 MB (0_0)
+Grand Palace (2750_20098): buildings 21772 (20% with a known height, 9 over 60 m), most in one tile 1235; streets 503 km, main roads 124 km: one-way 68%, lane count 52%, limit 85%, name or number 100%, English or a number 100%; named streets in English letters 93%; elevated 18 km, of them 10 km two levels up or more; tunnel pieces 2; places 3744 (74% English letters); lights 76 (0% with a crossing name), stop signs 11; railways 12 km (83% elevated), stations 9 (100% English letters), level crossings 2; water 145, trees 3855, foot bridges 222, driveways 324
+    streets: Rachini Rd [ถนนราชินี], Atsadang Rd [ถนนอัษฎางค์], Ratchadamnoen Klang Ave [ถนนราชดำเนินกลาง], Maha Rat Rd [ถนนมหาราช], Charoen Krung Rd [ถนนเจริญกรุง], Ratchadamnoen Nai Ave [ถนนราชดำเนินใน], Na Phra That Rd [ถนนหน้าพระธาตุ], Tanao Rd [ถนนตะนาว]
+    stations: 
+    tallest [49, 30, 28] m
 area packs: 1, all together 1.0 MB, biggest 1.0 MB (0_0)
+Khao San (2751_20099): buildings 24070 (17% with a known height, 8 over 60 m), most in one tile 1235; streets 493 km, main roads 132 km: one-way 67%, lane count 50%, limit 85%, name or number 100%, English or a number 100%; named streets in English letters 95%; elevated 22 km, of them 14 km two levels up or more; tunnel pieces 2; places 3778 (73% English letters); lights 89 (0% with a crossing name), stop signs 11; railways 15 km (28% elevated), stations 8 (100% English letters), level crossings 1; water 183, trees 4002, foot bridges 243, driveways 377
+    streets: Ratchadamnoen Klang Ave [ถนนราชดำเนินกลาง], Bamrung Mueang Rd [ถนนบำรุงเมือง], Rachini Rd [ถนนราชินี], Dinso Rd [ถนนดินสอ], Somdet Phra Pinklao Rd [ถนนสมเด็จพระปิ่นเกล้า], Atsadang Rd [ถนนอัษฎางค์], Phra Sumen Rd [ถนนพระสุเมรุ], Ratchadamnoen Nai Ave [ถนนราชดำเนินใน]
+    stations: 
+    tallest [30, 28, 28] m
+area packs: 1, all together 1.0 MB, biggest 1.0 MB (0_0)
+Silom (2745_20106): buildings 28960 (29% with a known height, 200 over 60 m), most in one tile 1004; streets 532 km, main roads 150 km: one-way 75%, lane count 69%, limit 83%, name or number 100%, English or a number 100%; named streets in English letters 98%; elevated 37 km, of them 23 km two levels up or more; tunnel pieces 5; places 5568 (86% English letters); lights 86 (3% with a crossing name), stop signs 5; railways 37 km (53% elevated), stations 17 (100% English letters), level crossings 16; water 371, trees 9006, foot bridges 371, driveways 2324
+    streets: Rama IV Rd [ถนนพระรามที่ 4], Si Lom Rd [ถนนสีลม], Naradhiwas Rajanagarindra Rd [ถนนนราธิวาสราชนครินทร์], Ratchadamri Rd [ถนนราชดำริ], Henri Dunant Rd [ถนนอังรีดูนังต์], Sathon Tai Rd [ถนนสาทรใต้], Sathon Nuea Rd [ถนนสาทรเหนือ], Soi Si Lom 5 [ซอยสีลม 5]
+    stations: Chong Nonsi [ช่องนนทรี], Saint Louis [เซนต์หลุยส์], Sala Daeng [ศาลาแดง], Sam Yan [สามย่าน], Si Lom [สีลม]
+    tallest [238, 206, 183] m
+area packs: 1, all together 1.4 MB, biggest 1.4 MB (0_0)
+Suvarnabhumi (2738_20150): buildings 314 (4% with a known height, 0 over 60 m), most in one tile 27; streets 197 km, main roads 16 km: one-way 100%, lane count 100%, limit 32%, name or number 100%, English or a number 100%; named streets in English letters 65%; elevated 14 km, of them 3 km two levels up or more; tunnel pieces 0; places 107 (97% English letters); lights 4 (0% with a crossing name), stop signs 1; railways 3 km (48% elevated), stations 3 (67% English letters), level crossings 0; water 156, trees 59, foot bridges 10, driveways 54
+    streets: Suvarnabhumi 1 Rd [ถนนสุวรรณภูมิ 1], ถนนสุวรรณภูมิ 5 [-], ถนนสุวรรณภูมิ 7 [-]
+    stations: Suvarnabhumi [สุวรรณภูมิ], อาคารผู้โดยสารหลัก [-]
+    tallest [20, 20, 14] m
 area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+Don Mueang (2782_20121): buildings 1478 (2% with a known height, 0 over 60 m), most in one tile 202; streets 447 km, main roads 71 km: one-way 84%, lane count 49%, limit 34%, name or number 99%, English or a number 99%; named streets in English letters 86%; elevated 23 km, of them 13 km two levels up or more; tunnel pieces 0; places 173 (84% English letters); lights 5 (0% with a crossing name), stop signs 0; railways 45 km (75% elevated), stations 6 (100% English letters), level crossings 8; water 126, trees 61, foot bridges 67, driveways 35
+    streets: Phahon Yothin Rd [ถนนพหลโยธิน], Soi Vejayantarungsarit [ซอยเวชยันตรังสฤษฏ์], Vibhavadi Rangsit Rd [ถนนวิภาวดีรังสิต], Kamphaeng Phet 6 Rd [ถนนกำแพงเพชร 6], 31 [ทางยกระดับอุตราภิมุข], Thewarit Phanluek Rd [ถนนเทวฤทธิ์พันลึก], Choet Wutthakat Rd [ถนนเชิดวุฒากาศ]
+    stations: 
+    tallest [12, 10, 10] m
+area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
+Ayutthaya (2870_20113): buildings 28461 (0% with a known height, 0 over 60 m), most in one tile 849; streets 336 km, main roads 77 km: one-way 47%, lane count 73%, limit 0%, name or number 99%, English or a number 99%; named streets in English letters 100%; elevated 4 km, of them 0 km two levels up or more; tunnel pieces 0; places 711 (98% English letters); lights 80 (0% with a crossing name), stop signs 0; railways 16 km (5% elevated), stations 1 (100% English letters), level crossings 9; water 439, trees 2586, foot bridges 101, driveways 674
+    streets: Naresuan Rd [ถนนนเรศวร], Pridi Banomyong Rd [ถนนปรีดี พนมยงค์], Si Sanphet Rd [ถนนศรีสรรเพชญ์], Chikun Rd [ถนนชีกุน], Pa Thon Rd [ถนนป่าโทน], Ho Rattanachai Rd [ถนนหอรัตนไชย], Khlong Makham Riang Rd [ถนนคลองมะขามเรียง], Soi Bang Ian 10 [ซอยบางเอียน 10]
+    stations: 
+    tallest [17, 14, 14] m
+area packs: 1, all together 0.9 MB, biggest 0.9 MB (0_0)
+Pattaya (2585_20175): buildings 7181 (6% with a known height, 34 over 60 m), most in one tile 424; streets 310 km, main roads 45 km: one-way 58%, lane count 97%, limit 7%, name or number 100%, English or a number 100%; named streets in English letters 95%; elevated 0 km, of them 0 km two levels up or more; tunnel pieces 1; places 4312 (98% English letters); lights 99 (0% with a crossing name), stop signs 0; railways 0 km (100% elevated), stations 0 (none English letters), level crossings 0; water 51, trees 139, foot bridges 20, driveways 358
+    streets: Chalermphrakiat Rd [ถนนเฉลิมพระเกียรติ], Pattaya Sai Song Rd [ถนนพัทยาสายสอง], Thappraya Rd [ถนนทัพพระยา], Pattaya Tai Rd [ถนนพัทยาใต้], Pattaya Sai Nueng Rd [ถนนพัทยาสายหนึ่ง], Pattaya Sai Song 18 [พัทยาสายสอง 18], Soi SipChet (Pattaya Sai Song 16) [พัทยาสายสอง 16], Chalermphrakiat 22 [เฉลิมพระเกียรติ 22]
+    stations: 
+    tallest [145, 103, 103] m
+area packs: 1, all together 0.4 MB, biggest 0.4 MB (0_0)
+CHECK PASSED: thailand-bangkok
+thailand-north: 331 packs, 86.0 MB in all, middle one 0.19 MB, biggest 2.0 MB, rows 50 to 81, columns 389 to 404 (south 12.50, west 97.25, north 20.50, east 101.25)
+the biggest: 74_395 2.0 MB, 75_395 2.0 MB, 75_396 1.9 MB, 74_396 1.7 MB, 50_399 1.5 MB, 79_399 1.3 MB, 55_399 1.1 MB, 54_399 1.0 MB, 53_399 1.0 MB, 55_397 0.9 MB
+all of it: buildings 356988 (1% with a known height, 11 over 60 m), most in one tile 1004; streets 226262 km, main roads 52737 km: one-way 22%, lane count 40%, limit 8%, name or number 96%, English or a number 95%; named streets in English letters 79%; elevated 864 km, of them 13 km two levels up or more; tunnel pieces 163; places 41662 (80% English letters); lights 2154 (6% with a crossing name), stop signs 75; railways 2053 km (7% elevated), stations 210 (97% English letters), level crossings 739; water 56835, trees 22269, foot bridges 1506, driveways 13649
+what weighs: roads 71%, buildings 13%, areas 12%, places 3%, drives 1%, rails 0%, trees 0%, overs 0%, spots 0%, stations 0%, crossings 0%, tunnels 0%
+the heaviest tiles, opened: 3758_19798 in 75_395 0.1 MB, 2514_19991 in 50_399 0.1 MB, 3170_19735 in 63_394 0.1 MB, 3871_19688 in 77_393 0.1 MB
+areas with nothing on the map, so no pack: 9 (50_396 51_396 52_396 56_394 57_393 59_392 70_390 76_390 79_394)
+Chiang Mai (3757_19797): buildings 17564 (4% with a known height, 4 over 60 m), most in one tile 851; streets 460 km, main roads 90 km: one-way 52%, lane count 99%, limit 22%, name or number 94%, English or a number 94%; named streets in English letters 96%; elevated 3 km, of them 0 km two levels up or more; tunnel pieces 0; places 4846 (93% English letters); lights 85 (9% with a crossing name), stop signs 1; railways 0 km (none elevated), stations 0 (none English letters), level crossings 0; water 85, trees 2475, foot bridges 58, driveways 231
+    streets: Moon Muang Rd [ถนนมูลเมือง], Bumrung Buri Rd [ถนนบำรุงบุรี], Kotchasarn Rd [ถนนคชสาร], Chayiaphoom Rd [ถนนชัยภูมิ], Chang Lo Rd [ถนนช่างหล่อ], Ratchaphakhinai Rd [ถนนราชภาคินัย], Prapokkloa Rd [ถนนพระปกเกล้า], Rachadamnoen Rd [ถนนราชดำเนิน]
+    stations: 
+    tallest [46, 28, 28] m
+area packs: 1, all together 0.8 MB, biggest 0.8 MB (0_0)
+Kanchanaburi (2804_19906): buildings 289 (0% with a known height, 0 over 60 m), most in one tile 90; streets 286 km, main roads 46 km: one-way 75%, lane count 47%, limit 0%, name or number 97%, English or a number 85%; named streets in English letters 65%; elevated 0 km, of them 0 km two levels up or more; tunnel pieces 0; places 254 (92% English letters); lights 20 (0% with a crossing name), stop signs 0; railways 8 km (0% elevated), stations 2 (100% English letters), level crossings 15; water 60, trees 23, foot bridges 10, driveways 8
+    streets: Saeng Chuto Rd [ถนนแสงชูโต], Song Khwae Rd [ถนนสองแคว], U Thong Rd [ถนนอู่ทอง], ถนนปากแพรก [-], ถนนกรมพระราชวังบวร [-], ถนนพัฒนาการ [-], Luckmoeng Rd [ถนนหลักเมือง], Krataitong Rd [ถนนกระต่ายทอง]
+    stations: 
+    tallest [11, 11, 11] m
 area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+CHECK PASSED: thailand-north
+thailand-east: 309 packs, 94.5 MB in all, middle one 0.28 MB, biggest 1.5 MB, rows 50 to 78, columns 405 to 422 (south 12.50, west 101.25, north 19.75, east 105.75)
+the biggest: 64_413 1.5 MB, 65_411 1.4 MB, 59_408 1.0 MB, 60_419 1.0 MB, 63_408 1.0 MB, 63_413 0.9 MB, 54_405 0.9 MB, 69_411 0.9 MB, 56_405 0.9 MB, 60_416 0.9 MB
+all of it: buildings 307631 (2% with a known height, 14 over 60 m), most in one tile 691; streets 291868 km, main roads 58039 km: one-way 24%, lane count 32%, limit 2%, name or number 90%, English or a number 90%; named streets in English letters 81%; elevated 609 km, of them 46 km two levels up or more; tunnel pieces 127; places 21819 (77% English letters); lights 2028 (1% with a crossing name), stop signs 490; railways 1463 km (2% elevated), stations 153 (99% English letters), level crossings 552; water 60469, trees 6593, foot bridges 857, driveways 15263
+what weighs: roads 79%, buildings 10%, areas 9%, places 2%, drives 1%, rails 0%, spots 0%, trees 0%, overs 0%, stations 0%, crossings 0%, tunnels 0%
+the heaviest tiles, opened: 3236_20661 in 64_413 0.1 MB, 3175_20687 in 63_413 0.1 MB, 3308_20942 in 66_418 0.1 MB, 3183_20587 in 63_411 0.1 MB
+areas with nothing on the map, so no pack: 2 (57_422 76_405)
+Khon Kaen (3286_20564): buildings 863 (7% with a known height, 3 over 60 m), most in one tile 111; streets 385 km, main roads 103 km: one-way 48%, lane count 49%, limit 11%, name or number 95%, English or a number 95%; named streets in English letters 90%; elevated 0 km, of them 0 km two levels up or more; tunnel pieces 4; places 1071 (95% English letters); lights 59 (0% with a crossing name), stop signs 1; railways 18 km (65% elevated), stations 1 (100% English letters), level crossings 7; water 56, trees 4, foot bridges 5, driveways 335
+    streets: Mittraphap Rd [ถนนมิตรภาพ], Si Chan Rd [ถนนศรีจันทร์], Darun Samran Rd [ถนนดรุณสำราญ], Kanlapaphruek Rd [ถนนกัลปพฤกษ์], Pracha Samran Rd [ถนนประชาสำราญ], Maliwan Rd [ถนนมลิวรรณ], Pracha Samoson Rd [ถนนประชาสโมสร], Wat Pa Chai Wan Rd [ถนนวัดป่าชัยวัน]
+    stations: Khon Kaen [ขอนแก่น]
+    tallest [116, 78, 22] m
+area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
+Khao Yai (2941_20283): buildings 18 (0% with a known height, 0 over 60 m), most in one tile 7; streets 187 km, main roads 26 km: one-way 45%, lane count 39%, limit 0%, name or number 92%, English or a number 85%; named streets in English letters 67%; elevated 0 km, of them 0 km two levels up or more; tunnel pieces 0; places 38 (87% English letters); lights 3 (0% with a crossing name), stop signs 0; railways 14 km (0% elevated), stations 1 (100% English letters), level crossings 2; water 1, trees 0, foot bridges 1, driveways 2
+    streets: Frontage Rd [-], Old Mittraphap Rd [ถนนมิตรภาพสายเก่า], ถนนเทศบาล 18 [-], ถนนเทศบาล 20 [-], Khrusamakki Rd [ถนนครุสามัคคี], Thetsaban 17 Rd [ถนนเทศบาล 17], ซอยจ่าโต [-], ซอยสมคิด [-]
+    stations: Pak Chong [ปากช่อง]
+    tallest [10, 9, 8] m
+area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
+CHECK PASSED: thailand-east
+thailand-south: 198 packs, 55.7 MB in all, middle one 0.20 MB, biggest 3.3 MB, rows 22 to 49, columns 390 to 411 (south 5.50, west 97.50, north 12.50, east 103.00)
+the biggest: 31_393 3.3 MB, 28_401 2.4 MB, 27_401 2.3 MB, 30_398 1.6 MB, 28_402 1.1 MB, 32_393 1.1 MB, 32_398 0.9 MB, 36_397 0.8 MB, 42_396 0.8 MB, 33_399 0.7 MB
+all of it: buildings 472063 (2% with a known height, 3 over 60 m), most in one tile 1117; streets 108593 km, main roads 27690 km: one-way 28%, lane count 28%, limit 3%, name or number 78%, English or a number 77%; named streets in English letters 85%; elevated 465 km, of them 6 km two levels up or more; tunnel pieces 83; places 24107 (88% English letters); lights 1211 (1% with a crossing name), stop signs 78; railways 1446 km (1% elevated), stations 189 (100% English letters), level crossings 549; water 110282, trees 7904, foot bridges 858, driveways 3908
+what weighs: roads 53%, buildings 27%, areas 17%, places 2%, drives 0%, rails 0%, trees 0%, overs 0%, spots 0%, stations 0%, crossings 0%, tunnels 0%
+the heaviest tiles, opened: 1404_20094 in 28_401 0.1 MB, 1398_20094 in 27_401 0.1 MB, 1591_19675 in 31_393 0.1 MB, 1399_20100 in 27_402 0.1 MB
+areas with nothing on the map, so no pack: 7 (22_405 22_407 23_403 24_403 38_392 45_411 48_397)
+Phuket Old Town (1576_19677): buildings 9626 (3% with a known height, 0 over 60 m), most in one tile 491; streets 365 km, main roads 63 km: one-way 54%, lane count 58%, limit 3%, name or number 99%, English or a number 99%; named streets in English letters 92%; elevated 1 km, of them 0 km two levels up or more; tunnel pieces 3; places 709 (85% English letters); lights 44 (5% with a crossing name), stop signs 1; railways 0 km (none elevated), stations 0 (none English letters), level crossings 0; water 66, trees 75, foot bridges 34, driveways 7
+    streets: Phuket Rd [ถนนภูเก็ต], Montri Rd [ถนนมนตรี], Debuk Rd [ถนนดีบุก], Soi Talingchan [ซอยตลิ่งชัน], Yaowarat Rd [ถนนเยาวราช], Patiphat Rd [ถนนปฏิพัทธิ์], Bangkok Rd [ถนนบางกอก], Kra Rd [ถนนกระ]
+    stations: 
+    tallest [39, 39, 23] m
+area packs: 1, all together 0.4 MB, biggest 0.4 MB (0_0)
+Krabi (1617_19781): buildings 682 (7% with a known height, 0 over 60 m), most in one tile 136; streets 187 km, main roads 49 km: one-way 94%, lane count 69%, limit 33%, name or number 94%, English or a number 94%; named streets in English letters 100%; elevated 2 km, of them 0 km two levels up or more; tunnel pieces 0; places 189 (90% English letters); lights 40 (0% with a crossing name), stop signs 0; railways 0 km (none elevated), stations 0 (none English letters), level crossings 0; water 31, trees 1, foot bridges 4, driveways 19
+    streets: Maharaj Rd [ถนนมหาราช], Uttarakit Rd [ถนนอุตรกิจ], Sudmongkol Rd [ถนนสุดมงคล], Naphajarat Rd [ถนนนภาจรัส], Phisan Phop Rd [ถนนพิศาลภพ], Roekkasem Rd [ถนนฤกษ์เกษม], Panurat Rd [ถนนปานุราช], Maharaj 35 Ruamchang Rd [มหาราช 35 ซอยรวมช่าง]
+    stations: 
+    tallest [10, 10, 10] m
 area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-oregon: 496 packs, 133.3 MB today; 496 packs, 139.1 MB new, +4.4%
-181_-491: 10.11 to 10.51 MB, streets 4750 to 4750 km, names 5943 to 5943, buildings 205664 to 205693; bike lanes 479.1 km, parking structures 30, driveways 16350
-181_-492: 7.80 to 8.08 MB, streets 3622 to 3622 km, names 4850 to 4850, buildings 127196 to 127192; bike lanes 366.9 km, parking structures 11, driveways 9671
-182_-492: 6.14 to 6.39 MB, streets 2596 to 2596 km, names 3485 to 3485, buildings 97238 to 97238; bike lanes 237.3 km, parking structures 27, driveways 7533
-170_-498: 0.18 to 0.19 MB, streets 256 to 256 km, names 98 to 98, buildings 388 to 388; bike lanes 0.9 km, parking structures 0, driveways 85
-176_-489: 0.21 to 0.22 MB, streets 214 to 214 km, names 32 to 32, buildings 722 to 722; bike lanes 0.0 km, parking structures 0, driveways 267
-177_-486: 0.40 to 0.42 MB, streets 518 to 518 km, names 384 to 384, buildings 2889 to 2889; bike lanes 1.4 km, parking structures 0, driveways 550
-176_-493: 5.42 to 5.59 MB, streets 2706 to 2706 km, names 2617 to 2617, buildings 93258 to 93258; bike lanes 263.0 km, parking structures 13, driveways 6136
-driveways weigh 3.4% of the squares looked at
-READY: oregon can take the place of oregon-1
-washington: 384 packs, 213.9 MB today; 384 packs, 223.1 MB new, +4.3%
-182_-491: 13.69 to 13.91 MB, streets 6684 to 6684 km, names 3753 to 3753, buildings 285595 to 285596; bike lanes 745.7 km, parking structures 98, driveways 7349
-190_-490: 11.94 to 12.20 MB, streets 4402 to 4402 km, names 2458 to 2458, buildings 231355 to 231356; bike lanes 452.5 km, parking structures 82, driveways 13854
-190_-489: 10.43 to 10.74 MB, streets 4662 to 4662 km, names 3132 to 3132, buildings 157636 to 157636; bike lanes 372.3 km, parking structures 68, driveways 11079
-185_-497: 0.54 to 0.55 MB, streets 297 to 297 km, names 491 to 491, buildings 10591 to 10591; bike lanes 5.2 km, parking structures 0, driveways 381
-194_-479: 0.19 to 0.20 MB, streets 321 to 321 km, names 107 to 107, buildings 603 to 603; bike lanes 0.0 km, parking structures 0, driveways 182
-188_-490: 8.53 to 8.78 MB, streets 5018 to 5018 km, names 2289 to 2289, buildings 181829 to 181829; bike lanes 124.6 km, parking structures 13, driveways 8637
-189_-473: 0.14 to 0.15 MB, streets 309 to 309 km, names 61 to 61, buildings 648 to 648; bike lanes 0.0 km, parking structures 0, driveways 72
-driveways weigh 2.1% of the squares looked at
-READY: washington can take the place of washington-1
-idaho: 415 packs, 81.1 MB today; 415 packs, 83.2 MB new, +2.6%
-174_-466: 6.83 to 6.97 MB, streets 4655 to 4655 km, names 8922 to 8922, buildings 146330 to 146336; bike lanes 240.3 km, parking structures 1, driveways 3793
-174_-467: 2.78 to 2.90 MB, streets 3395 to 3395 km, names 5013 to 5013, buildings 49348 to 49348; bike lanes 21.9 km, parking structures 2, driveways 3631
-174_-465: 2.51 to 2.56 MB, streets 1868 to 1868 km, names 2154 to 2154, buildings 52749 to 52749; bike lanes 219.3 km, parking structures 24, driveways 1285
-169_-455: 0.13 to 0.14 MB, streets 417 to 417 km, names 72 to 72, buildings 25 to 25; bike lanes 0.0 km, parking structures 0, driveways 4
-180_-465: 0.12 to 0.12 MB, streets 180 to 180 km, names 20 to 20, buildings 8 to 8; bike lanes 7.5 km, parking structures 0, driveways 7
-185_-466: 0.22 to 0.22 MB, streets 538 to 538 km, names 240 to 240, buildings 495 to 495; bike lanes 0.0 km, parking structures 0, driveways 11
-187_-467: 0.26 to 0.28 MB, streets 512 to 512 km, names 103 to 103, buildings 161 to 161; bike lanes 0.0 km, parking structures 0, driveways 271
-driveways weigh 2.2% of the squares looked at
-READY: idaho can take the place of idaho-1
-montana: 760 packs, 78.3 MB today; 760 packs, 79.9 MB new, +2.0%
-183_-435: 1.81 to 1.83 MB, streets 1461 to 1462 km, names 1558 to 1558, buildings 45514 to 45509; bike lanes 23.5 km, parking structures 8, driveways 465
-187_-457: 1.81 to 1.86 MB, streets 1537 to 1537 km, names 1436 to 1436, buildings 33137 to 33137; bike lanes 48.6 km, parking structures 1, driveways 1415
-182_-445: 1.77 to 1.82 MB, streets 1554 to 1554 km, names 1499 to 1499, buildings 31724 to 31724; bike lanes 34.4 km, parking structures 2, driveways 1209
-182_-427: 0.12 to 0.13 MB, streets 200 to 200 km, names 37 to 37, buildings 1112 to 1112; bike lanes 0.0 km, parking structures 0, driveways 337
-191_-427: 0.15 to 0.15 MB, streets 96 to 96 km, names 42 to 42, buildings 0 to 0; bike lanes 0.0 km, parking structures 0, driveways 1
-192_-443: 0.10 to 0.10 MB, streets 210 to 210 km, names 17 to 17, buildings 213 to 213; bike lanes 0.0 km, parking structures 0, driveways 4
-193_-445: 0.17 to 0.17 MB, streets 334 to 334 km, names 13 to 13, buildings 7 to 7; bike lanes 0.0 km, parking structures 0, driveways 3
-driveways weigh 1.9% of the squares looked at
-READY: montana can take the place of montana-1
-wyoming: 460 packs, 64.2 MB today; 460 packs, 65.4 MB new, +2.0%
-164_-420: 1.88 to 1.96 MB, streets 2011 to 2011 km, names 1457 to 1457, buildings 37877 to 37877; bike lanes 8.9 km, parking structures 5, driveways 2366
-171_-426: 1.33 to 1.34 MB, streets 1499 to 1499 km, names 1216 to 1216, buildings 33234 to 33234; bike lanes 1.1 km, parking structures 3, driveways 334
-174_-444: 1.16 to 1.23 MB, streets 333 to 333 km, names 242 to 242, buildings 3885 to 3885; bike lanes 24.0 km, parking structures 0, driveways 2520
-165_-426: 0.26 to 0.26 MB, streets 271 to 271 km, names 60 to 60, buildings 90 to 90; bike lanes 0.0 km, parking structures 0, driveways 64
-176_-427: 0.11 to 0.11 MB, streets 329 to 329 km, names 24 to 24, buildings 30 to 30; bike lanes 0.0 km, parking structures 0, driveways 27
-177_-433: 0.19 to 0.20 MB, streets 341 to 341 km, names 129 to 129, buildings 2266 to 2266; bike lanes 0.0 km, parking structures 0, driveways 191
-178_-432: 0.11 to 0.11 MB, streets 226 to 226 km, names 33 to 33, buildings 489 to 489; bike lanes 0.0 km, parking structures 0, driveways 108
-driveways weigh 3.4% of the squares looked at
-READY: wyoming can take the place of wyoming-1
-colorado: 476 packs, 180.0 MB today; 476 packs, 186.1 MB new, +3.4%
-158_-420: 18.96 to 19.40 MB, streets 7743 to 7760 km, names 5142 to 5142, buildings 305739 to 305737; bike lanes 440.4 km, parking structures 277, driveways 17318
-159_-421: 11.12 to 11.33 MB, streets 5843 to 5843 km, names 4261 to 4261, buildings 177322 to 177322; bike lanes 498.7 km, parking structures 24, driveways 10679
-158_-421: 8.59 to 8.74 MB, streets 5386 to 5387 km, names 3299 to 3299, buildings 141611 to 141611; bike lanes 283.8 km, parking structures 28, driveways 4694
-150_-434: 0.24 to 0.24 MB, streets 257 to 257 km, names 31 to 31, buildings 386 to 386; bike lanes 0.0 km, parking structures 0, driveways 23
-162_-414: 0.40 to 0.41 MB, streets 672 to 672 km, names 83 to 83, buildings 1606 to 1606; bike lanes 0.0 km, parking structures 0, driveways 193
-163_-409: 0.16 to 0.16 MB, streets 457 to 457 km, names 50 to 50, buildings 776 to 776; bike lanes 0.0 km, parking structures 0, driveways 73
-160_-420: 1.05 to 1.11 MB, streets 2396 to 2396 km, names 1141 to 1141, buildings 6972 to 6972; bike lanes 17.9 km, parking structures 0, driveways 1573
-driveways weigh 2.0% of the squares looked at
-READY: colorado can take the place of colorado-1
-new-mexico: 534 packs, 93.5 MB today; 534 packs, 95.3 MB new, +2.0%
-140_-427: 10.19 to 10.27 MB, streets 7315 to 7315 km, names 8772 to 8772, buildings 222332 to 222332; bike lanes 558.4 km, parking structures 36, driveways 3208
-142_-424: 2.33 to 2.48 MB, streets 1685 to 1685 km, names 2175 to 2175, buildings 33596 to 33596; bike lanes 101.0 km, parking structures 6, driveways 5606
-147_-433: 1.58 to 1.70 MB, streets 1321 to 1321 km, names 843 to 849, buildings 13582 to 13660; bike lanes 3.2 km, parking structures 0, driveways 3566
-131_-423: 0.30 to 0.30 MB, streets 701 to 701 km, names 460 to 460, buildings 401 to 401; bike lanes 0.0 km, parking structures 0, driveways 39
-137_-432: 0.14 to 0.14 MB, streets 272 to 272 km, names 3 to 3, buildings 8 to 8; bike lanes 0.0 km, parking structures 0, driveways 3
-139_-419: 0.20 to 0.20 MB, streets 631 to 631 km, names 119 to 119, buildings 1343 to 1343; bike lanes 0.0 km, parking structures 0, driveways 6
-138_-417: 0.11 to 0.11 MB, streets 460 to 460 km, names 43 to 43, buildings 3 to 3; bike lanes 0.0 km, parking structures 0, driveways 0
-driveways weigh 2.2% of the squares looked at
-READY: new-mexico can take the place of new-mexico-1
-CHECK PASSED
+Koh Samui (1907_20012): buildings 2024 (54% with a known height, 0 over 60 m), most in one tile 234; streets 202 km, main roads 27 km: one-way 8%, lane count 16%, limit 0%, name or number 95%, English or a number 95%; named streets in English letters 95%; elevated 0 km, of them 0 km two levels up or more; tunnel pieces 0; places 385 (99% English letters); lights 2 (0% with a crossing name), stop signs 0; railways 0 km (none elevated), stations 0 (none English letters), level crossings 0; water 66, trees 62, foot bridges 4, driveways 3
+    streets: Soi Hat Chaweng 4 [ซอยหาดเฉวง 4], Pang Bua Rd [ถนนพังบัว], Soi Had Chaweng 6 [ซอยหาดเฉวง 6], Chaweng Beach Rd [ถนนหาดเฉวงใหญ่], Chaweng Choengmon Rd [ถนนเฉวง-เชิงมนต์], ถนนแหลมดิน [-], Mitree Village [-], Bond Kai Rd [ถนนบ่อนไก่]
+    stations: 
+    tallest [19, 19, 19] m
+area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
+CHECK PASSED: thailand-south
+Build of 7f6cc7f514b7f4ce7611ba078a5ed7ce0666e60d, run 53301524264
+map: success, home: skipped, packs: success
+HOME not checked
+japan-hiroshima: 12 packs, 32.1 MB in all, middle one 1.73 MB, biggest 10.1 MB, rows 136 to 138, columns 528 to 531 (south 34.00, west 132.00, north 34.75, east 133.00)
+the biggest: 137_529 10.1 MB, 137_530 7.2 MB, 137_531 2.6 MB, 136_531 2.5 MB, 136_530 2.0 MB, 138_530 1.7 MB, 136_528 1.5 MB, 138_531 1.5 MB, 138_529 1.1 MB, 137_528 0.7 MB
+all of it: buildings 633926 (26% with a known height, 52 over 60 m), most in one tile 1064; streets 23791 km, main roads 6222 km: one-way 19%, lane count 61%, limit 22%, name or number 73%, English or a number 69%; named streets in English letters 89%; elevated 374 km, of them 38 km two levels up or more; tunnel pieces 1420; places 15162 (30% English letters); lights 3581 (86% with a crossing name), stop signs 11; railways 699 km (14% elevated), stations 232 (100% English letters), level crossings 815; water 13869, trees 4443, foot bridges 1990, driveways 1341
+what weighs: buildings 59%, roads 26%, areas 11%, places 2%, rails 0%, tunnels 0%, spots 0%, overs 0%, drives 0%, trees 0%, stations 0%, crossings 0%
+the heaviest tiles, opened: 6886_26496 in 137_529 0.2 MB, 6901_26486 in 138_529 0.2 MB, 6880_26517 in 137_530 0.1 MB, 6904_26500 in 138_530 0.1 MB
+areas with nothing on the map, so no pack: 0 ()
+drive, Hiroshima to the Miyajima ferry: 1 areas, 10.1 MB (137_529 10.1)
+Hiroshima Station (6879_26495): buildings 34358 (23% with a known height, 43 over 60 m), most in one tile 955; streets 439 km, main roads 134 km: one-way 50%, lane count 66%, limit 41%, name or number 49%, English or a number 48%; named streets in English letters 97%; elevated 11 km, of them 4 km two levels up or more; tunnel pieces 13; places 3560 (47% English letters); lights 544 (95% with a crossing name), stop signs 0; railways 52 km (30% elevated), stations 38 (100% English letters), level crossings 25; water 65, trees 495, foot bridges 207, driveways 78
+    streets: Hiroshima Miyoshi Line [広島三次線], Hiroshima Kaita Line [広島海田線], Higashikaita Hiroshima Line [東海田広島線], Ekimae-dori [駅前通り], 松原京橋線 [-], Hiroshima Nakashima Line [広島中島線], Carp Rd [カープロード], Hijiyama-dori [比治山通り]
+    stations: Danbara 1-chome [段原1丁目], Hiroshima Station [広島駅], Hiroshima [広島], Inari-machi [稲荷町], Matoba-cho [的場町], Matsukawa-cho [松川町]
+    tallest [168, 167, 110] m
+area packs: 1, all together 1.3 MB, biggest 1.3 MB (0_0)
+Peace Park (6878_26490): buildings 35302 (18% with a known height, 42 over 60 m), most in one tile 955; streets 471 km, main roads 178 km: one-way 48%, lane count 69%, limit 39%, name or number 46%, English or a number 39%; named streets in English letters 85%; elevated 13 km, of them 1 km two levels up or more; tunnel pieces 20; places 3824 (47% English letters); lights 762 (95% with a crossing name), stop signs 0; railways 58 km (25% elevated), stations 58 (100% English letters), level crossings 10; water 101, trees 1445, foot bridges 285, driveways 77
+    streets: National Highway Route 54 [国道54号], Peace Blvd [平和大通り], National Highway Route 183 [国道183号], National Highway Route 2 [国道2号], Tomo Hiroshima Line [伴広島線], Yoshijima-dori [吉島通り], Hiroshima Kaita Line [広島海田線], Funairi-dori [舟入通り]
+    stations: Chuden-mae [中電前], Dobashi [土橋], Fukuro-machi [袋町], Funairi-machi [舟入町], Genbaku Dome-mae [原爆ドーム前], Hondori (Peace Memorial Park) [本通(平和記念公園東)], Hondori [本通], Honkawa-cho [本川町]
+    tallest [150, 115, 95] m
+area packs: 1, all together 1.3 MB, biggest 1.3 MB (0_0)
+Miyajima (6859_26463): buildings 2111 (7% with a known height, 0 over 60 m), most in one tile 530; streets 56 km, main roads 10 km: one-way 2%, lane count 69%, limit 46%, name or number 58%, English or a number 58%; named streets in English letters 98%; elevated 0 km, of them 0 km two levels up or more; tunnel pieces 7; places 184 (57% English letters); lights 8 (100% with a crossing name), stop signs 0; railways 8 km (0% elevated), stations 6 (100% English letters), level crossings 19; water 61, trees 246, foot bridges 29, driveways 17
+    streets: Itsukushima Port Itsukushima Shrine Line [厳島港厳島神社線], Uguisuhodo Nature Walk [ウグイス歩道], Itsukushima Park Line [厳島公園線], Machiya-dori [町家通り], Watefall Bridge [滝橋], 筋違橋 [-]
+    stations: 
+    tallest [23, 22, 22] m
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+Miyajimaguchi (6862_26460): buildings 6033 (4% with a known height, 0 over 60 m), most in one tile 568; streets 181 km, main roads 53 km: one-way 26%, lane count 81%, limit 55%, name or number 47%, English or a number 34%; named streets in English letters 62%; elevated 2 km, of them 0 km two levels up or more; tunnel pieces 14; places 276 (42% English letters); lights 33 (100% with a crossing name), stop signs 0; railways 24 km (13% elevated), stations 10 (100% English letters), level crossings 25; water 59, trees 331, foot bridges 68, driveways 14
+    streets: National Highway Route 2 [国道2号], Itsukushima Park Line [厳島公園線], 厳島公園線 [-]
+    stations: Hiroden-Miyajima-guchi [広電宮島口], Miyajimabotoresujo [宮島ボートレース場], Miyajimaguchi [宮島口]
+    tallest [15, 14, 14] m
+area packs: 1, all together 0.3 MB, biggest 0.3 MB (0_0)
+Iwakuni (6833_26435): buildings 296 (1% with a known height, 0 over 60 m), most in one tile 99; streets 160 km, main roads 44 km: one-way 16%, lane count 76%, limit 17%, name or number 75%, English or a number 73%; named streets in English letters 90%; elevated 3 km, of them 0 km two levels up or more; tunnel pieces 19; places 66 (35% English letters); lights 17 (47% with a crossing name), stop signs 0; railways 5 km (16% elevated), stations 2 (100% English letters), level crossings 4; water 37, trees 9, foot bridges 15, driveways 0
+    streets: Fuju Station Kintaikyo Line [藤生停車場錦帯橋線], Shiniwakuni Station Line [新岩国停車場線], 臥竜橋通り [-], 大明小路 [-], National Highway Route 2 [国道2号]
+    stations: 
+    tallest [12, 11, 11] m
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+CHECK PASSED: japan-hiroshima
+japan-hokkaido: 210 packs, 130.1 MB in all, middle one 0.29 MB, biggest 15.1 MB, rows 138 to 182, columns 514 to 583 (south 34.50, west 128.50, north 45.75, east 146.00)
+the biggest: 172_565 15.1 MB, 175_569 5.2 MB, 171_572 5.0 MB, 172_566 3.5 MB, 171_566 3.4 MB, 167_562 3.4 MB, 170_566 2.5 MB, 171_565 2.3 MB, 175_575 2.3 MB, 167_563 2.2 MB
+all of it: buildings 2666686 (1% with a known height, 65 over 60 m), most in one tile 965; streets 114475 km, main roads 39196 km: one-way 12%, lane count 42%, limit 9%, name or number 65%, English or a number 58%; named streets in English letters 62%; elevated 1247 km, of them 53 km two levels up or more; tunnel pieces 2672; places 38631 (45% English letters); lights 9781 (6% with a crossing name), stop signs 667; railways 2775 km (6% elevated), stations 433 (98% English letters), level crossings 2120; water 96348, trees 45631, foot bridges 4023, driveways 3346
+what weighs: buildings 60%, roads 24%, areas 13%, places 1%, rails 0%, tunnels 0%, trees 0%, spots 0%, overs 0%, drives 0%, crossings 0%, stations 0%
+the heaviest tiles, opened: 8623_28255 in 172_565 0.1 MB, 8355_28149 in 167_562 0.1 MB, 8622_28303 in 172_566 0.1 MB, 8578_28635 in 171_572 0.1 MB
+areas with nothing on the map, so no pack: 6 (137_513 139_515 140_516 173_584 176_582 177_583)
+Sapporo (8612_28270): buildings 22565 (17% with a known height, 47 over 60 m), most in one tile 561; streets 401 km, main roads 170 km: one-way 43%, lane count 54%, limit 23%, name or number 66%, English or a number 62%; named streets in English letters 80%; elevated 1 km, of them 0 km two levels up or more; tunnel pieces 10; places 4688 (46% English letters); lights 698 (1% with a crossing name), stop signs 27; railways 30 km (52% elevated), stations 37 (100% English letters), level crossings 14; water 63, trees 4516, foot bridges 141, driveways 16
+    streets: National Highway Route 36 [国道36号], Odori [大通], National Highway Route 5 [国道5号], kita gozyo teine dori [北5条手稲通], 真駒内篠路線 [-], Kita3jo dori [北3条通], Minami1jo dori [南1条通], 札幌停車場線 [-]
+    stations: Nishi hatchome [西8丁目], Nishi yon chome [西4丁目], Odori [大通], Sapporo [さっぽろ], Sapporo [札幌], Shiseikan-Shogakko-Mae [資生館小学校前], Susukino [すすきの], Tanukikoji [狸小路]
+    tallest [147, 131, 129] m
+area packs: 1, all together 1.1 MB, biggest 1.1 MB (0_0)
+CHECK PASSED: japan-hokkaido
+japan-tohoku: 151 packs, 191.2 MB in all, middle one 0.79 MB, biggest 10.0 MB, rows 147 to 166, columns 557 to 568 (south 36.75, west 139.25, north 41.75, east 142.25)
+the biggest: 153_563 10.0 MB, 152_563 7.4 MB, 149_561 7.2 MB, 158_560 4.8 MB, 162_565 4.6 MB, 150_561 4.6 MB, 154_564 4.2 MB, 150_559 3.9 MB, 153_564 3.8 MB, 154_563 3.5 MB
+all of it: buildings 3649894 (4% with a known height, 94 over 60 m), most in one tile 971; streets 177037 km, main roads 50306 km: one-way 13%, lane count 35%, limit 15%, name or number 65%, English or a number 60%; named streets in English letters 42%; elevated 1800 km, of them 53 km two levels up or more; tunnel pieces 8337; places 132331 (25% English letters); lights 12796 (20% with a crossing name), stop signs 4719; railways 5227 km (14% elevated), stations 991 (98% English letters), level crossings 4073; water 79571, trees 47936, foot bridges 6006, driveways 8959
+what weighs: buildings 57%, roads 29%, areas 11%, places 2%, rails 0%, tunnels 0%, spots 0%, drives 0%, trees 0%, overs 0%, crossings 0%, stations 0%
+the heaviest tiles, opened: 7483_28205 in 149_564 0.2 MB, 7669_28164 in 153_563 0.1 MB, 8163_28155 in 163_563 0.1 MB, 7649_28180 in 152_563 0.1 MB
+areas with nothing on the map, so no pack: 0 ()
+Sendai (7652_28176): buildings 33421 (45% with a known height, 53 over 60 m), most in one tile 801; streets 434 km, main roads 123 km: one-way 48%, lane count 60%, limit 17%, name or number 69%, English or a number 51%; named streets in English letters 41%; elevated 3 km, of them 0 km two levels up or more; tunnel pieces 13; places 10696 (38% English letters); lights 511 (21% with a crossing name), stop signs 487; railways 33 km (39% elevated), stations 18 (100% English letters), level crossings 35; water 26, trees 3749, foot bridges 220, driveways 451
+    streets: Atagokamisugi-dori Ave. [愛宕上杉通], Ekimae-dori Ave. [駅前通], National Highway Route 45 [国道45号], Shintera-dori Ave. [新寺通], Minamimachi-dori Ave. [南町通], Aoba-dori Ave. [青葉通], 東八番丁 [-], 東四番丁線 [-]
+    stations: Aoba-dori [あおば通], Hirose-dori [広瀬通], Miyagino-dori [宮城野通], Sendai [仙台]
+    tallest [138, 100, 99] m
+area packs: 1, all together 1.6 MB, biggest 1.6 MB (0_0)
+CHECK PASSED: japan-tohoku
+japan-kanto: 56 packs, 45.4 MB in all, middle one 0.29 MB, biggest 4.6 MB, rows 81 to 148, columns 544 to 615 (south 20.25, west 136.00, north 37.25, east 154.00)
+the biggest: 145_556 4.6 MB, 145_557 4.2 MB, 145_558 3.4 MB, 146_559 3.2 MB, 147_560 3.0 MB, 145_561 2.2 MB, 145_555 2.2 MB, 145_559 2.1 MB, 139_559 1.7 MB, 146_562 1.6 MB
+all of it: buildings 434859 (6% with a known height, 14 over 60 m), most in one tile 985; streets 73035 km, main roads 18890 km: one-way 16%, lane count 59%, limit 33%, name or number 65%, English or a number 60%; named streets in English letters 63%; elevated 665 km, of them 24 km two levels up or more; tunnel pieces 2395; places 29533 (30% English letters); lights 14045 (29% with a crossing name), stop signs 4677; railways 1842 km (19% elevated), stations 347 (98% English letters), level crossings 2136; water 29762, trees 28906, foot bridges 3757, driveways 12689
+what weighs: roads 47%, buildings 29%, areas 17%, places 3%, spots 1%, drives 1%, rails 1%, tunnels 0%, trees 0%, overs 0%, crossings 0%, stations 0%
+the heaviest tiles, opened: 7262_28113 in 145_562 0.1 MB, 7266_27800 in 145_556 0.1 MB, 7280_27867 in 145_557 0.1 MB, 7324_27719 in 146_554 0.1 MB
+areas with nothing on the map, so no pack: 0 ()
+Nikko (7343_27939): buildings 249 (0% with a known height, 0 over 60 m), most in one tile 55; streets 211 km, main roads 67 km: one-way 39%, lane count 74%, limit 38%, name or number 76%, English or a number 67%; named streets in English letters 76%; elevated 2 km, of them 0 km two levels up or more; tunnel pieces 10; places 119 (24% English letters); lights 60 (45% with a crossing name), stop signs 39; railways 21 km (4% elevated), stations 4 (100% English letters), level crossings 32; water 17, trees 1771, foot bridges 24, driveways 39
+    streets: National Highway Route 119 [国道119号], Ureiheishi Hwy [例幣使街道], 市道瀬川森友線 [-], 旧日光街道 [-], National Highway Route 461 [国道461号], E81 [日光宇都宮道路], 東町通り [-], Imaichi-Ujiie Line [今市氏家線]
+    stations: 
+    tallest [11, 11, 10] m
+area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+Karuizawa side (7264_27800): buildings 12182 (8% with a known height, 2 over 60 m), most in one tile 985; streets 436 km, main roads 98 km: one-way 31%, lane count 81%, limit 56%, name or number 79%, English or a number 73%; named streets in English letters 78%; elevated 7 km, of them 1 km two levels up or more; tunnel pieces 14; places 534 (25% English letters); lights 173 (57% with a crossing name), stop signs 32; railways 40 km (44% elevated), stations 4 (100% English letters), level crossings 38; water 24, trees 127, foot bridges 109, driveways 82
+    streets: Takasaki Bypass [高崎バイパス], Ohoribata-dori [お濠端通り], Kannon-dori [観音通り], Wadabashi-dori [和田橋通り], Symphony Rd [シンフォニーロード], Sakurabashi-dori [さくら橋通り], 田町通り [-], Hachiken Rd [八間道路]
+    stations: 
+    tallest [68, 58, 49] m
+area packs: 1, all together 0.6 MB, biggest 0.6 MB (0_0)
+CHECK PASSED: japan-kanto
+japan-chubu: 143 packs, 273.6 MB in all, middle one 0.82 MB, biggest 35.8 MB, rows 138 to 153, columns 542 to 558 (south 34.50, west 135.50, north 38.50, east 139.75)
+the biggest: 140_547 35.8 MB, 141_547 15.7 MB, 141_546 9.9 MB, 139_553 8.8 MB, 140_548 8.1 MB, 139_548 7.8 MB, 151_556 7.7 MB, 141_548 6.3 MB, 138_550 6.2 MB, 146_552 5.9 MB
+all of it: buildings 5391643 (26% with a known height, 201 over 60 m), most in one tile 1378; streets 247564 km, main roads 65122 km: one-way 17%, lane count 40%, limit 18%, name or number 66%, English or a number 63%; named streets in English letters 46%; elevated 3654 km, of them 590 km two levels up or more; tunnel pieces 13291; places 131815 (28% English letters); lights 33731 (53% with a crossing name), stop signs 8174; railways 6798 km (20% elevated), stations 1722 (96% English letters), level crossings 7149; water 85241, trees 111169, foot bridges 12429, driveways 14395
+what weighs: buildings 61%, roads 26%, areas 9%, places 2%, spots 0%, rails 0%, tunnels 0%, trees 0%, drives 0%, overs 0%, stations 0%, crossings 0%
+the heaviest tiles, opened: 7213_27611 in 144_552 0.2 MB, 7038_27383 in 140_547 0.2 MB, 7080_27351 in 141_547 0.2 MB, 7057_27404 in 141_548 0.2 MB
+areas with nothing on the map, so no pack: 0 ()
+Nagoya (7034_27376): buildings 58455 (5% with a known height, 38 over 60 m), most in one tile 1378; streets 615 km, main roads 201 km: one-way 62%, lane count 80%, limit 40%, name or number 68%, English or a number 58%; named streets in English letters 76%; elevated 31 km, of them 24 km two levels up or more; tunnel pieces 13; places 3881 (34% English letters); lights 676 (70% with a crossing name), stop signs 15; railways 71 km (27% elevated), stations 23 (100% English letters), level crossings 14; water 58, trees 164, foot bridges 118, driveways 2
+    streets: Meieki Dori Ave [名駅通], Route Sotobori-dori [外堀通り], Nagoya City Road Egawa Line [名古屋市道江川線], Taikou Dori Ave [太閤通], 椿町線 [-], Sakura St [桜通], C1 [名古屋高速都心環状線], Hirokouji Dori Ave [広小路通]
+    stations: Kamejima [亀島], Kintetsu-Nagoya [近鉄名古屋], Kokusai Center (International Center) [国際センター], Meitetsu Nagoya [名鉄名古屋], Nagoya [名古屋]
+    tallest [237, 196, 180] m
+area packs: 1, all together 2.0 MB, biggest 2.0 MB (0_0)
+Takayama (7228_27450): buildings 3032 (8% with a known height, 2 over 60 m), most in one tile 508; streets 290 km, main roads 73 km: one-way 14%, lane count 37%, limit 0%, name or number 39%, English or a number 39%; named streets in English letters 61%; elevated 3 km, of them 0 km two levels up or more; tunnel pieces 7; places 414 (73% English letters); lights 98 (11% with a crossing name), stop signs 2; railways 7 km (1% elevated), stations 1 (100% English letters), level crossings 12; water 28, trees 71, foot bridges 29, driveways 30
+    streets: National Highway Route 158 [国道158号], 高山停車場線 [-], 岩井高山停車場線 [-], National Highway Route 41 [国道41号], 石浦陣屋下切線 [-], Ishiura Jinya Shimokiri Line [石浦陣屋下切線], 中橋 [-], Sanmachi-dori [三まち通り]
+    stations: Takayama [高山]
+    tallest [81, 71, 43] m
+area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
+CHECK PASSED: japan-chubu
+japan-kansai: 75 packs, 244.5 MB in all, middle one 1.31 MB, biggest 37.8 MB, rows 133 to 143, columns 537 to 547 (south 33.25, west 134.25, north 36.00, east 137.00)
+the biggest: 138_542 37.8 MB, 139_542 23.6 MB, 138_541 17.6 MB, 139_541 12.3 MB, 139_543 12.2 MB, 138_543 10.1 MB, 140_546 9.6 MB, 140_543 8.4 MB, 139_539 7.7 MB, 139_546 7.1 MB
+all of it: buildings 5502659 (19% with a known height, 718 over 60 m), most in one tile 2351; streets 163384 km, main roads 42368 km: one-way 21%, lane count 67%, limit 30%, name or number 73%, English or a number 68%; named streets in English letters 76%; elevated 3429 km, of them 962 km two levels up or more; tunnel pieces 8492; places 220876 (27% English letters); lights 33700 (42% with a crossing name), stop signs 5681; railways 6310 km (21% elevated), stations 1832 (97% English letters), level crossings 7940; water 78231, trees 87991, foot bridges 16539, driveways 14851
+what weighs: buildings 65%, roads 21%, areas 9%, places 3%, rails 0%, spots 0%, tunnels 0%, overs 0%, trees 0%, drives 0%, stations 0%, crossings 0%
+the heaviest tiles, opened: 6962_27085 in 139_541 0.4 MB, 6927_27097 in 138_541 0.3 MB, 7006_27147 in 140_542 0.3 MB, 6978_27155 in 139_543 0.3 MB
+areas with nothing on the map, so no pack: 0 ()
+Kyoto (6997_27151): buildings 82286 (5% with a known height, 0 over 60 m), most in one tile 2088; streets 527 km, main roads 128 km: one-way 47%, lane count 90%, limit 64%, name or number 93%, English or a number 87%; named streets in English letters 92%; elevated 8 km, of them 2 km two levels up or more; tunnel pieces 24; places 5919 (44% English letters); lights 447 (44% with a crossing name), stop signs 14; railways 67 km (30% elevated), stations 29 (100% English letters), level crossings 45; water 173, trees 4199, foot bridges 214, driveways 67
+    streets: Shiokoji St [塩小路通], Hachijo St [八条通], Horikawa St [堀川通], Karasuma St [烏丸通], Kawaramachi St [河原町通], Shichijo St [七条通], Shinmachi St [新町通], Takakura St [高倉通]
+    stations: Gojo [五条], Kyoto [京都]
+    tallest [47, 47, 47] m
+area packs: 1, all together 2.4 MB, biggest 2.4 MB (0_0)
+Osaka (6933_27100): buildings 45821 (65% with a known height, 215 over 60 m), most in one tile 1326; streets 598 km, main roads 266 km: one-way 49%, lane count 76%, limit 47%, name or number 70%, English or a number 56%; named streets in English letters 61%; elevated 58 km, of them 46 km two levels up or more; tunnel pieces 12; places 8331 (47% English letters); lights 1328 (23% with a crossing name), stop signs 51; railways 39 km (48% elevated), stations 52 (96% English letters), level crossings 32; water 65, trees 2179, foot bridges 259, driveways 46
+    streets: Midou Suji St [御堂筋], Sakai Suji St [堺筋], National Highway Route 25 [国道25号], Kuramae Dori St [蔵前通], Sennichimae Dori St [千日前通], 1 [阪神高速1号環状線], Daihoji-dori [大宝寺通], Unagidani Minami-dori [鰻谷南通]
+    stations: JR Namba [JR難波], Kintetsu-Nippombashi [近鉄日本橋], Namba [なんば], Nippombashi [日本橋], Osaka Namba [大阪難波], Shinsaibashi [心斎橋], Yotsubashi [四ツ橋]
+    tallest [149, 149, 148] m
+area packs: 1, all together 1.8 MB, biggest 1.8 MB (0_0)
+Nara (6937_27160): buildings 24652 (1% with a known height, 0 over 60 m), most in one tile 836; streets 355 km, main roads 80 km: one-way 44%, lane count 72%, limit 37%, name or number 71%, English or a number 62%; named streets in English letters 78%; elevated 6 km, of them 0 km two levels up or more; tunnel pieces 7; places 1360 (31% English letters); lights 154 (75% with a crossing name), stop signs 0; railways 36 km (19% elevated), stations 6 (100% English letters), level crossings 64; water 95, trees 2338, foot bridges 72, driveways 37
+    streets: National Highway Route 369 [国道369号], Sanjo-dori [三条通り], National Highway Route 24 [国道24号], Tanida Nara Line [谷田奈良線], Nara Ikoma Line [奈良生駒線], National Highway Route 308 [国道308号], みやと通り [-], 北部第５１４号線 [-]
+    stations: 
+    tallest [33, 30, 27] m
+area packs: 1, all together 0.9 MB, biggest 0.9 MB (0_0)
+CHECK PASSED: japan-kansai
+japan-chugoku: 66 packs, 111.1 MB in all, middle one 0.88 MB, biggest 17.5 MB, rows 134 to 145, columns 523 to 537 (south 33.50, west 130.75, north 36.50, east 134.50)
+the biggest: 138_535 17.5 MB, 138_533 7.3 MB, 137_533 6.2 MB, 138_534 5.5 MB, 138_536 5.0 MB, 141_533 4.9 MB, 136_525 3.6 MB, 141_536 3.2 MB, 137_532 3.2 MB, 141_532 2.9 MB
+all of it: buildings 1693146 (44% with a known height, 32 over 60 m), most in one tile 1293; streets 95734 km, main roads 24879 km: one-way 15%, lane count 60%, limit 22%, name or number 79%, English or a number 73%; named streets in English letters 82%; elevated 1234 km, of them 27 km two levels up or more; tunnel pieces 5005; places 41049 (23% English letters); lights 7497 (32% with a crossing name), stop signs 934; railways 2547 km (14% elevated), stations 495 (99% English letters), level crossings 2617; water 66422, trees 27061, foot bridges 5422, driveways 2021
+what weighs: buildings 51%, roads 32%, areas 15%, places 1%, rails 0%, tunnels 0%, spots 0%, overs 0%, trees 0%, drives 0%, crossings 0%, stations 0%
+the heaviest tiles, opened: 7091_26685 in 141_533 0.2 MB, 6930_26794 in 138_535 0.2 MB, 6931_26801 in 138_536 0.2 MB, 6896_26671 in 137_533 0.2 MB
+areas with nothing on the map, so no pack: 0 ()
+Okayama (6933_26783): buildings 45730 (38% with a known height, 15 over 60 m), most in one tile 1198; streets 521 km, main roads 108 km: one-way 56%, lane count 97%, limit 93%, name or number 69%, English or a number 60%; named streets in English letters 84%; elevated 6 km, of them 0 km two levels up or more; tunnel pieces 6; places 3306 (35% English letters); lights 488 (15% with a crossing name), stop signs 24; railways 54 km (34% elevated), stations 20 (100% English letters), level crossings 42; water 146, trees 3574, foot bridges 294, driveways 100
+    streets: National Highway Route 53 [国道53号], Okayama Station Line [岡山停車場線], あくら通り [-], Nishigawa Canal Walk Ave [西川緑道公園筋], Shimada-suji Ave [島田筋], National Highway Route 180 [国道180号], けやき通り [-], Shiyakusho-suji Ave [市役所筋]
+    stations: Nishigawaryokudokouen [西川緑道公園], Okayama Ekimae [岡山駅前], Okayama [岡山]
+    tallest [100, 84, 68] m
+area packs: 1, all together 1.9 MB, biggest 1.9 MB (0_0)
+CHECK PASSED: japan-chugoku
+japan-shikoku: 55 packs, 59.5 MB in all, middle one 0.87 MB, biggest 4.5 MB, rows 130 to 137, columns 528 to 539 (south 32.50, west 132.00, north 34.50, east 135.00)
+the biggest: 137_536 4.5 MB, 134_534 3.9 MB, 136_538 3.5 MB, 137_535 2.8 MB, 133_530 2.7 MB, 135_531 2.5 MB, 134_530 2.4 MB, 136_535 2.2 MB, 135_530 2.2 MB, 136_536 2.0 MB
+all of it: buildings 644939 (15% with a known height, 10 over 60 m), most in one tile 1126; streets 70992 km, main roads 16000 km: one-way 15%, lane count 49%, limit 22%, name or number 84%, English or a number 81%; named streets in English letters 42%; elevated 934 km, of them 87 km two levels up or more; tunnel pieces 3445; places 27083 (27% English letters); lights 7488 (17% with a crossing name), stop signs 1157; railways 1188 km (13% elevated), stations 509 (96% English letters), level crossings 1901; water 58717, trees 14936, foot bridges 4542, driveways 3330
+what weighs: roads 45%, buildings 33%, areas 18%, places 2%, tunnels 1%, rails 0%, spots 0%, overs 0%, drives 0%, trees 0%, stations 0%, crossings 0%
+the heaviest tiles, opened: 6713_26707 in 134_534 0.2 MB, 6869_26807 in 137_536 0.1 MB, 6709_26685 in 134_533 0.1 MB, 6769_26555 in 135_531 0.1 MB
+areas with nothing on the map, so no pack: 0 ()
+Matsuyama (6767_26553): buildings 24898 (1% with a known height, 1 over 60 m), most in one tile 852; streets 579 km, main roads 108 km: one-way 60%, lane count 47%, limit 14%, name or number 94%, English or a number 83%; named streets in English letters 41%; elevated 8 km, of them 2 km two levels up or more; tunnel pieces 3; places 1025 (35% English letters); lights 309 (34% with a crossing name), stop signs 1; railways 34 km (20% elevated), stations 40 (100% English letters), level crossings 134; water 91, trees 78, foot bridges 58, driveways 8
+    streets: 松山市道 花園町線 [-], Nakanokawa St. [中之川通線], Chifunemachi-Takaoka Line [千舟町高岡線], National Highway Route 11 [国道11号], Chifunemachi-Furukawa Line [千舟町古川線], 松山市道 市役所前天山線 [-], National Highway Route 56 [国道56号], Sambancho St. [三番町線]
+    stations: Ehime Pref. Office [県庁前], Ishitegawa Park [石手川公園], Katsuyamacho [勝山町], Matsuyama City Hall [市役所前], Matsuyama City [松山市], Matsuyama City [松山市駅前], Minami-Horibata [南堀端], Okaido [大街道]
+    tallest [167, 60, 60] m
+area packs: 1, all together 0.9 MB, biggest 0.9 MB (0_0)
+CHECK PASSED: japan-shikoku
+japan-kyushu: 217 packs, 216.4 MB in all, middle one 0.35 MB, biggest 14.7 MB, rows 96 to 138, columns 491 to 528 (south 24.00, west 122.75, north 34.75, east 132.25)
+the biggest: 134_521 14.7 MB, 126_522 9.2 MB, 131_522 8.0 MB, 133_522 7.5 MB, 132_521 6.9 MB, 133_521 6.9 MB, 131_519 6.5 MB, 130_522 5.5 MB, 131_523 4.9 MB, 104_510 4.4 MB
+all of it: buildings 3075809 (16% with a known height, 151 over 60 m), most in one tile 1198; streets 219752 km, main roads 50025 km: one-way 15%, lane count 37%, limit 22%, name or number 67%, English or a number 62%; named streets in English letters 39%; elevated 2548 km, of them 240 km two levels up or more; tunnel pieces 7848; places 82752 (31% English letters); lights 19173 (24% with a crossing name), stop signs 5120; railways 3906 km (16% elevated), stations 1068 (98% English letters), level crossings 4699; water 199453, trees 62686, foot bridges 9142, driveways 28891
+what weighs: buildings 45%, roads 33%, areas 18%, places 2%, drives 0%, rails 0%, tunnels 0%, spots 0%, trees 0%, overs 0%, crossings 0%, stations 0%
+the heaviest tiles, opened: 6654_26300 in 133_526 0.2 MB, 6737_26082 in 134_521 0.2 MB, 5282_25546 in 105_510 0.2 MB, 6530_26136 in 130_522 0.2 MB
+areas with nothing on the map, so no pack: 1 (140_517)
+Fukuoka (6717_26084): buildings 30444 (72% with a known height, 11 over 60 m), most in one tile 704; streets 490 km, main roads 188 km: one-way 38%, lane count 87%, limit 17%, name or number 76%, English or a number 48%; named streets in English letters 25%; elevated 31 km, of them 23 km two levels up or more; tunnel pieces 10; places 2184 (51% English letters); lights 403 (42% with a crossing name), stop signs 1; railways 42 km (49% elevated), stations 18 (100% English letters), level crossings 13; water 181, trees 805, foot bridges 152, driveways 20
+    streets: 筑紫通り [-], 住吉通り [-], National Highway Route 385 [国道385号], 空港通り [-], 大博通り [-], 博多駅前９０号線 [-], National Highway Route 3 [国道3号], 博多駅南２４２４号線 [-]
+    stations: Hakata [博多]
+    tallest [60, 59, 52] m
+area packs: 1, all together 1.4 MB, biggest 1.4 MB (0_0)
+Naha (5242_25536): buildings 30700 (16% with a known height, 11 over 60 m), most in one tile 1000; streets 487 km, main roads 147 km: one-way 49%, lane count 98%, limit 77%, name or number 66%, English or a number 66%; named streets in English letters 86%; elevated 12 km, of them 1 km two levels up or more; tunnel pieces 4; places 2067 (59% English letters); lights 806 (0% with a crossing name), stop signs 74; railways 16 km (100% elevated), stations 11 (100% English letters), level crossings 0; water 69, trees 805, foot bridges 213, driveways 33
+    streets: National Highway Route 58 [国道58号], National Highway Route 330 [国道330号], Kencho mae-dori [県庁前通り], Onari Bridge St [御成橋通り], National Highway Route 329 [国道329号], Kainan-hondori St [開南本通り], Kokusai-dori [国際通り], Prefectural Highway Route 39 [県道39号線]
+    stations: Asahibashi [旭橋], Miebashi [美栄橋], Prefectural Office [県庁前], Tsubogawa [壺川]
+    tallest [78, 71, 65] m
+area packs: 1, all together 1.3 MB, biggest 1.3 MB (0_0)
+CHECK PASSED: japan-kyushu
