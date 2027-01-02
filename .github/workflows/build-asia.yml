@@ -1,5 +1,5 @@
 # Builds street packs for Japan or Thailand from OpenStreetMap and checks them. build-asia.txt says
-# which country, which sets, and into how many jobs each is split.
+# which country, which run of fetch-asia.yml holds its map, which sets, and into how many jobs each is split.
 # It publishes NOTHING: the packs wait as this run's own files, and publish-asia.yml puts them in
 # releases later. The published packs of the United States are never touched, and one job checks that
 # the reader still turns American streets into exactly what it always did.
@@ -10,6 +10,7 @@ on:
     branches: ["build/asia**"]
 permissions:
   contents: read
+  actions: read
 env:
   STREETS_ABROAD: "1"
 jobs:
@@ -28,15 +29,18 @@ jobs:
           import json
           lines = [l.split("#")[0].split() for l in open("build-asia.txt")]
           lines = [l for l in lines if l]
-          country, sets = lines[0][0], [(l[0], int(l[1])) for l in lines[1:]]
+          country, run, sets = lines[0][0], lines[0][1], [(l[0], int(l[1])) for l in lines[1:]]
           print("country=" + country)
+          print("run=" + run)
           print("sets=" + " ".join(s for s, _ in sets))
           print("matrix=" + json.dumps({"include": [{"set": s, "share": i, "shares": n} for s, n in sets for i in range(n)]}))
           P
-      - name: Download the country once and cut out what each set needs
+      - name: Take the kept map and cut out what each set needs
         env:
           COUNTRY: ${{ steps.list.outputs.country }}
           SETS: ${{ steps.list.outputs.sets }}
+          MAP: ${{ steps.list.outputs.run }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           {
@@ -44,16 +48,8 @@ jobs:
             sudo apt-get install -y -qq osmium-tool >/dev/null 2>&1
             python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet osmium shapely numpy pyogrio
             mkdir -p region
-            get() { curl -sSL --fail --retry 8 --retry-delay 30 --retry-all-errors -o "$1" "$2"; }
-            MAPS=https://download.geofabrik.de/asia
-            get "region/$COUNTRY.poly" "$MAPS/$COUNTRY.poly"
-            if [ "$COUNTRY" = japan ]; then
-              for s in hokkaido tohoku kanto chubu kansai chugoku shikoku kyushu; do get "region/$s.poly" "$MAPS/japan/$s.poly"; done
-            fi
-            get sea.zip https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip &
-            SEA=$!
-            get country.osm.pbf "$MAPS/$COUNTRY-latest.osm.pbf"
-            wait $SEA
+            gh run download "$MAP" --name map-sea --dir got-sea && mv got-sea/sea.zip .
+            gh run download "$MAP" --name "map-$COUNTRY" --dir got && mv got/*.poly region/ && mv got/country.osm.pbf .
             date -u +%T; ls -l country.osm.pbf sea.zip; df -h . | tail -1
             osmium fileinfo -e -g data.timestamp.last country.osm.pbf
             /tmp/venv/bin/python tools/asia_plan.py "$COUNTRY" region region/plan.json "$PWD/sea.zip" $SETS
