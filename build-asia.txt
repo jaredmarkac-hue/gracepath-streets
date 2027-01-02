@@ -1,6 +1,12 @@
 # country and the run that holds its map, then each set and how many jobs build it
-thailand 53295708473
-thailand-bangkok 4
-thailand-north 4
-thailand-east 4
-thailand-south 2
+japan 53295708473
+japan-tokyo 5
+japan-hiroshima 2
+japan-hokkaido 3
+japan-tohoku 3
+japan-kanto 3
+japan-chubu 4
+japan-kansai 3
+japan-chugoku 2
+japan-shikoku 1
+japan-kyushu 3
