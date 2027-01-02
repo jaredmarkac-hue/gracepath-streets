@@ -1,178 +1,59 @@
-Build of 093fb586e1745c65a79a9b55210f5fa91213d5d8, run 52459069020
-download: success, states: success
-oregon: 496 packs, 139.1 MB in all, middle one 0.11 MB, biggest 10.5 MB (181_-491), rows 167 to 184, columns -499 to -467
-washington: 384 packs, 223.1 MB in all, middle one 0.18 MB, biggest 13.9 MB (182_-491), rows 182 to 196, columns -500 to -469
-idaho: 415 packs, 83.2 MB in all, middle one 0.11 MB, biggest 7.0 MB (174_-466), rows 167 to 196, columns -469 to -445
-montana: 760 packs, 79.9 MB in all, middle one 0.07 MB, biggest 1.9 MB (187_-457), rows 178 to 196, columns -464 to -417
-wyoming: 460 packs, 65.4 MB in all, middle one 0.09 MB, biggest 2.0 MB (164_-420), rows 163 to 179, columns -445 to -417
-colorado: 476 packs, 186.1 MB in all, middle one 0.16 MB, biggest 19.4 MB (158_-420), rows 147 to 164, columns -437 to -409
-new-mexico: 534 packs, 95.3 MB in all, middle one 0.10 MB, biggest 10.3 MB (140_-427), rows 125 to 147, columns -437 to -413
-oregon has: buildings 1457168, places 37265, lights 3821, stop signs 12981, cameras 524, trees 106959, water pieces 70279, speed limits on 88191 of 654888 road pieces, home streets 73970 km, tiles of home streets 20047, almost no houses drawn in 55% of them
-washington has: buildings 2944384, places 89868, lights 10610, stop signs 26678, cameras 2341, trees 192140, water pieces 108514, speed limits on 245132 of 1102966 road pieces, home streets 110088 km, tiles of home streets 37940, almost no houses drawn in 47% of them
-idaho has: buildings 564632, places 16129, lights 1471, stop signs 3118, cameras 497, trees 25014, water pieces 38618, speed limits on 39777 of 535050 road pieces, home streets 90778 km, tiles of home streets 26189, almost no houses drawn in 79% of them
-montana has: buildings 430735, places 15385, lights 961, stop signs 964, cameras 87, trees 52481, water pieces 76712, speed limits on 28314 of 514359 road pieces, home streets 115906 km, tiles of home streets 34886, almost no houses drawn in 89% of them
-wyoming has: buildings 328386, places 5971, lights 519, stop signs 1986, cameras 73, trees 42903, water pieces 39443, speed limits on 30210 of 322674 road pieces, home streets 49760 km, tiles of home streets 10923, almost no houses drawn in 72% of them
-colorado has: buildings 1790209, places 55044, lights 13158, stop signs 31714, cameras 2792, trees 611854, water pieces 78993, speed limits on 138852 of 925979 road pieces, home streets 120321 km, tiles of home streets 44200, almost no houses drawn in 67% of them
-new-mexico has: buildings 558256, places 21588, lights 3436, stop signs 2839, cameras 1136, trees 54761, water pieces 16234, speed limits on 51649 of 736270 road pieces, home streets 125926 km, tiles of home streets 40827, almost no houses drawn in 87% of them
-areas with nothing on the map at all, so no pack: 237 of 3762
-beside the new areas, 166_-498 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-499 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-500 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-501 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-502 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-503 has 2500 covered tiles and no pack anywhere
-beside the new areas, 166_-504 has 1400 covered tiles and no pack anywhere
-published areas beside the new ones: 109 looked at, 16400 tiles in no pack
-big roads followed across a state line: 88 run on, 1 do not
-  arizona to new-mexico 12; california to oregon 4; colorado to new-mexico 5; colorado to utah 2; colorado to wyoming 4; idaho to montana 7; idaho to nevada 1; idaho to oregon 4; idaho to utah 3; idaho to washington 22; idaho to wyoming 3; montana to wyoming 3; nevada to oregon 2; oregon to washington 14; utah to wyoming 2
-  I-10: arizona to new-mexico at 32.225, -109.050
-  I-40: arizona to new-mexico at 35.365, -109.045
-  I-5: california to oregon at 41.990, -122.610
-  I-25: colorado to new-mexico at 36.990, -104.485
-  I-70: colorado to utah at 39.190, -109.055
-  I-25: colorado to wyoming at 40.990, -104.910
-  I-15: idaho to montana at 44.555, -112.315
-  I-90: idaho to montana at 47.445, -115.695
-  I-84: idaho to oregon at 43.990, -116.935
-  I-15: idaho to utah at 41.990, -112.200
-  I-84: idaho to utah at 41.990, -112.830
-  I-90: idaho to washington at 47.695, -117.040
-  I-90: montana to wyoming at 44.995, -107.300
-  I-205: oregon to washington at 45.590, -122.550
-  I-5: oregon to washington at 45.615, -122.675
-  I-84: oregon to washington at 45.695, -121.385
-  I-80: utah to wyoming at 41.245, -111.045
-  BROKEN oregon to washington, I-84 near 45.695, -121.385
-Portland, oregon: area 182_-491 in washington, 13.9 MB; within 2 miles: buildings 20536, places 3381, lights 859, stop signs 1141, cameras 10, trees 3167, water pieces 71, speed limits on 6187 of 8150 road pieces, home streets 294 km, tiles of home streets 118, almost no houses drawn in 1% of them; streets: SW Naito Pkwy, SW 5th Ave, W Burnside St, SW 6th Ave, SW 1st Ave, Southwest Broadway
-Bend, oregon: area 176_-486 in oregon, 2.3 MB; within 2 miles: buildings 15030, places 1251, lights 38, stop signs 221, cameras 0, trees 857, water pieces 55, speed limits on 2575 of 4100 road pieces, home streets 290 km, tiles of home streets 147, almost no houses drawn in 14% of them; streets: Bend Pkwy, NW Newport Ave, NW Wall St, SW Industrial Way, SW Bond St, NW Franklin Ave
-Joseph, oregon: area 181_-469 in oregon, 0.2 MB; within 2 miles: buildings 109, places 46, lights 0, stop signs 2, cameras 0, trees 9, water pieces 17, speed limits on 10 of 330 road pieces, home streets 44 km, tiles of home streets 19, almost no houses drawn in 79% of them; streets: Wallowa Lake Hwy, W McCully Ave, E 4th St, N Main St, S Main St, Barton Heights Rd
-Government Camp, oregon: area 181_-488 in oregon, 0.2 MB; within 2 miles: buildings 372, places 27, lights 0, stop signs 10, cameras 0, trees 0, water pieces 13, speed limits on 43 of 211 road pieces, home streets 18 km, tiles of home streets 8, almost no houses drawn in 50% of them; streets: Mount Hood Hwy, E Government Camp Loop, E Multorpor Rd, E Wyeast Trl, E Steel Ln, E Alpen Way
-Cannon Beach, oregon: area 183_-496 in oregon, 0.5 MB; within 2 miles: buildings 972, places 155, lights 0, stop signs 93, cameras 0, trees 20, water pieces 178, speed limits on 178 of 538 road pieces, home streets 37 km, tiles of home streets 17, almost no houses drawn in 41% of them; streets: Oregon Coast Hwy, S Hemlock St, E Sunset Blvd, Pacific St, Fir St, N Larch St
-Seattle, washington: area 190_-490 in washington, 12.2 MB; within 2 miles: buildings 21691, places 4836, lights 601, stop signs 310, cameras 6, trees 7731, water pieces 82, speed limits on 5862 of 7616 road pieces, home streets 233 km, tiles of home streets 99, almost no houses drawn in 0% of them; streets: Boren Ave, I-5, 5th Ave, Madison St, Broadway, 4th Ave
-Spokane, washington: area 190_-470 in washington, 5.9 MB; within 2 miles: buildings 25170, places 1324, lights 213, stop signs 101, cameras 4, trees 1782, water pieces 70, speed limits on 1779 of 5536 road pieces, home streets 318 km, tiles of home streets 136, almost no houses drawn in 0% of them; streets: W Riverside Ave, W Boone Ave, W 7th Ave, S Maple St, S Lincoln St, W Main Ave
-Winthrop, washington: area 193_-481 in washington, 0.4 MB; within 2 miles: buildings 1812, places 90, lights 0, stop signs 3, cameras 0, trees 30, water pieces 49, speed limits on 41 of 562 road pieces, home streets 65 km, tiles of home streets 29, almost no houses drawn in 31% of them; streets: Highway 20, Riverside Ave, White Ave, Bluff St, Greenwood Rd, Castle Ave
-Chelan, washington: area 191_-481 in washington, 0.9 MB; within 2 miles: buildings 2679, places 138, lights 2, stop signs 27, cameras 4, trees 97, water pieces 31, speed limits on 36 of 827 road pieces, home streets 69 km, tiles of home streets 32, almost no houses drawn in 9% of them; streets: E Johnson Ave, W Noseeum, N Bradley St, W Woodin Ave, W Manson Hwy, E Woodin Ave
-Leavenworth, washington: area 190_-483 in washington, 0.8 MB; within 2 miles: buildings 3616, places 295, lights 4, stop signs 57, cameras 2, trees 315, water pieces 70, speed limits on 135 of 740 road pieces, home streets 62 km, tiles of home streets 32, almost no houses drawn in 19% of them; streets: US 2, Ski Hill Dr, Commercial St, Mine St, E Leavenworth Rd, 9th St
-Boise, idaho: area 174_-465 in idaho, 2.6 MB; within 2 miles: buildings 23683, places 907, lights 178, stop signs 253, cameras 0, trees 1299, water pieces 82, speed limits on 1150 of 4562 road pieces, home streets 302 km, tiles of home streets 130, almost no houses drawn in 0% of them; streets: W Fort St, S Capitol Blvd, S Broadway Ave, W Main St, W State St, N 15th St
-Salmon, idaho: area 180_-456 in idaho, 0.3 MB; within 2 miles: buildings 3157, places 78, lights 2, stop signs 0, cameras 0, trees 564, water pieces 53, speed limits on 0 of 721 road pieces, home streets 96 km, tiles of home streets 45, almost no houses drawn in 11% of them; streets: Salmon River Scenic Byway, Courthouse Dr, S Daisy St, Main St, Monroe St, N Saint Charles St
-Coeur d'Alene, idaho: area 190_-468 in idaho, 1.9 MB; within 2 miles: buildings 4842, places 796, lights 110, stop signs 95, cameras 9, trees 366, water pieces 109, speed limits on 276 of 2913 road pieces, home streets 166 km, tiles of home streets 69, almost no houses drawn in 30% of them; streets: Northwest Blvd, N Government Way, N 3rd St, Sherman Ave, N 4th St, W Hubbard Ave
-McCall, idaho: area 179_-465 in idaho, 0.5 MB; within 2 miles: buildings 2217, places 106, lights 2, stop signs 1, cameras 0, trees 118, water pieces 100, speed limits on 37 of 954 road pieces, home streets 113 km, tiles of home streets 58, almost no houses drawn in 52% of them; streets: E Lake St, Davis Ave, N 3rd St, Park St, Greystone Dr, N Samson Trl
-Billings, montana: area 183_-435 in montana, 1.8 MB; within 2 miles: buildings 15206, places 516, lights 107, stop signs 52, cameras 24, trees 159, water pieces 37, speed limits on 254 of 2468 road pieces, home streets 165 km, tiles of home streets 84, almost no houses drawn in 0% of them; streets: N 27th St, S 27th St, 2nd Ave N, 1st Ave S, 3rd Ave N, 1st Ave N
-Choteau, montana: area 191_-449 in montana, 0.1 MB; within 2 miles: buildings 235, places 75, lights 0, stop signs 7, cameras 0, trees 4, water pieces 2, speed limits on 37 of 460 road pieces, home streets 56 km, tiles of home streets 20, almost no houses drawn in 85% of them; streets: Main Ave S, W Division St, 1st St SW, 2nd St NE, 1st St NE, 4th Ave SW
-Polson, montana: area 190_-457 in montana, 0.4 MB; within 2 miles: buildings 929, places 52, lights 3, stop signs 1, cameras 3, trees 10, water pieces 95, speed limits on 20 of 660 road pieces, home streets 79 km, tiles of home streets 39, almost no houses drawn in 62% of them; streets: Main St, 12th Ave E, 14th Ave E, 13th Ave E, 1st St E, 2nd St E
-Whitefish, montana: area 193_-458 in montana, 0.8 MB; within 2 miles: buildings 4327, places 198, lights 8, stop signs 4, cameras 0, trees 328, water pieces 83, speed limits on 121 of 1301 road pieces, home streets 110 km, tiles of home streets 63, almost no houses drawn in 25% of them; streets: Baker Ave, Spokane Ave, Edgewood Pl, E 2nd St, Park Ave, Railway St
-Cheyenne, wyoming: area 164_-420 in wyoming, 2.0 MB; within 2 miles: buildings 14128, places 493, lights 130, stop signs 149, cameras 16, trees 1215, water pieces 23, speed limits on 186 of 4252 road pieces, home streets 193 km, tiles of home streets 88, almost no houses drawn in 2% of them; streets: Carey Ave, Pioneer Ave, Thomes Ave, Warren Ave, Evans Ave, Central Ave
-Lusk, wyoming: area 171_-418 in wyoming, 0.1 MB; within 2 miles: buildings 1808, places 39, lights 2, stop signs 0, cameras 2, trees 494, water pieces 4, speed limits on 28 of 384 road pieces, home streets 43 km, tiles of home streets 16, almost no houses drawn in 12% of them; streets: S Main St, US Highway 20, E 3rd St, S Diamond Ave, S Oak St, 3rd Ave
-Jackson, wyoming: area 173_-444 in wyoming, 0.7 MB; within 2 miles: buildings 3328, places 311, lights 16, stop signs 25, cameras 26, trees 1, water pieces 32, speed limits on 134 of 957 road pieces, home streets 61 km, tiles of home streets 34, almost no houses drawn in 15% of them; streets: Saddle Butte Dr, W Broadway Ave, Flat Creek Dr, N Cache St, Snow King Loop, Pine Dr
-Old Faithful, wyoming: area 177_-444 in wyoming, 0.3 MB; within 2 miles: buildings 185, places 30, lights 0, stop signs 1, cameras 0, trees 124, water pieces 73, speed limits on 67 of 174 road pieces, home streets 1 km, tiles of home streets 0, almost no houses drawn in 0% of them; streets: Old Faithful Rd, Grand Loop Rd, Geyser Ave, Pyramid Rd
-Denver, colorado: area 158_-420 in colorado, 19.4 MB; within 2 miles: buildings 41108, places 4172, lights 799, stop signs 1418, cameras 23, trees 52398, water pieces 100, speed limits on 2579 of 9824 road pieces, home streets 281 km, tiles of home streets 135, almost no houses drawn in 0% of them; streets: N Speer Blvd, W Colfax Ave, North Broadway, N Lincoln St, 16th St, Bannock St
-Lamar, colorado: area 152_-411 in colorado, 0.4 MB; within 2 miles: buildings 887, places 219, lights 16, stop signs 56, cameras 0, trees 277, water pieces 87, speed limits on 256 of 1149 road pieces, home streets 109 km, tiles of home streets 43, almost no houses drawn in 58% of them; streets: S Main St, N Main St, S 13th St, W Olive St, S 5th St, Willow Valley
-Grand Lake, colorado: area 161_-424 in colorado, 0.2 MB; within 2 miles: buildings 1686, places 49, lights 0, stop signs 21, cameras 1, trees 0, water pieces 68, speed limits on 38 of 437 road pieces, home streets 45 km, tiles of home streets 27, almost no houses drawn in 0% of them; streets: Grand Ave, Lake Ave, W Portal Rd, Park Ave, Mountain Ave, Trail Ridge Rd
-Dillon, colorado: area 158_-425 in colorado, 1.0 MB; within 2 miles: buildings 481, places 125, lights 23, stop signs 12, cameras 11, trees 25, water pieces 89, speed limits on 216 of 839 road pieces, home streets 57 km, tiles of home streets 28, almost no houses drawn in 64% of them; streets: I-70, Lake Dillon Dr, La Bonte St, N Dillon Dam Rd, Tenderfoot St, Straight Creek Dr
-Durango, colorado: area 149_-432 in colorado, 0.7 MB; within 2 miles: buildings 5626, places 267, lights 40, stop signs 3, cameras 16, trees 543, water pieces 48, speed limits on 840 of 1222 road pieces, home streets 92 km, tiles of home streets 41, almost no houses drawn in 2% of them; streets: Camino del Rio, W College Dr, E 3rd Ave, Main Ave, W U.S. Highway 160, E 2nd Ave
-Albuquerque, new-mexico: area 140_-427 in new-mexico, 10.3 MB; within 2 miles: buildings 18974, places 1121, lights 332, stop signs 145, cameras 56, trees 1505, water pieces 47, speed limits on 1542 of 7229 road pieces, home streets 250 km, tiles of home streets 125, almost no houses drawn in 0% of them; streets: Central Ave NW, 8th St SW, Broadway Blvd NE, Lomas Blvd NW, Broadway Blvd SE, 2nd St NW
-Tucumcari, new-mexico: area 140_-415 in new-mexico, 0.2 MB; within 2 miles: buildings 1761, places 129, lights 5, stop signs 8, cameras 1, trees 912, water pieces 18, speed limits on 61 of 1126 road pieces, home streets 102 km, tiles of home streets 40, almost no houses drawn in 52% of them; streets: S 1st St, E Main St, S 4th St, S Rock Island St, E Smith Ave, E Tucumcari Blvd
-Elephant Butte, new-mexico: area 132_-429 in new-mexico, 0.3 MB; within 2 miles: buildings 228, places 42, lights 4, stop signs 1, cameras 0, trees 0, water pieces 59, speed limits on 613 of 835 road pieces, home streets 92 km, tiles of home streets 44, almost no houses drawn in 89% of them; streets: Lakeshore Rd, Warm Springs Blvd, San Andres Dr, San Mateo Ave, Turtleback Pkwy, Country Club Blvd
-Red River, new-mexico: area 146_-422 in new-mexico, 0.3 MB; within 2 miles: buildings 560, places 55, lights 0, stop signs 1, cameras 3, trees 3, water pieces 9, speed limits on 0 of 245 road pieces, home streets 23 km, tiles of home streets 11, almost no houses drawn in 27% of them; streets: Main St, High St, Pioneer Creek Rd, Oro Fino St, Caribel Trl, Tenderfoot Trl
+Build of 4331f5e39ae1c16909a015d4d1fc35afe2759a68, run 53296620885
+download: success, home: success, packs: success
+HOME SAME: 2500 American tiles read by both readers, 0 differ
+thailand-bangkok: 34 packs, 59.9 MB in all, middle one 0.99 MB, biggest 9.1 MB, rows 50 to 57, columns 400 to 404 (south 12.50, west 100.00, north 14.50, east 101.25)
+the biggest: 54_402 9.1 MB, 55_402 8.6 MB, 55_401 5.0 MB, 54_401 4.8 MB, 57_402 3.1 MB, 56_402 2.7 MB, 55_400 2.4 MB, 54_403 2.2 MB, 55_403 1.9 MB, 51_403 1.8 MB
+all of it: buildings 685077 (4% with a known height, 783 over 60 m), most in one tile 1699; streets 134503 km, main roads 17763 km: one-way 57%, lane count 35%, limit 16%, name or number 93%, English or a number 90%; named streets in English letters 72%; elevated 2250 km, of them 783 km two levels up or more; tunnel pieces 144; places 43450 (79% English letters); lights 1836 (1% with a crossing name), stop signs 76; railways 1781 km (28% elevated), stations 323 (99% English letters), level crossings 836; water 31268, trees 27353, foot bridges 6258, driveways 19325
+what weighs: roads 60%, buildings 28%, areas 7%, places 3%, drives 1%, overs 0%, rails 0%, trees 0%, spots 0%, stations 0%, crossings 0%, tunnels 0%
+the heaviest tiles, opened: 2752_20111 in 55_402 0.2 MB, 2750_20099 in 55_401 0.2 MB, 2747_20102 in 54_402 0.2 MB, 2764_20173 in 55_403 0.1 MB
+areas with nothing on the map, so no pack: 0 ()
+drive, a day in the middle of Bangkok: 3 areas, 18.9 MB (54_402 9.1, 54_401 4.8, 55_401 5.0)
+drive, Suvarnabhumi to Sukhumvit: 2 areas, 11.3 MB (54_403 2.2, 54_402 9.1)
+drive, Bangkok to Ayutthaya: 4 areas, 23.5 MB (54_402 9.1, 55_402 8.6, 56_402 2.7, 57_402 3.1)
+drive, Bangkok to Pattaya: 5 areas, 15.3 MB (54_402 9.1, 54_403 2.2, 53_403 1.0, 52_403 1.2, 51_403 1.8)
+Sukhumvit Asok (2747_20112): buildings 18787 (19% with a known height, 324 over 60 m), most in one tile 1247; streets 525 km, main roads 142 km: one-way 83%, lane count 63%, limit 59%, name or number 99%, English or a number 99%; named streets in English letters 95%; elevated 49 km, of them 26 km two levels up or more; tunnel pieces 4; places 3676 (96% English letters); lights 63 (3% with a crossing name), stop signs 3; railways 36 km (64% elevated), stations 16 (100% English letters), level crossings 31; water 349, trees 2600, foot bridges 290, driveways 1431
+    streets: Sukhumvit Rd [ถนนสุขุมวิท], Asok Montri Rd [ถนนอโศกมนตรี], Ratchadaphisek Rd [ถนนรัชดาภิเษก], Soi Sukhumvit 15 [ซอยสุขุมวิท 15], Soi Sukhumvit 19 [ซอยสุขุมวิท 19], Soi Sukhumvit 21 Soi 1 [ซอยสุขุมวิท 21 ซอย 1], Soi Sukhumvit 8 [ซอยสุขุมวิท 8], Soi Suk Chai [ซอยสุขใจ]
+    stations: Asok [อโศก], Nana [นานา], Phrom Phong [พร้อมพงษ์], Sukhumvit [สุขุมวิท]
+    tallest [177, 165, 161] m
+area packs: 1, all together 0.9 MB, biggest 0.9 MB (0_0)
+Siam (2749_20106): buildings 23305 (25% with a known height, 150 over 60 m), most in one tile 1004; streets 568 km, main roads 167 km: one-way 81%, lane count 68%, limit 81%, name or number 100%, English or a number 100%; named streets in English letters 96%; elevated 51 km, of them 38 km two levels up or more; tunnel pieces 6; places 5054 (84% English letters); lights 91 (3% with a crossing name), stop signs 5; railways 51 km (50% elevated), stations 21 (100% English letters), level crossings 44; water 412, trees 6260, foot bridges 409, driveways 1459
+    streets: Phaya Thai Rd [ถนนพญาไท], Rama I Rd [ถนนพระรามที่ 1], Phetchaburi Rd [ถนนเพชรบุรี], Soi Chulalongkorn 9 [ซอยจุฬาลงกรณ์ 9], Soi Chulalongkorn 12 [ซอยจุฬาลงกรณ์ 12], Soi Chulalongkorn 13 [ซอยจุฬาลงกรณ์ 13], Henri Dunant Rd [ถนนอังรีดูนังต์], Soi Chulalongkorn 64 [ซอยจุฬาลงกรณ์ 64]
+    stations: National Stadium [สนามกีฬาแห่งชาติ], Ratchathewi [ราชเทวี], Siam [สยาม]
+    tallest [139, 123, 119] m
+area packs: 1, all together 1.1 MB, biggest 1.1 MB (0_0)
+Grand Palace (2750_20098): buildings 21772 (20% with a known height, 9 over 60 m), most in one tile 1235; streets 503 km, main roads 124 km: one-way 68%, lane count 52%, limit 85%, name or number 100%, English or a number 100%; named streets in English letters 93%; elevated 18 km, of them 10 km two levels up or more; tunnel pieces 2; places 3744 (74% English letters); lights 76 (0% with a crossing name), stop signs 11; railways 12 km (83% elevated), stations 9 (100% English letters), level crossings 2; water 145, trees 3855, foot bridges 222, driveways 324
+    streets: Rachini Rd [ถนนราชินี], Atsadang Rd [ถนนอัษฎางค์], Ratchadamnoen Klang Ave [ถนนราชดำเนินกลาง], Maha Rat Rd [ถนนมหาราช], Charoen Krung Rd [ถนนเจริญกรุง], Ratchadamnoen Nai Ave [ถนนราชดำเนินใน], Na Phra That Rd [ถนนหน้าพระธาตุ], Tanao Rd [ถนนตะนาว]
+    stations: 
+    tallest [49, 30, 27] m
+area packs: 1, all together 0.9 MB, biggest 0.9 MB (0_0)
+Khao San (2751_20099): buildings 24070 (17% with a known height, 8 over 60 m), most in one tile 1235; streets 493 km, main roads 132 km: one-way 67%, lane count 50%, limit 85%, name or number 100%, English or a number 100%; named streets in English letters 95%; elevated 22 km, of them 14 km two levels up or more; tunnel pieces 2; places 3778 (73% English letters); lights 89 (0% with a crossing name), stop signs 11; railways 15 km (28% elevated), stations 8 (100% English letters), level crossings 1; water 183, trees 4002, foot bridges 243, driveways 377
+    streets: Ratchadamnoen Klang Ave [ถนนราชดำเนินกลาง], Bamrung Mueang Rd [ถนนบำรุงเมือง], Rachini Rd [ถนนราชินี], Dinso Rd [ถนนดินสอ], Somdet Phra Pinklao Rd [ถนนสมเด็จพระปิ่นเกล้า], Atsadang Rd [ถนนอัษฎางค์], Phra Sumen Rd [ถนนพระสุเมรุ], Ratchadamnoen Nai Ave [ถนนราชดำเนินใน]
+    stations: 
+    tallest [30, 23, 23] m
+area packs: 1, all together 1.0 MB, biggest 1.0 MB (0_0)
+Silom (2745_20106): buildings 28960 (29% with a known height, 200 over 60 m), most in one tile 1004; streets 532 km, main roads 150 km: one-way 75%, lane count 69%, limit 83%, name or number 100%, English or a number 100%; named streets in English letters 98%; elevated 37 km, of them 23 km two levels up or more; tunnel pieces 5; places 5568 (86% English letters); lights 86 (3% with a crossing name), stop signs 5; railways 37 km (53% elevated), stations 17 (100% English letters), level crossings 16; water 371, trees 9006, foot bridges 371, driveways 2324
+    streets: Rama IV Rd [ถนนพระรามที่ 4], Si Lom Rd [ถนนสีลม], Naradhiwas Rajanagarindra Rd [ถนนนราธิวาสราชนครินทร์], Ratchadamri Rd [ถนนราชดำริ], Henri Dunant Rd [ถนนอังรีดูนังต์], Sathon Tai Rd [ถนนสาทรใต้], Sathon Nuea Rd [ถนนสาทรเหนือ], Soi Si Lom 5 [ซอยสีลม 5]
+    stations: Chong Nonsi [ช่องนนทรี], Saint Louis [เซนต์หลุยส์], Sala Daeng [ศาลาแดง], Sam Yan [สามย่าน], Si Lom [สีลม]
+    tallest [238, 206, 183] m
 area packs: 1, all together 1.3 MB, biggest 1.3 MB (0_0)
-area packs: 1, all together 0.8 MB, biggest 0.8 MB (0_0)
-area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
-area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
+Suvarnabhumi (2738_20150): buildings 314 (4% with a known height, 0 over 60 m), most in one tile 27; streets 197 km, main roads 16 km: one-way 100%, lane count 100%, limit 32%, name or number 100%, English or a number 100%; named streets in English letters 65%; elevated 14 km, of them 3 km two levels up or more; tunnel pieces 0; places 107 (97% English letters); lights 4 (0% with a crossing name), stop signs 1; railways 3 km (48% elevated), stations 3 (67% English letters), level crossings 0; water 156, trees 59, foot bridges 10, driveways 54
+    streets: Suvarnabhumi 1 Rd [ถนนสุวรรณภูมิ 1], ถนนสุวรรณภูมิ 5 [-], ถนนสุวรรณภูมิ 7 [-]
+    stations: Suvarnabhumi [สุวรรณภูมิ], อาคารผู้โดยสารหลัก [-]
+    tallest [20, 20, 14] m
 area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 1.4 MB, biggest 1.4 MB (0_0)
-area packs: 1, all together 1.2 MB, biggest 1.2 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+Don Mueang (2782_20121): buildings 1478 (2% with a known height, 0 over 60 m), most in one tile 202; streets 447 km, main roads 71 km: one-way 84%, lane count 49%, limit 34%, name or number 99%, English or a number 99%; named streets in English letters 86%; elevated 23 km, of them 13 km two levels up or more; tunnel pieces 0; places 173 (84% English letters); lights 5 (0% with a crossing name), stop signs 0; railways 45 km (75% elevated), stations 6 (100% English letters), level crossings 8; water 126, trees 61, foot bridges 67, driveways 35
+    streets: Phahon Yothin Rd [ถนนพหลโยธิน], Soi Vejayantarungsarit [ซอยเวชยันตรังสฤษฏ์], Vibhavadi Rangsit Rd [ถนนวิภาวดีรังสิต], Kamphaeng Phet 6 Rd [ถนนกำแพงเพชร 6], 31 [ทางยกระดับอุตราภิมุข], Thewarit Phanluek Rd [ถนนเทวฤทธิ์พันลึก], Choet Wutthakat Rd [ถนนเชิดวุฒากาศ]
+    stations: 
+    tallest [9, 9, 9] m
 area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
-area packs: 1, all together 0.3 MB, biggest 0.3 MB (0_0)
-area packs: 1, all together 1.0 MB, biggest 1.0 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
+Ayutthaya (2870_20113): buildings 28461 (0% with a known height, 0 over 60 m), most in one tile 849; streets 336 km, main roads 77 km: one-way 47%, lane count 73%, limit 0%, name or number 99%, English or a number 99%; named streets in English letters 100%; elevated 4 km, of them 0 km two levels up or more; tunnel pieces 0; places 711 (98% English letters); lights 80 (0% with a crossing name), stop signs 0; railways 16 km (5% elevated), stations 1 (100% English letters), level crossings 9; water 439, trees 2586, foot bridges 101, driveways 674
+    streets: Naresuan Rd [ถนนนเรศวร], Pridi Banomyong Rd [ถนนปรีดี พนมยงค์], Si Sanphet Rd [ถนนศรีสรรเพชญ์], Chikun Rd [ถนนชีกุน], Pa Thon Rd [ถนนป่าโทน], Ho Rattanachai Rd [ถนนหอรัตนไชย], Khlong Makham Riang Rd [ถนนคลองมะขามเรียง], Soi Bang Ian 10 [ซอยบางเอียน 10]
+    stations: 
+    tallest [17, 14, 11] m
+area packs: 1, all together 0.9 MB, biggest 0.9 MB (0_0)
+Pattaya (2585_20175): buildings 7181 (6% with a known height, 34 over 60 m), most in one tile 424; streets 310 km, main roads 45 km: one-way 58%, lane count 97%, limit 7%, name or number 100%, English or a number 100%; named streets in English letters 95%; elevated 0 km, of them 0 km two levels up or more; tunnel pieces 1; places 4277 (98% English letters); lights 99 (0% with a crossing name), stop signs 0; railways 0 km (100% elevated), stations 0 (none English letters), level crossings 0; water 51, trees 139, foot bridges 20, driveways 358
+    streets: Chalermphrakiat Rd [ถนนเฉลิมพระเกียรติ], Pattaya Sai Song Rd [ถนนพัทยาสายสอง], Thappraya Rd [ถนนทัพพระยา], Pattaya Tai Rd [ถนนพัทยาใต้], Pattaya Sai Nueng Rd [ถนนพัทยาสายหนึ่ง], Pattaya Sai Song 18 [พัทยาสายสอง 18], Soi SipChet (Pattaya Sai Song 16) [พัทยาสายสอง 16], Chalermphrakiat 22 [เฉลิมพระเกียรติ 22]
+    stations: 
+    tallest [145, 103, 103] m
 area packs: 1, all together 0.4 MB, biggest 0.4 MB (0_0)
-area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
-area packs: 1, all together 0.6 MB, biggest 0.6 MB (0_0)
-area packs: 1, all together 0.0 MB, biggest 0.0 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
-area packs: 1, all together 0.7 MB, biggest 0.7 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.2 MB, biggest 0.2 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 3.0 MB, biggest 3.0 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.3 MB, biggest 0.3 MB (0_0)
-area packs: 1, all together 1.0 MB, biggest 1.0 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-area packs: 1, all together 0.1 MB, biggest 0.1 MB (0_0)
-oregon: 496 packs, 133.3 MB today; 496 packs, 139.1 MB new, +4.4%
-181_-491: 10.11 to 10.51 MB, streets 4750 to 4750 km, names 5943 to 5943, buildings 205664 to 205693; bike lanes 479.1 km, parking structures 30, driveways 16350
-181_-492: 7.80 to 8.08 MB, streets 3622 to 3622 km, names 4850 to 4850, buildings 127196 to 127192; bike lanes 366.9 km, parking structures 11, driveways 9671
-182_-492: 6.14 to 6.39 MB, streets 2596 to 2596 km, names 3485 to 3485, buildings 97238 to 97238; bike lanes 237.3 km, parking structures 27, driveways 7533
-170_-498: 0.18 to 0.19 MB, streets 256 to 256 km, names 98 to 98, buildings 388 to 388; bike lanes 0.9 km, parking structures 0, driveways 85
-176_-489: 0.21 to 0.22 MB, streets 214 to 214 km, names 32 to 32, buildings 722 to 722; bike lanes 0.0 km, parking structures 0, driveways 267
-177_-486: 0.40 to 0.42 MB, streets 518 to 518 km, names 384 to 384, buildings 2889 to 2889; bike lanes 1.4 km, parking structures 0, driveways 550
-176_-493: 5.42 to 5.59 MB, streets 2706 to 2706 km, names 2617 to 2617, buildings 93258 to 93258; bike lanes 263.0 km, parking structures 13, driveways 6136
-driveways weigh 3.4% of the squares looked at
-READY: oregon can take the place of oregon-1
-washington: 384 packs, 213.9 MB today; 384 packs, 223.1 MB new, +4.3%
-182_-491: 13.69 to 13.91 MB, streets 6684 to 6684 km, names 3753 to 3753, buildings 285595 to 285596; bike lanes 745.7 km, parking structures 98, driveways 7349
-190_-490: 11.94 to 12.20 MB, streets 4402 to 4402 km, names 2458 to 2458, buildings 231355 to 231356; bike lanes 452.5 km, parking structures 82, driveways 13854
-190_-489: 10.43 to 10.74 MB, streets 4662 to 4662 km, names 3132 to 3132, buildings 157636 to 157636; bike lanes 372.3 km, parking structures 68, driveways 11079
-185_-497: 0.54 to 0.55 MB, streets 297 to 297 km, names 491 to 491, buildings 10591 to 10591; bike lanes 5.2 km, parking structures 0, driveways 381
-194_-479: 0.19 to 0.20 MB, streets 321 to 321 km, names 107 to 107, buildings 603 to 603; bike lanes 0.0 km, parking structures 0, driveways 182
-188_-490: 8.53 to 8.78 MB, streets 5018 to 5018 km, names 2289 to 2289, buildings 181829 to 181829; bike lanes 124.6 km, parking structures 13, driveways 8637
-189_-473: 0.14 to 0.15 MB, streets 309 to 309 km, names 61 to 61, buildings 648 to 648; bike lanes 0.0 km, parking structures 0, driveways 72
-driveways weigh 2.1% of the squares looked at
-READY: washington can take the place of washington-1
-idaho: 415 packs, 81.1 MB today; 415 packs, 83.2 MB new, +2.6%
-174_-466: 6.83 to 6.97 MB, streets 4655 to 4655 km, names 8922 to 8922, buildings 146330 to 146336; bike lanes 240.3 km, parking structures 1, driveways 3793
-174_-467: 2.78 to 2.90 MB, streets 3395 to 3395 km, names 5013 to 5013, buildings 49348 to 49348; bike lanes 21.9 km, parking structures 2, driveways 3631
-174_-465: 2.51 to 2.56 MB, streets 1868 to 1868 km, names 2154 to 2154, buildings 52749 to 52749; bike lanes 219.3 km, parking structures 24, driveways 1285
-169_-455: 0.13 to 0.14 MB, streets 417 to 417 km, names 72 to 72, buildings 25 to 25; bike lanes 0.0 km, parking structures 0, driveways 4
-180_-465: 0.12 to 0.12 MB, streets 180 to 180 km, names 20 to 20, buildings 8 to 8; bike lanes 7.5 km, parking structures 0, driveways 7
-185_-466: 0.22 to 0.22 MB, streets 538 to 538 km, names 240 to 240, buildings 495 to 495; bike lanes 0.0 km, parking structures 0, driveways 11
-187_-467: 0.26 to 0.28 MB, streets 512 to 512 km, names 103 to 103, buildings 161 to 161; bike lanes 0.0 km, parking structures 0, driveways 271
-driveways weigh 2.2% of the squares looked at
-READY: idaho can take the place of idaho-1
-montana: 760 packs, 78.3 MB today; 760 packs, 79.9 MB new, +2.0%
-183_-435: 1.81 to 1.83 MB, streets 1461 to 1462 km, names 1558 to 1558, buildings 45514 to 45509; bike lanes 23.5 km, parking structures 8, driveways 465
-187_-457: 1.81 to 1.86 MB, streets 1537 to 1537 km, names 1436 to 1436, buildings 33137 to 33137; bike lanes 48.6 km, parking structures 1, driveways 1415
-182_-445: 1.77 to 1.82 MB, streets 1554 to 1554 km, names 1499 to 1499, buildings 31724 to 31724; bike lanes 34.4 km, parking structures 2, driveways 1209
-182_-427: 0.12 to 0.13 MB, streets 200 to 200 km, names 37 to 37, buildings 1112 to 1112; bike lanes 0.0 km, parking structures 0, driveways 337
-191_-427: 0.15 to 0.15 MB, streets 96 to 96 km, names 42 to 42, buildings 0 to 0; bike lanes 0.0 km, parking structures 0, driveways 1
-192_-443: 0.10 to 0.10 MB, streets 210 to 210 km, names 17 to 17, buildings 213 to 213; bike lanes 0.0 km, parking structures 0, driveways 4
-193_-445: 0.17 to 0.17 MB, streets 334 to 334 km, names 13 to 13, buildings 7 to 7; bike lanes 0.0 km, parking structures 0, driveways 3
-driveways weigh 1.9% of the squares looked at
-READY: montana can take the place of montana-1
-wyoming: 460 packs, 64.2 MB today; 460 packs, 65.4 MB new, +2.0%
-164_-420: 1.88 to 1.96 MB, streets 2011 to 2011 km, names 1457 to 1457, buildings 37877 to 37877; bike lanes 8.9 km, parking structures 5, driveways 2366
-171_-426: 1.33 to 1.34 MB, streets 1499 to 1499 km, names 1216 to 1216, buildings 33234 to 33234; bike lanes 1.1 km, parking structures 3, driveways 334
-174_-444: 1.16 to 1.23 MB, streets 333 to 333 km, names 242 to 242, buildings 3885 to 3885; bike lanes 24.0 km, parking structures 0, driveways 2520
-165_-426: 0.26 to 0.26 MB, streets 271 to 271 km, names 60 to 60, buildings 90 to 90; bike lanes 0.0 km, parking structures 0, driveways 64
-176_-427: 0.11 to 0.11 MB, streets 329 to 329 km, names 24 to 24, buildings 30 to 30; bike lanes 0.0 km, parking structures 0, driveways 27
-177_-433: 0.19 to 0.20 MB, streets 341 to 341 km, names 129 to 129, buildings 2266 to 2266; bike lanes 0.0 km, parking structures 0, driveways 191
-178_-432: 0.11 to 0.11 MB, streets 226 to 226 km, names 33 to 33, buildings 489 to 489; bike lanes 0.0 km, parking structures 0, driveways 108
-driveways weigh 3.4% of the squares looked at
-READY: wyoming can take the place of wyoming-1
-colorado: 476 packs, 180.0 MB today; 476 packs, 186.1 MB new, +3.4%
-158_-420: 18.96 to 19.40 MB, streets 7743 to 7760 km, names 5142 to 5142, buildings 305739 to 305737; bike lanes 440.4 km, parking structures 277, driveways 17318
-159_-421: 11.12 to 11.33 MB, streets 5843 to 5843 km, names 4261 to 4261, buildings 177322 to 177322; bike lanes 498.7 km, parking structures 24, driveways 10679
-158_-421: 8.59 to 8.74 MB, streets 5386 to 5387 km, names 3299 to 3299, buildings 141611 to 141611; bike lanes 283.8 km, parking structures 28, driveways 4694
-150_-434: 0.24 to 0.24 MB, streets 257 to 257 km, names 31 to 31, buildings 386 to 386; bike lanes 0.0 km, parking structures 0, driveways 23
-162_-414: 0.40 to 0.41 MB, streets 672 to 672 km, names 83 to 83, buildings 1606 to 1606; bike lanes 0.0 km, parking structures 0, driveways 193
-163_-409: 0.16 to 0.16 MB, streets 457 to 457 km, names 50 to 50, buildings 776 to 776; bike lanes 0.0 km, parking structures 0, driveways 73
-160_-420: 1.05 to 1.11 MB, streets 2396 to 2396 km, names 1141 to 1141, buildings 6972 to 6972; bike lanes 17.9 km, parking structures 0, driveways 1573
-driveways weigh 2.0% of the squares looked at
-READY: colorado can take the place of colorado-1
-new-mexico: 534 packs, 93.5 MB today; 534 packs, 95.3 MB new, +2.0%
-140_-427: 10.19 to 10.27 MB, streets 7315 to 7315 km, names 8772 to 8772, buildings 222332 to 222332; bike lanes 558.4 km, parking structures 36, driveways 3208
-142_-424: 2.33 to 2.48 MB, streets 1685 to 1685 km, names 2175 to 2175, buildings 33596 to 33596; bike lanes 101.0 km, parking structures 6, driveways 5606
-147_-433: 1.58 to 1.70 MB, streets 1321 to 1321 km, names 843 to 849, buildings 13582 to 13660; bike lanes 3.2 km, parking structures 0, driveways 3566
-131_-423: 0.30 to 0.30 MB, streets 701 to 701 km, names 460 to 460, buildings 401 to 401; bike lanes 0.0 km, parking structures 0, driveways 39
-137_-432: 0.14 to 0.14 MB, streets 272 to 272 km, names 3 to 3, buildings 8 to 8; bike lanes 0.0 km, parking structures 0, driveways 3
-139_-419: 0.20 to 0.20 MB, streets 631 to 631 km, names 119 to 119, buildings 1343 to 1343; bike lanes 0.0 km, parking structures 0, driveways 6
-138_-417: 0.11 to 0.11 MB, streets 460 to 460 km, names 43 to 43, buildings 3 to 3; bike lanes 0.0 km, parking structures 0, driveways 0
-driveways weigh 2.2% of the squares looked at
-READY: new-mexico can take the place of new-mexico-1
-CHECK PASSED
+CHECK PASSED: thailand-bangkok
