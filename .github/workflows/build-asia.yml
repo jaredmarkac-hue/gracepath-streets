@@ -22,6 +22,7 @@ jobs:
       sets: ${{ steps.list.outputs.sets }}
       country: ${{ steps.list.outputs.country }}
       run: ${{ steps.list.outputs.run }}
+      sea: ${{ steps.list.outputs.sea }}
       names: ${{ steps.list.outputs.names }}
     steps:
       - uses: actions/checkout@v4
@@ -31,9 +32,10 @@ jobs:
           import json
           lines = [l.split("#")[0].split() for l in open("build-asia.txt")]
           lines = [l for l in lines if l]
-          country, run, sets = lines[0][0], lines[0][1], [(l[0], int(l[1])) for l in lines[1:]]
+          country, run, sea, sets = lines[0][0], lines[0][1], lines[0][-1], [(l[0], int(l[1])) for l in lines[1:]]
           print("country=" + country)
           print("run=" + run)
+          print("sea=" + sea)
           print("sets=" + " ".join(s for s, _ in sets))
           print("names=" + json.dumps([s for s, _ in sets]))
           print("matrix=" + json.dumps({"include": [{"set": s, "share": i, "shares": n} for s, n in sets for i in range(n)]}))
@@ -54,6 +56,7 @@ jobs:
           COUNTRY: ${{ needs.list.outputs.country }}
           SETS: ${{ matrix.set }}
           MAP: ${{ needs.list.outputs.run }}
+          SEA: ${{ needs.list.outputs.sea }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
@@ -62,7 +65,7 @@ jobs:
             sudo apt-get install -y -qq osmium-tool >/dev/null 2>&1
             python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet osmium shapely numpy pyogrio
             mkdir -p region
-            gh run download "$MAP" --name map-sea --dir got-sea && mv got-sea/sea.zip .
+            gh run download "$SEA" --name map-sea --dir got-sea && mv got-sea/sea.zip .
             gh run download "$MAP" --name "map-$COUNTRY" --dir got && mv got/*.poly region/ && mv got/country.osm.pbf .
             date -u +%T; ls -l country.osm.pbf sea.zip; df -h . | tail -1
             osmium fileinfo -e -g data.timestamp.last country.osm.pbf

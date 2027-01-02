@@ -1,4 +1,4 @@
-# Downloads the free map of Japan and Thailand and the sea once, and keeps them for a few days as this
+# Downloads the free map of Japan once (Thailand's and the sea are kept by an earlier run of this file), and keeps them for a few days as this
 # run's own files, so every build after it uses the same copy and asks the map's home for nothing more.
 # It builds and publishes nothing. Runs only when a branch named build/map-asia... is pushed.
 name: Keep a copy of Japan's and Thailand's map (no release)
@@ -8,27 +8,25 @@ on:
 permissions:
   contents: read
 jobs:
-  sea:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - run: |
-          mkdir map && curl -sSL --fail --retry 5 --retry-delay 30 --retry-all-errors -o map/sea.zip https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip
-          ls -l map
-      - uses: actions/upload-artifact@v4
-        with: { name: map-sea, path: map/, retention-days: 7, compression-level: 0 }
   country:
     strategy:
       fail-fast: false
       matrix:
-        country: [thailand, japan]
+        country: [japan]
     name: ${{ matrix.country }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - run: |
           mkdir map
-          get() { curl -sSL --fail --retry 3 --retry-delay 20 --retry-all-errors -o "map/$1" "$2"; }
+          # A download that stops moving is picked up again where it stood.
+          get() {
+            for turn in 1 2 3 4 5 6 7 8; do
+              curl -sSL --fail --connect-timeout 20 --speed-limit 100000 --speed-time 60 -C - -o "map/$1" "$2" && return 0
+              echo "$1 stopped at $(stat -c %s "map/$1" 2>/dev/null || echo 0) bytes, $(date -u +%T)"; sleep 20
+            done
+            return 1
+          }
           MAPS=https://download.geofabrik.de/asia
           C=${{ matrix.country }}
           get "$C.poly" "$MAPS/$C.poly"
