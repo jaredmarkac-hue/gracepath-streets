@@ -1,12 +1,3 @@
-# country and the run that holds its map, then each set and how many jobs build it
-japan 53295708473
+# country and the run that holds its cut, then each set and how many jobs build it
+japan 53293990154
 japan-tokyo 5
-japan-hiroshima 2
-japan-hokkaido 3
-japan-tohoku 3
-japan-kanto 3
-japan-chubu 4
-japan-kansai 3
-japan-chugoku 2
-japan-shikoku 1
-japan-kyushu 3

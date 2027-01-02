@@ -49,44 +49,14 @@ jobs:
     name: cut ${{ matrix.set }}
     steps:
       - uses: actions/checkout@v4
-      - name: Take the kept map and cut out what this set needs
+      - name: Take the cut an earlier run made of the same map
         env:
-          COUNTRY: ${{ needs.list.outputs.country }}
-          SETS: ${{ matrix.set }}
           MAP: ${{ needs.list.outputs.run }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -o pipefail
-          {
-            sudo apt-get update -qq >/dev/null 2>&1 || true
-            sudo apt-get install -y -qq osmium-tool >/dev/null 2>&1
-            python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet osmium shapely numpy pyogrio
-            mkdir -p region
-            gh run download "$MAP" --name map-sea --dir got-sea && mv got-sea/sea.zip .
-            gh run download "$MAP" --name "map-$COUNTRY" --dir got && mv got/*.poly region/ && mv got/country.osm.pbf .
-            date -u +%T; ls -l country.osm.pbf sea.zip; df -h . | tail -1
-            osmium fileinfo -e -g data.timestamp.last country.osm.pbf
-            /tmp/venv/bin/python tools/asia_plan.py "$COUNTRY" region region/plan.json "$PWD/sea.zip" $SETS
-            date -u +%T
-            /tmp/venv/bin/python tools/sea.py "$PWD/sea.zip" region/plan.json sea.tsv
-            rm -f sea.zip
-            date -u +%T
-            osmium tags-filter country.osm.pbf wr/natural=water -o water.osm.pbf --no-progress
-            if [ "$COUNTRY" = japan ]; then BOX="20 122 46 154.5"; else BOX="5.4 97 20.7 106"; fi
-            /tmp/venv/bin/python tools/water.py water.osm.pbf water.tsv $BOX
-            /tmp/venv/bin/python tools/split_water.py region/plan.json region water.tsv sea.tsv
-            date -u +%T
-            rm -f water.osm.pbf water.tsv sea.tsv
-            /tmp/venv/bin/python tools/state_boxes.py region/plan.json > boxes.txt
-            # One set at a time: all at once need more memory than the machine has.
-            while read -r SET BOX; do
-              osmium extract -b "$BOX" country.osm.pbf -o "region/$SET/streets.osm.pbf" --no-progress
-              echo "$SET $BOX $(date -u +%T)"
-            done < boxes.txt
-            rm -f country.osm.pbf
-            ls -l region region/*
-            mkdir common && cp region/plan.json region/*.poly common/
-          } 2>&1 | tee fetch.log
+          gh run download "$MAP" --name region-all --dir region
+          mkdir common && cp region/plan.json region/*.poly common/
+          ls -l region "region/${{ matrix.set }}" | tee fetch.log
       - uses: actions/upload-artifact@v4
         with: { name: "plan-${{ matrix.set }}", path: common/, retention-days: 45 }
       - uses: actions/upload-artifact@v4
