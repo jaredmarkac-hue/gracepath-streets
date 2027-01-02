@@ -36,6 +36,10 @@ enum WorldLand: Sendable, Equatable {
         if shown == nil, let raw, WorldLand.isLatin(raw) { shown = raw }
         // "Lumphini Park (สวนลุมพินี)": the part in our letters is the English name.
         if shown == nil, let raw { shown = WorldLand.latinPart(raw) }
+        // A chain's shop often has only its local name, while the chain itself has an English one.
+        if shown == nil, key == "name", let raw, let brand = tag("brand"), raw.hasPrefix(brand), let english = tag("brand:en"), WorldLand.isLatin(english) {
+            shown = english
+        }
         if shown == nil, self == .japan {
             for k in ["ja-Hira", "ja_kana", "ja-Kana", "ja-Hrkt"] {
                 if let kana = tag("\(key):\(k)"), let read = Kana.latin(kana) {
@@ -44,8 +48,26 @@ enum WorldLand: Sendable, Equatable {
                 }
             }
         }
-        if let shown, WorldLand.isLatin(shown) { return (shown, local) }
+        if let found = shown, WorldLand.isLatin(found) { return (tidy(found, local: local, isName: key == "name"), local) }
         return (local ?? raw, nil)
+    }
+
+    /// One way of writing a Japanese name, since the map's own writers each have theirs: "Sotobori St",
+    /// "Sotobori Dori" and "Sotobori-dōri Ave." are all one street, "Sotobori-dori".
+    private func tidy(_ english: String, local: String?, isName: Bool) -> String {
+        guard self == .japan, isName else { return english }
+        let plain = english.folding(options: .diacriticInsensitive, locale: nil)
+        guard let local, local.hasSuffix("通り") || local.hasSuffix("街道") else { return plain }
+        var words = plain.replacingOccurrences(of: "-", with: " ").split(separator: " ").map(String.init)
+        let extra: Set<String> = ["avenue", "ave", "ave.", "street", "st", "st.", "road", "rd", "rd."]
+        while words.count > 1, let last = words.last, extra.contains(last.lowercased()) { words.removeLast() }
+        let end = local.hasSuffix("通り") ? "dori" : "kaido"
+        // Only a name that is the street's own sound, not a translation like "Takeshita Street Shopping Arcade".
+        guard let last = words.last, last.lowercased() == end || (end == "dori" && last != words.first) || words.count == 1 else { return plain }
+        if last.lowercased() == end { words.removeLast() } else if words.count > 1 || !plain.contains(" ") { return plain }
+        guard !words.isEmpty else { return plain }
+        let hyphens = plain.contains("-") && words.count > 1 && !plain.contains(" ")
+        return words.joined(separator: hyphens ? "-" : " ") + "-" + end
     }
 
     /// Nothing in it from another script: letters with accents are fine.
@@ -107,6 +129,25 @@ enum WorldLand: Sendable, Equatable {
     func width(lanes: Int, rank: UInt8) -> Double {
         let lane = self == .thailand ? 3.3 : 3.1
         return Double(lanes) * (rank >= 5 ? lane - 0.2 : lane) + (rank <= 3 ? 1.6 : 1)
+    }
+
+    /// How tall a building most likely is, in meters, when the map says nothing but its outline. `size` is its
+    /// ground in square meters, and `busy` says how much like a city center its surroundings are, 0 to 1: named
+    /// shops and offices crowd where the buildings are tall. Set against the heights the map does
+    /// have in Tokyo. Still a guess, and marked as one like every other.
+    func usualHeight(size: Double, busy: Double) -> Double {
+        let low: Double, high: Double
+        switch (self, size) {
+        case (.thailand, ..<80): (low, high) = (6.5, 13)
+        case (.thailand, ..<200): (low, high) = (7, 15)
+        case (.thailand, ..<600): (low, high) = (7.5, 19)
+        case (.thailand, _): (low, high) = (8.5, 24)
+        case (_, ..<80): (low, high) = (7, 14)
+        case (_, ..<200): (low, high) = (7.5, 20)
+        case (_, ..<600): (low, high) = (8.5, 26)
+        default: (low, high) = (9, 32)
+        }
+        return low + (high - low) * max(0, min(1, busy))
     }
 
     /// The width classes brought into Japan's map from an older survey: "3.0m～5.5m". The middle is

@@ -154,7 +154,24 @@ enum WorldParser {
                 }
             }
         }
+        for key in tiles { raise(key, in: &out) }
         return out
+    }
+
+    /// Abroad, gives the buildings with no height of their own one that fits where they stand.
+    private static func raise(_ key: String, in out: inout [String: WorldTile]) {
+        guard let center = WorldTiles.center(key), let tile = out[key], !tile.buildings.isEmpty else { return }
+        let land = WorldLand.at(lat: center.lat, lng: center.lng)
+        guard land != .home else { return }
+        let busy = Double((tile.places ?? []).count) / 150
+        for (i, b) in tile.buildings.enumerated() where b.hs == nil && (b.k == 0 || b.k == 1 || b.k == 5) && b.p.count >= 6 {
+            let pts = stride(from: 0, to: b.p.count - 1, by: 2).map { (Double(b.p[$0]) / 1e6, Double(b.p[$0 + 1]) / 1e6) }
+            // A house stays a house in the middle of town.
+            let tall = land.usualHeight(size: area(pts), busy: b.t == 1 ? 0 : busy)
+            // Neighbors aren't all alike: up to a sixth taller or lower, the same each time the map is read.
+            let wobble = Double((Int(b.p[0]) &* 31 &+ Int(b.p[1]) &* 17) & 0xFF) / 255 - 0.5
+            out[key]?.buildings[i].h = Float(((tall * (1 + wobble / 3)) * 10).rounded() / 10)
+        }
     }
 
     // MARK: Pieces
@@ -374,7 +391,7 @@ enum WorldParser {
             if line.count <= 60 { place.a = line }
         }
         if out[key]?.places == nil { out[key]?.places = [] }
-        if (out[key]?.places?.count ?? 0) < 400 { out[key]?.places?.append(place) }
+        if (out[key]?.places?.count ?? 0) < (land == .home ? 400 : 800) { out[key]?.places?.append(place) }
     }
 
     /// Height and kind for a building. The map's own height wins, then its floor
@@ -461,14 +478,14 @@ enum WorldParser {
         }
         var sidewalk: Bool?
         if let s = tags["sidewalk"], s == "no" || s == "none" { sidewalk = false }
-        let limit = speedLimit(tags["maxspeed"])
+        let limit = land == .home ? speedLimit(tags["maxspeed"]) : nil
         let limitAbroad = land.speedLimit(tags["maxspeed"])
         // What the exit sign for a freeway ramp says. It goes on the ramp's first piece only.
         var signWords: (number: String?, to: String?) = (nil, nil)
         if highway == "motorway_link" || highway == "trunk_link" { signWords = exitWords(tags) }
         var leadsLocal: String?
         if land != .home, let to = signWords.to {
-            let other = exitWords(["destination": tags["destination:en"] ?? ""]).to
+            let other = exitWords(["destination": tags["destination:en"] ?? tags["destination:lang:en"] ?? ""]).to
             if let other { (signWords.to, leadsLocal) = (other, WorldLand.isLatin(to) ? nil : to) }
         }
 

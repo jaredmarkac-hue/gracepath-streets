@@ -105,7 +105,7 @@ def tally(tiles):
         c["tunnel pieces"] += len(t.get("tunnels") or [])
         places = t.get("places") or []
         c["places"] += len(places)
-        c["tiles at 400 places"] += len(places) >= 400
+        c["tiles at 800 places"] += len(places) >= 800
         c["places in English letters"] += sum(latin(p["n"]) for p in places)
         for s in t.get("spots") or []:
             c[("lights", "stop signs", "cameras")[s["k"]]] += 1
@@ -222,7 +222,7 @@ def main():
         if not total[kind]:
             wrong.append("nowhere any: " + kind)
     if total["mph"]:
-        print("limits in miles an hour: %d pieces" % total["mph"])
+        wrong.append("%d road pieces carry a limit in miles an hour" % total["mph"])
 
     held = {}
 
