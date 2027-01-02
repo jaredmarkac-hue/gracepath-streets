@@ -14,13 +14,15 @@ permissions:
 env:
   STREETS_ABROAD: "1"
 jobs:
-  fetch:
+  list:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 10
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
       sets: ${{ steps.list.outputs.sets }}
       country: ${{ steps.list.outputs.country }}
+      run: ${{ steps.list.outputs.run }}
+      names: ${{ steps.list.outputs.names }}
     steps:
       - uses: actions/checkout@v4
       - id: list
@@ -33,13 +35,25 @@ jobs:
           print("country=" + country)
           print("run=" + run)
           print("sets=" + " ".join(s for s, _ in sets))
+          print("names=" + json.dumps([s for s, _ in sets]))
           print("matrix=" + json.dumps({"include": [{"set": s, "share": i, "shares": n} for s, n in sets for i in range(n)]}))
           P
-      - name: Take the kept map and cut out what each set needs
+  cut:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        set: ${{ fromJSON(needs.list.outputs.names) }}
+    name: cut ${{ matrix.set }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the kept map and cut out what this set needs
         env:
-          COUNTRY: ${{ steps.list.outputs.country }}
-          SETS: ${{ steps.list.outputs.sets }}
-          MAP: ${{ steps.list.outputs.run }}
+          COUNTRY: ${{ needs.list.outputs.country }}
+          SETS: ${{ matrix.set }}
+          MAP: ${{ needs.list.outputs.run }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
@@ -74,12 +88,12 @@ jobs:
             mkdir common && cp region/plan.json region/*.poly common/
           } 2>&1 | tee fetch.log
       - uses: actions/upload-artifact@v4
-        with: { name: region-common, path: common/, retention-days: 45 }
+        with: { name: "plan-${{ matrix.set }}", path: common/, retention-days: 45 }
       - uses: actions/upload-artifact@v4
-        with: { name: region-all, path: region/, retention-days: 2, compression-level: 0 }
+        with: { name: "region-${{ matrix.set }}", path: region/, retention-days: 2, compression-level: 0 }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: log-0-fetch, path: fetch.log, retention-days: 3 }
+        with: { name: "log-0-cut-${{ matrix.set }}", path: fetch.log, retention-days: 3 }
   home:
     # The same American streets through the reader the published packs were made with and through this one.
     runs-on: ubuntu-latest
@@ -115,23 +129,23 @@ jobs:
         if: always()
         with: { name: log-1-home, path: home.log, retention-days: 3 }
   packs:
-    needs: fetch
+    needs: [list, cut]
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.fetch.outputs.matrix) }}
+      matrix: ${{ fromJSON(needs.list.outputs.matrix) }}
     name: ${{ matrix.set }} ${{ matrix.share }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: region-all, path: region }
+        with: { name: "region-${{ matrix.set }}", path: region }
       - name: Build this share of the set
         run: |
           set -o pipefail
           sudo apt-get update -qq >/dev/null 2>&1 || true
           sudo apt-get install -y -qq osmium-tool >/dev/null 2>&1
-          bash tools/asia.sh region ${{ needs.fetch.outputs.country }} ${{ matrix.set }} ${{ matrix.share }} ${{ matrix.shares }} 2>&1 | tee rows.log | tail -150
+          bash tools/asia.sh region ${{ needs.list.outputs.country }} ${{ matrix.set }} ${{ matrix.share }} ${{ matrix.shares }} 2>&1 | tee rows.log | tail -150
       - uses: actions/upload-artifact@v4
         with: { name: "packs-${{ matrix.set }}-${{ matrix.share }}", path: out/, retention-days: 45, compression-level: 0 }
       - uses: actions/upload-artifact@v4
@@ -141,7 +155,7 @@ jobs:
     # Checks every pack, then writes what each step said, the lists and small packs of the test
     # places onto this branch, pass or fail.
     if: always()
-    needs: [fetch, home, packs]
+    needs: [list, cut, home, packs]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -153,7 +167,7 @@ jobs:
         with: { path: all, pattern: packs-*, merge-multiple: true }
       - uses: actions/download-artifact@v4
         continue-on-error: true
-        with: { name: region-common, path: region }
+        with: { path: region, pattern: plan-* }
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: { path: logs, pattern: log-* }
@@ -163,13 +177,15 @@ jobs:
           mkdir -p /tmp/checked
           {
             echo "Build of $GITHUB_SHA, run $GITHUB_RUN_ID"
-            echo "download: ${{ needs.fetch.result }}, home: ${{ needs.home.result }}, packs: ${{ needs.packs.result }}"
+            echo "map: ${{ needs.cut.result }}, home: ${{ needs.home.result }}, packs: ${{ needs.packs.result }}"
             grep -h '^HOME' logs/*/home.log || echo "HOME not checked"
-            for s in ${{ needs.fetch.outputs.sets }}; do
-              /tmp/venv/bin/python tools/asia_check.py "all/$s" region "${{ needs.fetch.outputs.country }}" "$s" /tmp/checked 2>&1 || echo "CHECK FAILED: $s"
+            [ -f region/plan.json ] && mkdir "region/plan-${{ needs.list.outputs.sets }}" && mv region/*.json region/*.poly "region/plan-${{ needs.list.outputs.sets }}/"
+            for s in ${{ needs.list.outputs.sets }}; do
+              /tmp/venv/bin/python tools/asia_check.py "all/$s" "region/plan-$s" "${{ needs.list.outputs.country }}" "$s" /tmp/checked 2>&1 || echo "CHECK FAILED: $s"
             done
           } > /tmp/checked/check.txt
-          for f in $(ls logs/*/* 2>/dev/null | sort); do echo "==== $f"; tail -n 140 "$f"; done > /tmp/checked/build-log.txt
+          for f in $(ls logs/*/* 2>/dev/null | sort); do echo "==== $f"; tail -n 60 "$f"; done > /tmp/checked/build-log.txt
+          # Actions drops the folder's name when only one set was built.
           cp -r region /tmp/checked/region || true
           git fetch -q origin "$GITHUB_REF_NAME"
           git checkout -q -f FETCH_HEAD

@@ -1,3 +1,6 @@
 # country and the run that holds its map, then each set and how many jobs build it
 thailand 53295708473
 thailand-bangkok 4
+thailand-north 4
+thailand-east 4
+thailand-south 2
